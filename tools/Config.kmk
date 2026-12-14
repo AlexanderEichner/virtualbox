@@ -1,0 +1,45 @@
+## @file
+# Override the default passes in the root Config.kmk
+#
+
+#
+# For preventing Config.kmk from autogenerating lots of stuff.
+#
+VBOX_NOINC_GCC_CONFIG_KMK = 1
+VBOX_NOINC_LICENSE_VER_KMK = 1
+VBOX_NOINC_SVN_REV_KMK = 1
+VBOX_NOINC_MISC = 1
+include $(PATH_ROOT)/Config.kmk
+DEFAULT_PASSES := FETCHES
+
+
+#
+# Template for the fetch targets.
+#
+TEMPLATE_VBoxFetch = Template for the fetch targets using zip.
+ifdef FETCHDIR
+ TEMPLATE_VBoxFetch_FETCHDIR ?= $(FETCHDIR)
+else
+ TEMPLATE_VBoxFetch_FETCHDIR ?= $(KBUILD_DEVTOOLS)/FetchDir
+endif
+TEMPLATE_VBoxFetch_FETCHTOOL = WGET
+TEMPLATE_VBoxFetch_FETCHFLAGS = $(VBOX_FETCHFLAGS)
+TEMPLATE_VBoxFetch_UNPACKTOOL = ZIP
+TEMPLATE_VBoxFetch_UNPACKFLAGS = -o
+
+#
+# tar.bz2 variant.
+#
+TEMPLATE_VBoxFetchTarBz2 = Template for the fetch targets using tar.bz2.
+TEMPLATE_VBoxFetchTarBz2_EXTENDS = VBoxFetch
+TEMPLATE_VBoxFetchTarBz2_UNPACKTOOL = TARBZ2
+TEMPLATE_VBoxFetchTarBz2_UNPACKFLAGS = -v
+
+#
+# 7-Zip variant.
+#
+TEMPLATE_VBoxFetch7Zip = Template for the fetch targets using tar.bz2.
+TEMPLATE_VBoxFetch7Zip_EXTENDS = VBoxFetch
+TEMPLATE_VBoxFetch7Zip_UNPACKTOOL = 7ZIP
+TEMPLATE_VBoxFetch7Zip_UNPACKFLAGS = -aoa
+

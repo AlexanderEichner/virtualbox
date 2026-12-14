@@ -1868,6 +1868,41 @@ endif
 VBOX_TARGET_OSES   := freebsd darwin haiku linux netbsd openbsd solaris darwin os2 win
 VBOX_TARGET_ARCHES := amd64 x86 arm64 sparc32 sparc64
 
+
+#
+# Cross compilation toolchain requested?
+#
+ifdef VBOX_USE_XCLANG
+ ifeq ($(KBUILD_TARGET),linux)
+  ifeq ($(KBUILD_TARGET_ARCH),arm64)
+   VBoxXClang_TARGET_TRIPLE  := aarch64-unknown-linux-gnu
+   VBoxXClang_SYSROOT        := $(KBUILD_DEVTOOLS)/linux/sdks/arm64.deb
+  else ifeq ($(KBUILD_TARGET_ARCH),amd64)
+   VBoxXClang_TARGET_TRIPLE  := x86_64-unknown-linux-gnu
+   VBoxXClang_CFLAGS_EXTRA   := -fgnu89-inline
+   VBoxXClang_SYSROOT        := $(KBUILD_DEVTOOLS)/linux/sdks/add.amd64.deb4
+   VBoxXClang_LDFLAGS_EXTRA  := -Wl,--allow-shlib-undefined
+  else ifeq ($(KBUILD_TARGET_ARCH),x86)
+   VBoxXClang_TARGET_TRIPLE  := i586-unknown-linux-gnu
+   VBoxXClang_SYSROOT        := $(KBUILD_DEVTOOLS)/linux/sdks/add.x86.rhel3
+   VBoxXClang_CFLAGS_EXTRA   := -fgnu89-inline
+   VBoxXClang_CXXFLAGS_EXTRA := -I$(KBUILD_DEVTOOLS)/linux/sdks/add.x86.rhel3/usr/include/c++/3.2.3
+   VBoxXClang_LDFLAGS_EXTRA  := -Wl,--allow-shlib-undefined -Wl,--no-pie -B$(KBUILD_DEVTOOLS)/linux/sdks/add.x86.rhel3/usr/lib/gcc-lib/i386-redhat-linux/3.2.3
+  endif
+
+  include $(KBUILD_TOOL_PATHS)/VBoxXClang.kmk
+  VBOX_GCC_TOOL := VBoxXClang
+ else ifeq ($(KBUILD_TARGET),darwin)
+  ifeq ($(KBUILD_TARGET_ARCH),arm64)
+   VBoxXClangMacho_TARGET_TRIPLE := aarch64-apple-macos
+  endif
+
+  include $(KBUILD_TOOL_PATHS)/VBoxXClangMacho.kmk
+  VBOX_GCC_TOOL := VBoxXClangMacho
+ endif
+endif
+
+
 #
 # VBOX_GCC_TOOL is the kBuild tool name for gcc or clang.
 # VBOX_GCC32_TOOL is the same for 32-bit x86 code.
@@ -1926,6 +1961,55 @@ if1of ($(KBUILD_TARGET_ARCH), amd64 x86)
   endif
  endif
 endif
+
+
+ifndef VBOX_GCC_TOOL_HOST
+ ifeq ($(KBUILD_HOST),win)
+  ifeq ($(KBUILD_HOST_ARCH),arm64)
+   VBOX_GCC_TOOL_HOST  := VCC143-CLANGXX
+  endif
+ else ifeq ($(KBUILD_HOST),darwin)
+  ifdef VBOX_WITH_EVEN_NEWER_XCODE
+   VBOX_GCC_TOOL_HOST  := CLANGXXMACHO
+   DARWINCMN_TOOLCHAIN_DIRS_IGNORE_DEVTOOLS = 1# Use the system toolchains, not anything from ools/darwin.*.
+  else ifdef VBOX_WITH_NEW_XCODE
+   VBOX_GCC_TOOL_HOST  := VBoxXcode62
+  else
+   VBOX_GCC_TOOL_HOST  := GXX4MACHO
+  endif
+ else ifeq ($(KBUILD_HOST),haiku)
+  # Haiku shouldn't pass '-r' to the linker by default
+  VBOX_GCC_TOOL_HOST   := GXX3PLAIN
+ else ifeq ($(KBUILD_HOST),solaris)
+  VBOX_GCC_TOOL_HOST   := GXX3PLAIN
+  VBOX_GCC32_TOOL := GCC3PLAIN
+  ifeq ($(KBUILD_HOST),solaris)
+   TOOL_GXX3PLAIN_LD_SYSMOD ?= /usr/ccs/bin/ld
+  endif
+ else
+  VBOX_GCC_TOOL_HOST   := GXX3
+  ifeq ($(KBUILD_TARGET_ARCH).$(KBUILD_HOST_ARCH),x86.amd64) ## @todo mixing target/host here!
+   VBOX_GCC_TOOL_HOST  := GXX32
+   VBOX_WITH_VBOXDRV =
+  else ifeq ($(KBUILD_TARGET_ARCH).$(KBUILD_HOST_ARCH),amd64.x86)
+   VBOX_GCC_TOOL_HOST  := GXX64
+   VBOX_WITH_VBOXDRV =
+  endif
+ endif
+endif
+
+if1of ($(KBUILD_TARGET_ARCH), amd64 x86)
+ ifn1of ($(KBUILD_TARGET).$(KBUILD_TARGET_ARCH), win.x86 win.amd64)
+  ifndef VBOX_GCC32_TOOL
+   ifeq ($(KBUILD_TARGET_ARCH),x86)
+    VBOX_GCC32_TOOL_HOST := $(VBOX_GCC_TOOL_HOST)
+   else
+    VBOX_GCC32_TOOL_HOST := GCC32
+   endif
+  endif
+ endif
+endif
+
 
 #
 # Decide which Visual C++ compiler version we're using by default.
@@ -1996,6 +2080,18 @@ $(foreach os,$(VBOX_TARGET_OSES),$(foreach arch,$(VBOX_TARGET_ARCHES)\
 # os.arch overrides:
 VBOX_ASTOOL.os2.x86 := NASM
 
+VBOX_ASTOOL_HOST.amd64   := $(if-expr defined(DONT_USE_YASM),NASM,YASM)
+VBOX_ASTOOL_HOST.arm64   := $(VBOX_GCC_TOOL_HOST)
+# Spread the above OS-level defaults to os+architecture specifics:
+$(foreach os,$(VBOX_TARGET_OSES),$(foreach arch,$(VBOX_TARGET_ARCHES)\
+,$(eval VBOX_ASTOOL_HOST.$(os).$(arch) := $(VBOX_ASTOOL_HOST.$(arch)))))
+
+VBOX_ASTOOL_HOST.amd64   := $(if-expr defined(DONT_USE_YASM),NASM,YASM)
+VBOX_ASTOOL_HOST.arm64   := $(VBOX_GCC_TOOL_HOST)
+# Spread the above OS-level defaults to os+architecture specifics:
+$(foreach os,$(VBOX_TARGET_OSES),$(foreach arch,$(VBOX_TARGET_ARCHES)\
+,$(eval VBOX_ASTOOL_HOST.$(os).$(arch) := $(VBOX_ASTOOL_HOST.$(arch)))))
+
 # Assembler tool flag config.
 VBOX_YASM_ASFLAGS.elf.x86      = -D__YASM__ -Worphan-labels $(VBOX_YASM_Wno-segreg-in-64bit) -f elf32 -DASM_FORMAT_ELF -g dwarf2
 VBOX_YASM_ASFLAGS.elf.amd64    = -D__YASM__ -Worphan-labels $(VBOX_YASM_Wno-segreg-in-64bit) -f elf64 -DASM_FORMAT_ELF -g dwarf2
@@ -2033,13 +2129,36 @@ ifdef VBOX_GCC_TOOL
  ,$(eval VBOX_$(VBOX_GCC_TOOL)_ASFLAGS.$(os).$(arch) = $$(VBOX_$(VBOX_GCC_TOOL)_ASFLAGS.$(VBOX_LDR_FMT.$(os).$(arch)).$(arch)))))
 endif
 
+ifdef VBOX_GCC_TOOL_HOST
+ VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.elf.x86     := -DASM_FORMAT_ELF -m32
+ VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.elf.amd64   := -DASM_FORMAT_ELF -m64
+ VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.elf.arm64   := -DASM_FORMAT_ELF
+ VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.elf.sparc32 := -DASM_FORMAT_ELF -m32
+ VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.elf.sparc64 := -DASM_FORMAT_ELF -m64
+ VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.macho.x86   := -DASM_FORMAT_MACHO -m32
+ VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.macho.amd64 := -DASM_FORMAT_MACHO -m64
+ VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.macho.arm64 := -DASM_FORMAT_MACHO
+ VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.pe.x86      := -DASM_FORMAT_PE
+ VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.pe.amd64    := -DASM_FORMAT_PE
+ VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.pe.arm64    := -DASM_FORMAT_PE -g0 # ELF debug info causes driver blocking; -gcodeview doesn't work.
+ $(foreach os,$(VBOX_TARGET_OSES),$(foreach arch,$(VBOX_TARGET_ARCHES) \
+ ,$(eval VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.$(os).$(arch) = $$(VBOX_$(VBOX_GCC_TOOL_HOST)_ASFLAGS.$(VBOX_LDR_FMT.$(os).$(arch)).$(arch)))))
+endif
+
 # Combine the above ASFLAGS with the ASTOOL for each os+arch variation.
 $(foreach os,$(VBOX_TARGET_OSES),$(foreach arch,$(VBOX_TARGET_ARCHES) \
 ,$(eval VBOX_ASFLAGS.$(os).$(arch) = $$(VBOX_$(VBOX_ASTOOL.$(os).$(arch))_ASFLAGS.$(os).$(arch)))))
 
+$(foreach os,$(VBOX_TARGET_OSES),$(foreach arch,$(VBOX_TARGET_ARCHES) \
+,$(eval VBOX_ASFLAGS_HOST.$(os).$(arch) = $$(VBOX_$(VBOX_ASTOOL_HOST.$(os).$(arch))_ASFLAGS.$(os).$(arch)))))
+
 # Default target:
 VBOX_ASTOOL    = $(VBOX_ASTOOL.$(KBUILD_TARGET).$(KBUILD_TARGET_ARCH))
 VBOX_ASFLAGS   = $(VBOX_$(VBOX_ASTOOL.$(KBUILD_TARGET).$(KBUILD_TARGET_ARCH))_ASFLAGS.$(KBUILD_TARGET).$(KBUILD_TARGET_ARCH))
+
+VBOX_ASTOOL_HOST    = $(VBOX_ASTOOL_HOST.$(KBUILD_HOST).$(KBUILD_HOST_ARCH))
+VBOX_ASFLAGS_HOST   = $(VBOX_$(VBOX_ASTOOL_HOST.$(KBUILD_HOST).$(KBUILD_HOST_ARCH))_ASFLAGS.$(KBUILD_HOST).$(KBUILD_HOST_ARCH))
+
 
 # Legacy targets:
 VBOX_ASTOOL32  = $(VBOX_ASTOOL.$(KBUILD_TARGET).x86)
@@ -3349,7 +3468,7 @@ ifndef VBOX_NOINC_DYNAMIC_CONFIG_KMK
    ifeq ($(origin VBOX_JAVA_HOME),undefined)
     # Add correct detection for you distro after the /usr/../java-6-sun line.
     VBOX_JAVA_HOME := $(firstword $(wildcard \
-    			$(KBUILD_DEVTOOLS)/linux.x86/jdk1.6.0_27 \
+    			$(KBUILD_DEVTOOLS)/linux.amd64/jdk1.6.0_45 \
     			/usr/lib/jvm/java-6-sun \
     			/usr/lib/jvm/java-6-openjdk \
     			/usr/lib/jvm/java-6-openjdk-i386 \
@@ -3480,6 +3599,7 @@ ifndef VBOX_NOINC_DYNAMIC_CONFIG_KMK
 	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_Wno-inline                      ?= $(call VBOX_GCC_CHECK_CXX,-Wno-inline,)'
 	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_Wno-unknown-pragmas             ?= $(call VBOX_GCC_CHECK_CXX,-Wno-unknown-pragmas,)'
 	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_Wno-deprecated-copy             ?= $(call VBOX_GCC_CHECK_CXX,-Wno-deprecated-copy,)'
+	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_Wno-sfinae-incomplete           ?= $(call VBOX_GCC_CHECK_CXX,-Wno-sfinae-incomplete,)'
 	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_fno-stack-protector             ?= $(call VBOX_GCC_CHECK_CC,-fno-stack-protector,)'
 	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_fno-dwarf2-cfi-asm              ?= $(call VBOX_GCC_CHECK_CC,-fno-dwarf2-cfi-asm,)'
 	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_m64                             ?= $(call VBOX_GCC_CHECK_CC,-m64,)'
@@ -3497,9 +3617,11 @@ ifndef VBOX_NOINC_DYNAMIC_CONFIG_KMK
 	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_fno-printf-return-value         ?= $(call VBOX_GCC_CHECK_CC,-fno-printf-return-value,)'
 	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_fno-allow-store-data-races      ?= $(call VBOX_GCC_CHECK_CC,-fno-allow-store-data-races,)'
 	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_fno-stack-clash-protection      ?= $(call VBOX_GCC_CHECK_CC,-fno-stack-clash-protection,)'
+	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_fconserve-stack                  ?= $(call VBOX_GCC_CHECK_CC,-fconserve-stack,)'
 	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_Wa_cma_nocompress_debug_sections ?= $(call VBOX_GCC_CHECK_CC,-Wa$(COMMA)--nocompress-debug-sections,)'
   # Produce code optimized for the most common IA32/AMD64/EM64T processors. Introduced with gcc version 4.2.
 	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_mtune-generic                   ?= $(call VBOX_GCC_CHECK_CC,-mtune=generic,)'
+	$(QUIET)$(APPEND) '$@' 'VBOX_GCC_mabi-lp64                       ?= $(call VBOX_GCC_CHECK_CC,-mabi=lp64,)'
 	$(QUIET)$(APPEND) '$@' 'VBOX_LD_as_needed                        ?= $(call VBOX_GCC_CHECK_LD,--as-needed,)'
 	$(QUIET)$(APPEND) '$@' 'VBOX_LD_hash_style_sysv                  ?= $(call VBOX_GCC_CHECK_LD,--hash-style=sysv,)'
 	$(QUIET)$(APPEND) '$@' 'VBOX_LD_gc_sections                      ?= $(call VBOX_GCC_CHECK_LD,--gc-sections,)'
@@ -3744,6 +3866,10 @@ VBOX_GCC_NON_PEDANTIC_C   ?= -Wno-sign-compare -Werror-implicit-function-declara
 if "$(KBUILD_TARGET)" == "darwin" && "$(VBOX_GCC_TOOL)" != "GXX4MACHO" && "$(VBOX_GCC_TOOL)" != "GXX42MACHO"
  VBOX_GCC_PEDANTIC_CXX     += -Wno-c99-extensions
  VBOX_GCC_NON_PEDANTIC_CXX += -Wno-c99-extensions
+endif
+# Disable error: defining ‘XXX’, which previously failed to be complete in a SFINAE context
+if $(VBOX_GCC_VERSION_CXX) >= 80000 && "$(VBOX_GCC_Wno-sfinae-incomplete)"
+ VBOX_GCC_PEDANTIC_CXX += $(VBOX_GCC_Wno-sfinae-incomplete)
 endif
 
 
@@ -5760,7 +5886,7 @@ ifeq ($(VBOX_LDR_FMT),elf)
  endif
  TEMPLATE_VBoxR0_CFLAGS.amd64       = -m64 -mno-red-zone -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -fasynchronous-unwind-tables $(VBOX_GCC_mharden-sls-all) -ffreestanding
  TEMPLATE_VBoxR0_CXXFLAGS.amd64     = -m64 -mno-red-zone -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -fasynchronous-unwind-tables $(VBOX_GCC_mharden-sls-all)
- TEMPLATE_VBoxR0_CXXFLAGS.arm64     = -mabi=lp64 -mgeneral-regs-only -ffixed-x18 -fconserve-stack \
+ TEMPLATE_VBoxR0_CXXFLAGS.arm64     = $(VBOX_GCC_mabi-lp64) -mgeneral-regs-only -ffixed-x18 $(VBOX_GCC_fconserve-stack) \
  	-fno-stack-check $(VBOX_GCC_fno-stack-clash-protection) $(VBOX_GCC_fno-allow-store-data-races) -fno-delete-null-pointer-checks # (linux 6.11)
  # arm64: Add -mbranch-protection=pac-ret ?
  TEMPLATE_VBoxR0_CXXFLAGS.freebsd   = -ffreestanding
@@ -8420,7 +8546,7 @@ ifdef VBOX_WITH_QTGUI
   	-g $(VBOX_GCC_pipe) $(filter-out -Wno-unused $(VBOX_GCC_Wno-unused-parameter),$(VBOX_GCC_WARN)) -frtti -fno-exceptions \
   	-Wno-long-long -fshort-wchar -fno-strict-aliasing \
   	$(VBOX_GCC_fvisibility-hidden) $(VBOX_GCC_fvisibility-inlines-hidden) $(VBOX_GCC_Wno-multistatement-macros) $(VBOX_GCC_Wno-ignored-qualifiers) \
-  	$(VBOX_GCC_Wno-return-type-c-linkage) $(VBOX_GCC_std) $(VBOX_GCC_IPRT_FMT_CHECK) $(VBOX_GCC_SANITIZER_FLAGS)
+  	$(VBOX_GCC_Wno-return-type-c-linkage) $(VBOX_GCC_std) $(VBOX_GCC_IPRT_FMT_CHECK) $(VBOX_GCC_SANITIZER_FLAGS) $(VBOX_GCC_Wno-sfinae-incomplete)
   ifdef VBOX_WITH_NO_GCC_WARNING_POLICY
    TEMPLATE_VBoxQtGuiExe_CXXFLAGS += $(VBOX_GCC_WERR)
   endif
@@ -8544,7 +8670,7 @@ ifdef VBOX_WITH_QTGUI
  endif # not darwin, os2 or win
 
  ifeq ($(KBUILD_TARGET),darwin)
-  TEMPLATE_VBoxQtGuiExe_POST_CMDS = $(QUIET)install_name_tool $(foreach qtmod, $(VBOX_QT_MOD_NAMES), \
+  TEMPLATE_VBoxQtGuiExe_POST_CMDS = $(QUIET)$(TOOL_VBoxXClangMacho_PREFIX)/llvm-install-name-tool $(foreach qtmod, $(VBOX_QT_MOD_NAMES), \
   		$(foreach prefix, @executable_path/../Frameworks/ $(VBOX_PATH_QT)/Frameworks/ $(PATH_SDK_QT6)/, \
   			-change "$(prefix)$(qtmod).framework/Versions/A/$(qtmod)" \
   			"$(if $(VBOX_WITH_HARDENING),/Applications/VirtualBox.app/Contents/Frameworks,@rpath)/$(qtmod).framework/Versions/A/$(qtmod)" ) ) "$(out)"
@@ -8648,8 +8774,8 @@ TEMPLATE_VBoxBldProg_BLD_TRG_ARCH       := $(KBUILD_HOST_ARCH)
 TEMPLATE_VBoxBldProg_BLD_TRG_CPU        := $(KBUILD_HOST_CPU)
 TEMPLATE_VBoxBldProg_DEFS               := IN_RING3 LOG_DISABLED IN_BLD_PROG
 TEMPLATE_VBoxBldProg_DEFS.win           := _CRT_SECURE_NO_DEPRECATE
-TEMPLATE_VBoxBldProg_ASTOOL.$(KBUILD_HOST).$(KBUILD_HOST_ARCH) := $(VBOX_ASTOOL.$(KBUILD_HOST).$(KBUILD_HOST_ARCH))
-TEMPLATE_VBoxBldProg_ASFLAGS.$(KBUILD_HOST).$(KBUILD_HOST_ARCH) = $(VBOX_ASFLAGS.$(KBUILD_HOST).$(KBUILD_HOST_ARCH))
+TEMPLATE_VBoxBldProg_ASTOOL.$(KBUILD_HOST).$(KBUILD_HOST_ARCH) := $(VBOX_ASTOOL_HOST.$(KBUILD_HOST).$(KBUILD_HOST_ARCH))
+TEMPLATE_VBoxBldProg_ASFLAGS.$(KBUILD_HOST).$(KBUILD_HOST_ARCH) = $(VBOX_ASFLAGS_HOST.$(KBUILD_HOST).$(KBUILD_HOST_ARCH))
 ifeq ($(KBUILD_HOST),win)
  TEMPLATE_VBoxBldProg_TOOL              := $(VBOX_VCC_TOOL_STEM)$(toupper $(KBUILD_HOST_ARCH))
  if "$(VBOX_VCC_TOOL_STEM)" >= "VCC140"
@@ -8725,9 +8851,9 @@ ifeq ($(KBUILD_HOST),win)
 else
  # (gcc of some kind )
  ifdef VBOX_USE_CLANG
-  TEMPLATE_VBoxBldProg_TOOL             := CLANGXX
+  TEMPLATE_VBoxBldProg_TOOL             := $(VBOX_GCC_TOOL_HOST)
  else
-  TEMPLATE_VBoxBldProg_TOOL             := GXX3
+  TEMPLATE_VBoxBldProg_TOOL             := $(VBOX_GCC_TOOL_HOST)
  endif
  if $(VBOX_GCC_VERSION_CC) < 30400
   TEMPLATE_VBoxBldProg_DEFS             += RT_WITHOUT_PRAGMA_ONCE
@@ -8782,7 +8908,7 @@ else
   TEMPLATE_VBoxBldProg_TOOL              = GXX3OMF
   TEMPLATE_VBoxBldProg_LATE_LIBS         = socket iconv
  else ifeq ($(KBUILD_HOST),darwin)
-  TEMPLATE_VBoxBldProg_TOOL              = $(VBOX_GCC_TOOL)
+  TEMPLATE_VBoxBldProg_TOOL              = $(VBOX_GCC_TOOL_HOST)
   if "$(VBOX_DEF_MACOSX_VERSION_MIN)" == "10.7" || "$(VBOX_DARWIN_HOST_VERSION_MAJOR)" == "7"
    TEMPLATE_VBoxBldProg_DEFS.darwin      = $(VBOX_DARWIN_DEF_SDK_10_7_DEFS)
    TEMPLATE_VBoxBldProg_CFLAGS.darwin    = $(VBOX_DARWIN_DEF_SDK_10_7_CFLAGS) -fno-common

@@ -1,0 +1,260 @@
+## @file
+#
+# Fetch tools.
+#
+
+VBOX_NOINC_DYNAMIC_CONFIG_KMK := 1 # This is ignored when this is just a sub-makefile.
+DEPTH = ..
+include $(KBUILD_PATH)/header.kmk
+
+
+#
+# Derive the tool server url if not specified in LocalConfig.kmk,
+# the make commandline or the environment.
+#
+ifndef VBOX_TOOLSERVER_URL
+ ifeq ($(VBOX_TOOLSERVER_URL_SERVER),)
+   $(error You need to provide a tools server!)
+ endif
+
+ VBOX_TOOLSERVER_URL := https://$(VBOX_TOOLSERVER_USER):$(VBOX_TOOLSERVER_PASSWORD)@$(VBOX_TOOLSERVER_URL_SERVER)/tools
+ ifndef VBOX_FETCHFLAGS
+  VBOX_FETCHFLAGS := --user=$(VBOX_TOOLSERVER_USER) --password=$(VBOX_TOOLSERVER_PASSWORD)
+  export VBOX_FETCHFLAGS
+ endif
+
+ # The makefile is invoked recursivly to do the actual fetching, so export
+ # the URL to speed things up and avoid unnecessary debug messages.
+ export VBOX_TOOLSERVER_URL
+ $(warning VBOX_TOOLSERVER_URL=$(VBOX_TOOLSERVER_URL) scheme=https server=$(VBOX_TOOLSERVER_URL_SERVER)) # for debugging.
+endif
+
+
+#
+# yasm assembler
+#
+FETCHES.linux.amd64 += linux.amd64.yasm.v1.3.0
+linux.amd64.yasm.v1.3.0_TEMPLATE     = VBoxFetchTarBz2
+linux.amd64.yasm.v1.3.0_INST         = $(KBUILD_DEVTOOLS)/linux.amd64/yasm/v1.3.0/
+linux.amd64.yasm.v1.3.0_SOURCES      = $(VBOX_TOOLSERVER_URL)/linux.amd64.yasm.v1.3.0.tar.bz2
+linux.amd64.yasm.v1.3.0.tar.bz2_MD5  = 484095ec0e0c9bd069d7679a45f1ca7f
+linux.amd64.yasm.v1.3.0.tar.bz2_SIZE = 1003567
+
+
+#
+# Code signing related things.
+#
+ifdef VBOX_SIGNING_MODE
+ FETCHES.darwin.arm64 += darwin.arm64.notarytool.v1.1.4
+ darwin.arm64.notarytool.v1.1.4_TEMPLATE = VBoxFetchTarBz2
+ darwin.arm64.notarytool.v1.1.4_INST     = $(KBUILD_DEVTOOLS)/darwin.arm64/notarytool/v1.1.4/
+ darwin.arm64.notarytool.v1.1.4_SOURCES  = $(VBOX_TOOLSERVER_URL)/darwin.arm64.notarytool.v1.1.4.tar.bz2
+ darwin.arm64.notarytool.v1.1.4.tar.bz2_MD5  = 0d5cc87facb427d165f2b2640f567f01
+ darwin.arm64.notarytool.v1.1.4.tar.bz2_SIZE = 3396901
+endif
+
+#
+# Stuff required to build the documentation.
+#
+if !defined(VBOX_ONLY_ADDITIONS) && !defined(VBOX_ONLY_EXTPACKS) && !defined(VBOX_ONLY_VALIDATIONKIT)
+ FETCHES += common.DocBook.v1.69.1
+ common.DocBook.v1.69.1_TEMPLATE = VBoxFetch
+ common.DocBook.v1.69.1_INST    = $(KBUILD_DEVTOOLS)/common/DocBook/v1.69.1/
+ common.DocBook.v1.69.1_SOURCES = $(VBOX_TOOLSERVER_URL)/common.DocBook.v1.69.1.zip
+ common.DocBook.v1.69.1.zip_MD5 = 75f138a441c76e5a9ada2dd3b2b648f5
+ common.DocBook.v1.69.1.zip_SIZE = 2162453
+
+ FETCHES += common.docbook-xml.v4.5
+ common.docbook-xml.v4.5_TEMPLATE = VBoxFetch
+ common.docbook-xml.v4.5_INST    = $(KBUILD_DEVTOOLS)/common/docbook-xml/v4.5/
+ common.docbook-xml.v4.5_SOURCES = $(VBOX_TOOLSERVER_URL)/common.docbook-xml.v4.5.zip
+ common.docbook-xml.v4.5.zip_MD5 = 03083e288e87a7e829e437358da7ef9e
+ common.docbook-xml.v4.5.zip_SIZE = 98497
+
+endif # VBOX_WITH_DOCS && !VBOX_ONLY_ADDITIONS && !VBOX_ONLY_EXTPACKS && !VBOX_ONLY_VALIDATIONKIT
+
+
+#
+# Open Watcom v2.0 - For building the PXE BIOS and PC BIOS.
+#
+if   defined(VBOX_WITH_OPEN_WATCOM) \
+  && (!defined(VBOX_ONLY_ADDITIONS) || "$(KBUILD_TARGET)" == "os2") \
+  && !defined(VBOX_ONLY_EXTPACKS) \
+  && !defined(VBOX_ONLY_SDK)
+ FETCHES += common.openwatcom-v2.0
+ common.openwatcom-v2.0_TEMPLATE = VBoxFetchTarBz2
+ common.openwatcom-v2.0_INST     = $(KBUILD_DEVTOOLS)/common/openwatcom/v2.0/
+ common.openwatcom-v2.0_SOURCES  = $(VBOX_TOOLSERVER_URL)/common.openwatcom.v2.0.tar.bz2
+ common.openwatcom.v2.0.tar.bz2_MD5  = a3b36b7455628691c6966ad5faceb142
+ common.openwatcom.v2.0.tar.bz2_SIZE = 236826391
+endif
+
+
+#
+# JDK 17+ (DITA-OT 4.x).
+#
+if   defined(VBOX_WITH_DOCS) \
+  && (!defined(VBOX_ONLY_BUILD) || defined(VBOX_ONLY_DOCS)) \
+  && "$(intersects $(KBUILD_TARGET_ARCH),$(VBOX_SUPPORTED_HOST_ARCHS))" != ""
+ ifeq ($(KBUILD_HOST),linux)
+  FETCHES += linux.amd64.jdk.v17.0.12
+  linux.amd64.jdk.v17.0.12_TEMPLATE := VBoxFetchTarBz2
+  linux.amd64.jdk.v17.0.12_INST      = $(KBUILD_DEVTOOLS)/linux.amd64/jdk/v17.0.12/
+  linux.amd64.jdk.v17.0.12_SOURCES   = $(VBOX_TOOLSERVER_URL)/linux.amd64.jdk.v17.0.12.tar.bz2
+  linux.amd64.jdk.v17.0.12.tar.bz2_MD5   := e3cfe78b37e8a406076269f4a97cbbe9
+  linux.amd64.jdk.v17.0.12.tar.bz2_SIZE  := 172067559
+ endif
+endif
+
+
+#
+# The Qt GUI.
+#
+if   (defined(VBOX_WITH_QTGUI) || defined(VBOX_WITH_DOCS_QHELP) || defined(VBOX_WITH_NLS)) \
+  && !defined(VBOX_ONLY_ADDITIONS) && !defined(VBOX_ONLY_VALIDATIONKIT)
+ if1of (darwin.arm64, $(KBUILD_HOST).$(KBUILD_HOST_ARCH) $(KBUILD_TARGET).$(KBUILD_TARGET_ARCH))
+  FETCHES += darwin.arm64.qt.v6.8.0-r457
+  darwin.arm64.qt.v6.8.0-r457_TEMPLATE = VBoxFetchTarBz2
+  darwin.arm64.qt.v6.8.0-r457_INST     = $(KBUILD_DEVTOOLS)/darwin.arm64/qt/v6.8.0-r457/
+  darwin.arm64.qt.v6.8.0-r457_SOURCES  = $(VBOX_TOOLSERVER_URL)/darwin.arm64.qt.v6.8.0-r457.tar.bz2
+  darwin.arm64.qt.v6.8.0-r457.tar.bz2_MD5  = da5fe0589ddb7d1e1a83be5f0fb3dcba
+  darwin.arm64.qt.v6.8.0-r457.tar.bz2_SIZE = 166958345
+  ifdef VBOX_WITH_QT_DSYMS
+   darwin.arm64.qt.v6.8.0-r457_SOURCES  += $(VBOX_TOOLSERVER_URL)/darwin.arm64.qt.dsym.v6.8.0-r457.tar.bz2
+   darwin.arm64.qt.dsym.v6.8.0-r457.tar.bz2_MD5  = ec025d38db9aab6f05bb2064f233f14a
+   darwin.arm64.qt.dsym.v6.8.0-r457.tar.bz2_SIZE = 649267704
+  endif
+
+ endif
+
+ if1of (linux.amd64, $(KBUILD_HOST).$(KBUILD_HOST_ARCH) $(KBUILD_TARGET).$(KBUILD_TARGET_ARCH))
+  FETCHES += linux.amd64.qt.v6.8.0-r457
+  linux.amd64.qt.v6.8.0-r457_TEMPLATE = VBoxFetchTarBz2
+  linux.amd64.qt.v6.8.0-r457_INST     = $(KBUILD_DEVTOOLS)/linux.amd64/qt/v6.8.0-r457/
+  linux.amd64.qt.v6.8.0-r457_SOURCES  = $(VBOX_TOOLSERVER_URL)/linux.amd64.qt.v6.8.0-r457.tar.bz2
+  linux.amd64.qt.v6.8.0-r457.tar.bz2_MD5  = 0782765faaa206344c795705eff7ed11
+  linux.amd64.qt.v6.8.0-r457.tar.bz2_SIZE = 315956865
+  ifdef VBOX_WITH_QT_DSYMS
+   linux.amd64.qt.v6.8.0-r457_SOURCES  += $(VBOX_TOOLSERVER_URL)/linux.amd64.qt.dsym.v6.8.0-r457.tar.bz2
+   linux.amd64.qt.dsym.v6.8.0-r457.tar.bz2_MD5  = ac8ac9ed29b91cd042e0e5cb02be985a
+   linux.amd64.qt.dsym.v6.8.0-r457.tar.bz2_SIZE = 1930705011
+  endif
+
+ endif
+endif
+
+
+#
+# makeself
+#
+FETCHES += common.makeself.v2.7.1
+common.makeself.v2.7.1_TEMPLATE = VBoxFetchTarBz2
+common.makeself.v2.7.1_INST     = $(KBUILD_DEVTOOLS)/common/makeself/v2.7.1/
+common.makeself.v2.7.1_SOURCES  = $(VBOX_TOOLSERVER_URL)/common.makeself.v2.7.1.tar.bz2
+common.makeself.v2.7.1.tar.bz2_MD5  = 9f9fa4d63ceb609703170adcd0a7a035
+common.makeself.v2.7.1.tar.bz2_SIZE = 45009
+
+
+#
+# gSOAP
+#
+FETCHES += common.gsoap.v2.8.147
+common.gsoap.v2.8.147_TEMPLATE = VBoxFetch
+common.gsoap.v2.8.147_INST     = $(KBUILD_DEVTOOLS)/common/gsoap/v2.8.147/
+common.gsoap.v2.8.147_SOURCES  = $(VBOX_TOOLSERVER_URL)/common.gsoap.v2.8.147.zip
+common.gsoap.v2.8.147.zip_MD5  = 7a638e45442373f425c2f169759211de
+common.gsoap.v2.8.147.zip_SIZE = 1692522
+
+
+#
+# JDK 1.6.0 (XPCOM/Java bridge)
+#
+ifdef VBOX_WITH_JXPCOM
+ if   "$(KBUILD_HOST)" == "linux" \
+   || (defined(VBOX_ONLY_SDK_IN_VM) && "$(KBUILD_TARGET)" == "linux") # SDK build uses KBUILD_TARGET, see sdk-fetch
+  FETCHES += linux.amd64.jdk.v1.6.0.u45
+  linux.amd64.jdk.v1.6.0.u45_TEMPLATE = VBoxFetchTarBz2
+  linux.amd64.jdk.v1.6.0.u45_INST     = $(KBUILD_DEVTOOLS)/linux.amd64/jdk1.6.0_45/
+  linux.amd64.jdk.v1.6.0.u45_SOURCES  = $(VBOX_TOOLSERVER_URL)/linux.amd64.jdk.v1.6.0.u45.tar.bz2
+  linux.amd64.jdk.v1.6.0.u45.tar.bz2_MD5  = 40bcea57000fb992cc11bc67f782defb
+  linux.amd64.jdk.v1.6.0.u45.tar.bz2_SIZE = 75248122
+ endif
+endif
+
+
+#
+# The HLSL to SPIR-V compiler required to compile shaders for DXVK.
+#
+if defined(VBOX_WITH_DXVK) && !defined(VBOX_ONLY_SDK)
+ FETCHES.linux.amd64 += linux.amd64.glslang.v11.7.0
+ linux.amd64.glslang.v11.7.0_TEMPLATE     = VBoxFetchTarBz2
+ linux.amd64.glslang.v11.7.0_INST         = $(KBUILD_DEVTOOLS)/linux.amd64/glslang/v11.7.0/
+ linux.amd64.glslang.v11.7.0_SOURCES      = $(VBOX_TOOLSERVER_URL)/linux.amd64.glslang.v11.7.0.tar.bz2
+ linux.amd64.glslang.v11.7.0.tar.bz2_MD5  = 91a225cafa46760dedb93ce231d875fa
+ linux.amd64.glslang.v11.7.0.tar.bz2_SIZE = 2391057
+endif
+
+
+#
+# LLVM 15.0.7 required for the DXBC -> Metal shader transpiler in DXMT
+#
+ifdef VBOX_WITH_DXMT
+ FETCHES.darwin.arm64 += darwin.arm64.llvm.v15.0.7
+ darwin.arm64.llvm.v15.0.7_TEMPLATE = VBoxFetchTarBz2
+ darwin.arm64.llvm.v15.0.7_INST     = $(KBUILD_DEVTOOLS)/darwin.arm64/llvm/v15.0.7/
+ darwin.arm64.llvm.v15.0.7_SOURCES  = $(VBOX_TOOLSERVER_URL)/darwin.arm64.llvm.v15.0.7.tar.bz2
+ darwin.arm64.llvm.v15.0.7_MD5  = 312a8fea1ddfd4d7cd28322b4720bdb4
+ darwin.arm64.llvm.v15.0.7_SIZE = 25137594
+
+ FETCHES.darwin += darwin.metal.v14.3.1
+ darwin.metal.v14.3.1_TEMPLATE = VBoxFetchTarBz2
+ darwin.metal.v14.3.1_INST     = $(KBUILD_DEVTOOLS)/darwin/metal/v14.3.1/
+ darwin.metal.v14.3.1_SOURCES  = $(VBOX_TOOLSERVER_URL)/darwin.metal.v14.3.1.tar.bz2
+ darwin.metal.v14.3.1.tar_MD5  = c979ab86731dd0f786da124ab2c9ca15
+ darwin.metal.v14.3.1.tar_SIZE = 39303806
+
+ #
+ # We need the 14.5 SDK in order to build DXMT if the rest uses something older
+ #
+ if "$(VBOX_DEF_MACOSX_VERSION_MIN)" vlt "14.5"
+  FETCHES += darwin.sdk.macosx.v14.5
+  darwin.sdk.macosx.v14.5_TEMPLATE      = VBoxFetchTarBz2
+  darwin.sdk.macosx.v14.5_INST          = $(KBUILD_DEVTOOLS)/darwin/SDKs/MacOSX14.5.sdk/
+  darwin.sdk.macosx.v14.5_SOURCES       = $(VBOX_TOOLSERVER_URL)/darwin.sdk.macosx.v14.5.tar.bz2
+  darwin.sdk.macosx.v14.5.tar.bz2_MD5   = 03abee33a8c75ab599af5870fc110e4b
+  darwin.sdk.macosx.v14.5.tar.bz2_SIZE  = 63062825
+ endif
+endif
+
+#
+# clang toolchain for cross compilation or when building the UEFI firmware images
+#
+if   (   defined(VBOX_WITH_VIRT_ARMV8) \
+  || defined(VBOX_WITH_DXMT)) \
+  && (   (!defined(VBOX_ONLY_ADDITIONS) && !defined(VBOX_ONLY_EXTPACKS)) \
+  || defined(VBOX_ONLY_EFI) \
+  || "$(KBUILD_HOST)" != "$(KBUILD_TARGET)")
+
+ FETCHES.darwin.arm64 += darwin.arm64.clang.v20.1.1
+ darwin.arm64.clang.v20.1.1_TEMPLATE = VBoxFetchTarBz2
+ darwin.arm64.clang.v20.1.1_INST     = $(KBUILD_DEVTOOLS)/darwin.arm64/clang/v20.1.1/
+ darwin.arm64.clang.v20.1.1_SOURCES  = $(VBOX_TOOLSERVER_URL)/darwin.arm64.clang.v20.1.1.tar.bz2
+ darwin.arm64.clang.v20.1.1_MD5      = 506da732ae43a86e762e881a10b4526e
+ darwin.arm64.clang.v20.1.1_SIZE     = 113653621
+
+ FETCHES.linux.amd64 += linux.amd64.clang.v20.1.1
+ linux.amd64.clang.v20.1.1_TEMPLATE = VBoxFetchTarBz2
+ linux.amd64.clang.v20.1.1_INST     = $(KBUILD_DEVTOOLS)/linux.amd64/clang/v20.1.1/
+ linux.amd64.clang.v20.1.1_SOURCES  = $(VBOX_TOOLSERVER_URL)/linux.amd64.clang.v20.1.1.tar.bz2
+ linux.amd64.clang.v20.1.1_MD5      = 9b977f210999869b976afab4e0f9355f
+ linux.amd64.clang.v20.1.1_SIZE     = 301967305
+
+endif
+
+
+# done
+include $(FILE_KBUILD_FOOTER)
+
+## add tools fetching to the 'up' / 'update' target.
+up update::
+	$(MAKE) -f $(MAKEFILE) fetch

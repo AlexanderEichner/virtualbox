@@ -61,6 +61,7 @@ TOOL_VBoxXClangMacho_PCH       ?= $(TOOL_VBoxXClangMacho_CXX)
 TOOL_VBoxXClangMacho_OBJC      ?= $(TOOL_VBoxXClangMacho_PREFIX)clang$(TOOL_VBoxXClangMacho_SUFFIX)
 TOOL_VBoxXClangMacho_OBJCXX    ?= $(TOOL_VBoxXClangMacho_PREFIX)clang$(TOOL_VBoxXClangMacho_SUFFIX)
 TOOL_VBoxXClangMacho_AS        ?= $(TOOL_VBoxXClangMacho_PREFIX)clang$(TOOL_VBoxXClangMacho_SUFFIX)
+TOOL_VBoxXClangMacho_LLD       ?= $(TOOL_VBoxXClangMacho_PREFIX)ld64.lld$(TOOL_VBoxXClangMacho_SUFFIX)
 TOOL_VBoxXClangMacho_LD        ?= $(TOOL_VBoxXClangMacho_PREFIX)clang++$(TOOL_VBoxXClangMacho_SUFFIX)
 TOOL_VBoxXClangMacho_LD_SYSMOD ?= $(TOOL_VBoxXClangMacho_PREFIX)clang++$(TOOL_VBoxXClangMacho_SUFFIX)
 TOOL_VBoxXClangMacho_LDFLAGS.dll ?= -dynamiclib
@@ -76,7 +77,7 @@ TOOL_VBoxXClangMacho_STRIP_SYSMOD  ?= $(TOOL_VBoxXClangMacho_STRIP) -S
 
 # General Properties used by kBuild
 TOOL_VBoxXClangMacho_COBJSUFF         ?= .o
-TOOL_VBoxXClangMacho_CFLAGS           ?=
+TOOL_VBoxXClangMacho_CFLAGS           ?= --target=$(VBoxXClangMacho_TARGET_TRIPLE)
 TOOL_VBoxXClangMacho_CFLAGS.debug     ?= -g
 TOOL_VBoxXClangMacho_CFLAGS.profile   ?= -O2 #-g -pg
 TOOL_VBoxXClangMacho_CFLAGS.release   ?= -O2
@@ -84,7 +85,7 @@ TOOL_VBoxXClangMacho_CINCS            ?=
 TOOL_VBoxXClangMacho_CDEFS            ?=
 
 TOOL_VBoxXClangMacho_CXXOBJSUFF       ?= .o
-TOOL_VBoxXClangMacho_CXXFLAGS         ?=
+TOOL_VBoxXClangMacho_CXXFLAGS         ?= --target=$(VBoxXClangMacho_TARGET_TRIPLE)
 TOOL_VBoxXClangMacho_CXXFLAGS.debug   ?= -g
 TOOL_VBoxXClangMacho_CXXFLAGS.profile ?= -O2 #-g -pg
 TOOL_VBoxXClangMacho_CXXFLAGS.release ?= -O2
@@ -100,7 +101,7 @@ TOOL_VBoxXClangMacho_PCHINCS          ?= $(TOOL_VBoxXClangMacho_CXXINCS)
 TOOL_VBoxXClangMacho_PCHDEFS          ?= $(TOOL_VBoxXClangMacho_CXXDEFS)
 
 TOOL_VBoxXClangMacho_OBJCOBJSUFF      ?= .o
-TOOL_VBoxXClangMacho_OBJCFLAGS        ?=
+TOOL_VBoxXClangMacho_OBJCFLAGS        ?= --target=$(VBoxXClangMacho_TARGET_TRIPLE)
 TOOL_VBoxXClangMacho_OBJCFLAGS.debug  ?= -g
 TOOL_VBoxXClangMacho_OBJCFLAGS.profile ?= -O2 #-g -pg
 TOOL_VBoxXClangMacho_OBJCFLAGS.release ?= -O2
@@ -108,14 +109,14 @@ TOOL_VBoxXClangMacho_OBJCINCS         ?=
 TOOL_VBoxXClangMacho_OBJCDEFS         ?=
 
 TOOL_VBoxXClangMacho_OBJCXXOBJSUFF        ?= .o
-TOOL_VBoxXClangMacho_OBJCXXFLAGS          ?=
+TOOL_VBoxXClangMacho_OBJCXXFLAGS          ?= --target=$(VBoxXClangMacho_TARGET_TRIPLE)
 TOOL_VBoxXClangMacho_OBJCXXFLAGS.debug    ?= -g
 TOOL_VBoxXClangMacho_OBJCXXFLAGS.profile  ?= -O2 #-g -pg
 TOOL_VBoxXClangMacho_OBJCXXFLAGS.release  ?= -O2
 TOOL_VBoxXClangMacho_OBJCXXINCS           ?=
 TOOL_VBoxXClangMacho_OBJCXXDEFS           ?=
 
-TOOL_VBoxXClangMacho_ASFLAGS          ?= -x assembler-with-cpp
+TOOL_VBoxXClangMacho_ASFLAGS          ?= --target=$(VBoxXClangMacho_TARGET_TRIPLE) -x assembler-with-cpp
 TOOL_VBoxXClangMacho_ASFLAGS.debug    ?= -g
 TOOL_VBoxXClangMacho_ASFLAGS.profile  ?= -g
 TOOL_VBoxXClangMacho_ASOBJSUFF        ?= .o
@@ -123,7 +124,7 @@ TOOL_VBoxXClangMacho_ASOBJSUFF        ?= .o
 TOOL_VBoxXClangMacho_ARFLAGS          ?= -c -rs
 TOOL_VBoxXClangMacho_ARLIBSUFF        ?= .a
 
-TOOL_VBoxXClangMacho_LDFLAGS          ?=
+TOOL_VBoxXClangMacho_LDFLAGS          ?= --target=$(VBoxXClangMacho_TARGET_TRIPLE) -fuse-ld=lld --ld-path=$(TOOL_VBoxXClangMacho_LLD)
 TOOL_VBoxXClangMacho_LDFLAGS.debug    ?= -g
 TOOL_VBoxXClangMacho_LDFLAGS.profile  ?= -g
 
