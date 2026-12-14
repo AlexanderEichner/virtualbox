@@ -39,12 +39,12 @@ issues with software configuration or networking using VMs
 #product_name() is installed on the _host operating system_. The _host_ is the physical computer,
 such as a laptop or server, where you run #product_name() and the virtual machines you create or
 import. There are versions of #product_name() for Windows, macOS, Linux, and Oracle Solaris
-hosts. See @choose-inst-pkg for more information. The
+hosts. See #myref(<choose-inst-pkg>) for more information. The
 #product_name() Package consists is licensed under the GNU General Public License V3.
 
 The _guest operating system (guest OS)_ is the OS that is running inside a virtual machine.
 Theoretically, #product_name() can run any x86 OS such as DOS, Windows, OS/2, FreeBSD,
-and OpenBSD on an x86_64 host. It can also run a selection of Arm guests on Arm hosts. See @guest-systems
+and OpenBSD on an x86_64 host. It can also run a selection of Arm guests on Arm hosts. See #myref(<guest-systems>)
 
 The _virtual machine (VM)_ is the special environment that #product_name() creates for your
 guest OS while it is running. In other words, you run your guest OS in a VM. Normally, a VM is

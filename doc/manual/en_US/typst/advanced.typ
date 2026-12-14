@@ -821,26 +821,285 @@ net1              Ethernet             up         1000   full      vboxnet0]
 
 == Starting #product_name() Web Service Automatically
 
-=== Linux: Starting the Web Service With init
+    The #product_name() web service, #userinput[vboxwebsrv], is used for controlling #product_name() remotely.
+    It is documented in detail in the #product_name() Software Development Kit (SDK). See #myref(<VBoxAPI>).
+    Web service start scripts are available for supported host operating systems.
+    The following sections describe how to use the scripts. The #product_name() web service is never started
+    automatically as a result of a standard installation.
+
+
+=== Linux: Starting the Web Service With init <vboxwebsrv-linux>
+
+    On Linux, the web service can be automatically started during host boot by adding appropriate parameters to the
+    file #filepath[/etc/default/virtualbox]. There is one mandatory parameter, #codeph[VBOXWEB_USER], which must be
+    set to the user which will later start the VMs. The parameters in the following table all start with the #codeph[VBOXWEB\_] prefix string.
+    For example: #codeph[VBOXWEB_HOST] and #codeph[VBOXWEB_PORT].
+
+#table(
+    columns: 3,
+    table.header([*Parameter*], [*Description*], [*Default*]),
+    [#codeph[USER]],               [The user which the web service runs as],                       [],
+    [#codeph[HOST]],               [The host to bind the web service to],                          [localhost],
+    [#codeph[PORT]],               [The port to bind the web service to],                          [18083],
+    [#codeph[SSL_KEYFILE]],        [Server key and certificate file, in PEM format],               [],
+    [#codeph[SSL_PASSWORDFILE]],   [File name for password to server key],                         [],
+    [#codeph[SSL_CACERT]],         [CA certificate file, in PEM format],                           [],
+    [#codeph[SSL_CAPATH]],         [CA certificate path],                                          [],
+    [#codeph[SSL_DHFILE]],         [DH file name or DH key length in bits],                        [],
+    [#codeph[SSL_RANDFILE]],       [File containing seed for random number generator],             [],
+    [#codeph[TIMEOUT]],            [Session timeout in seconds, 0 disables timeouts],              [300],
+    [#codeph[CHECK_INTERVAL]],     [Frequency of timeout checks in seconds],                       [5],
+    [#codeph[THREADS]],            [Maximum number of worker threads to run in parallel],          [100],
+    [#codeph[KEEPALIVE]],          [Maximum number of requests before a socket will be closed],    [100],
+    [#codeph[ROTATE]],             [Number of log files, 0 disables log rotation],                 [10],
+    [#codeph[LOGSIZE]],            [Maximum log file size to trigger rotation, in bytes],          [1MB],
+    [#codeph[LOGINTERVAL]],        [Maximum time interval to trigger log rotation, in seconds],    [1 day]
+)
+
+    Setting the parameter #codeph[SSL_KEYFILE] enables the SSL/TLS support. Using encryption is strongly
+    encouraged, as otherwise everything, including passwords, is transferred in clear text.
+
 
 === Oracle Solaris: Starting the Web Sevice with SMF
 
+    On Oracle Solaris hosts, the #product_name() web service daemon is integrated into the SMF framework.
+    You can change the parameters, but do not have to if the defaults below already match your needs:
+    ```bash
+svccfg -s svc:/application/virtualbox/webservice:default setprop config/host=localhost
+svccfg -s svc:/application/virtualbox/webservice:default setprop config/port=18083
+svccfg -s svc:/application/virtualbox/webservice:default setprop config/user=root
+    ```
+
+    The table in #myref(<vboxwebsrv-linux>) showing the parameter names and defaults also
+    applies for Oracle Solaris. The parameter names must be changed to lowercase and a prefix of
+    #codeph[config/] has to be added. For example: #codeph[config/user] or #codeph[config/ssl_keyfile].
+    If you make any change, do not forget to run the following command to put the changes into effect immediately:
+    ```
+svcadm refresh svc:/application/virtualbox/webservice:default
+    ```
+
+    If you forget the above command then the previous settings are used when enabling the service. Check the current
+    property settings as follows:
+    ```bash
+svcprop -p config svc:/application/virtualbox/webservice:default
+    ```
+
+    When everything is configured correctly you can start the #product_name() web service with the following command:
+    ```bash
+svcadm enable svc:/application/virtualbox/webservice:default
+    ```
+
+    For more information about SMF, please refer to the Oracle Solaris documentation.
+
+
 === macOS: Starting the Web Service with launchd
 
+    On macOS, launchd is used to start the #product_name() webservice. An example configuration file can be found in
+    #filepath[\$HOME/Library/LaunchAgents/org.virtualbox.vboxwebsrv.plist]. It can be enabled by changing the
+    #codeph[Disabled] key from #codeph[true] to #codeph[false]. To manually start the service use the following command:
+    ```bash
+launchctl load ~/Library/LaunchAgents/org.virtualbox.vboxwebsrv.plist
+    ```
+
+    For additional information on how launchd services could be configured see:
+    #link("https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html").
 
 
 == #product_name() Watchdog
 
+    The memory ballooning service, formerly known as #userinput[VBoxBalloonCtrl], was renamed to
+    VBoxWatchdog. This service now incorporates the following host services that are meant to be run in a server
+    environment:
+    - *Memory ballooning control.* This service automatically takes care of a VM's configured
+       memory balloon. See #myref(<guestadd-balloon>). This service is useful for server environments
+       where VMs may dynamically require more or less memory during runtime.
+
+       The service periodically checks a VM's current memory balloon and its free guest RAM and automatically
+       adjusts the current memory balloon by inflating or deflating it accordingly. This handling only applies to
+       running VMs having recent Guest Additions installed.
+
+    - *Host isolation detection.* This service provides a way to detect whether the host cannot reach the specific #product_name()
+      server instance anymore and take appropriate actions, such as shutting down, saving the current state or even powering down certain VMs.
+
+    All configuration values can be either specified using the command line or global extradata, whereas command line
+    values always have a higher priority when set. Some of the configuration values also be specified on a per-VM
+    basis. So the overall lookup order is: command line, per-VM basis extradata if available, global extradata.
+
+
 === Memory Ballooning Control
+
+    The memory ballooning control inflates and deflates the memory balloon of VMs based on the VMs free memory and the requested maximum balloon size.
+
+    To set up the memory ballooning control the maximum ballooning size a VM can reach needs to be set. This can be specified using the command line,
+    as follows:
+    ```bash
+--balloon-max <Size in MB>
+    ```
+
+    Using a per-VM basis extradata value, as follows:
+    ```bash
+VBoxManage setextradata @VM-Name VBoxInternal2/Watchdog/BalloonCtrl/BalloonSizeMax <Size in MB>
+    ```
+
+    Using a global extradata value, as follows:
+    ```bash
+VBoxManage setextradata global VBoxInternal2/Watchdog/BalloonCtrl/BalloonSizeMax <Size in MB>
+    ```
+
+    #note[
+      If no maximum ballooning size is specified by at least one of the parameters above, no ballooning will be
+      performed at all.
+         ]
+
+    Setting the ballooning increment in MB can be either done using command line, as follows:
+    ```bash
+--balloon-inc <Size in MB>
+    ```
+
+    Using a global extradata value, as follows:
+    ```bash
+VBoxManage setextradata global VBoxInternal2/Watchdog/BalloonCtrl/BalloonIncrementMB <Size in MB>
+    ```
+
+    The default ballooning increment is 256 MB if not specified.
+
+    The same options apply for a ballooning decrement. Using the command line, as follows:
+    ```bash
+--balloon-dec <Size in MB>
+    ```
+
+    Using a global extradata value, as follows:
+    ```bash
+VBoxManage setextradata global VBoxInternal2/Watchdog/BalloonCtrl/BalloonDecrementMB <Size in MB>
+    ```
+
+    The default ballooning decrement is 128 MB if not specified.
+
+    The lower limit in MB for a balloon can be defined using the command line, as follows:
+    ```bash
+--balloon-lower-limit <Size in MB>
+    ```
+
+    Using a global extradata value, as follows:
+    ```bash
+VBoxManage setextradata global VBoxInternal2/Watchdog/BalloonCtrl/BalloonLowerLimitMB <Size in MB>
+    ```
+
+    The default lower limit is 128 MB if not specified.
+
 
 === Host Isolation Detection
 
+    To detect whether a host is being isolated, that is, the host cannot reach the #product_name() server instance anymore,
+    the host needs to set an alternating value to a global extradata value within a time period. If this value is not set
+    within that time period a timeout occurred and the so-called host isolation response will be performed to the VMs handled.
+    Which VMs are handled can be controlled by defining VM groups and assigning VMs to those groups. By default no groups are set,
+    meaning that all VMs on the server will be handled when no host response is received within 30 seconds.
+
+    Set the groups handled by the host isolation detection using the following command line:
+    ```bash
+--apimon-groups=<string[,stringN]>
+    ```
+
+    Using a global extradata value, as follows:
+    ```bash
+VBoxManage setextradata global VBoxInternal2/Watchdog/APIMonitor/Groups <string[,stringN]>
+    ```
+
+    Set the host isolation timeout using the following command line:
+    ```bash
+--apimon-isln-timeout=<ms>
+    ```
+
+    Using a global extradata value, as follows:
+    ```bash
+VBoxManage setextradata global VBoxInternal2/Watchdog/APIMonitor/IsolationTimeoutMS <ms>
+    ```
+
+    Set the actual host isolation response using the following command line:
+    ```bash
+--apimon-isln-response=<cmd>
+    ```
+
+    <p>Using a global extradata value, as follows: </p>
+    ```bash
+VBoxManage setextradata global VBoxInternal2/Watchdog/APIMonitor/IsolationResponse <cmd>
+    ```
+
+    The following response commands are available:
+    - #codeph[none]. This has no effect.
+    - #codeph[pause]. Pauses the execution of a VM.
+    - #codeph[poweroff]. Shuts down the VM by pressing the virtual power button. The VM will not have the chance of
+      saving any data or veto the shutdown process.
+    - #codeph[save]. Saves the current machine state and then powers off the VM. If
+      saving the machine state fails the VM will be paused.
+    - #codeph[shutdown]. Shuts down the VM in a gentle way by sending an #codeph[ACPI] shutdown event to
+      the VM's operating system. The OS then has the chance of doing a clean shutdown.
+
+
 === More Information
 
-=== Linux: Starting the Watchdog Service With init
+    For more advanced options and parameters like verbose logging check the built-in command line help accessible
+    with #codeph[--help].
+
+
+=== Linux: Starting the Watchdog Service With init <vboxwatchdog-linux>
+
+    On Linux, the watchdog service can be automatically started during host boot by adding appropriate parameters to
+    the file #filepath[/etc/default/virtualbox]. There is one mandatory parameter, #codeph[VBOXWATCHDOG_USER],
+    which must be set to the user which will later start the VMs. For backward compatibility you can also specify
+    #codeph[VBOXBALLOONCTRL_USER].
+
+    The parameters in the following table all start with the #codeph[VBOXWATCHDOG\_] prefix string. For
+    example: #codeph[VBOXWATCHDOG_BALLOON_INTERVAL] and #codeph[VBOXWATCHDOG_LOGSIZE]. Legacy
+    parameters such as #codeph[VBOXBALLOONCTRL\_INTERVAL] can still be used.
+
+#table(
+    columns: 3,
+    table.header([*Parameter*], [*Description*], [*Default*]),
+    [#codeph[USER]],                 [The user which the web service runs as],                              [],
+    [#codeph[ROTATE]],               [Number of log files, 0 disables log rotation],                        [10],
+    [#codeph[LOGSIZE]],              [Maximum log file size to trigger rotation, in bytes],                 [1MB],
+    [#codeph[LOGINTERVAL]],          [Maximum time interval to trigger log rotation, in seconds],           [1 day],
+    [#codeph[BALLOON_INTERVAL]],     [Interval for checking the balloon size, in milliseconds],             [30000],
+    [#codeph[BALLOON_INCREMENT]],    [Balloon size increment, in megabytes],                                [256],
+    [#codeph[BALLOON_DECREMENT]],    [Balloon size decrement, in megabytes],                                [128],
+    [#codeph[BALLOON_LOWERLIMIT]],   [Balloon size lower limit, in megabytes],                              [64],
+    [#codeph[BALLOON_SAFETYMARGIN]], [Free memory required for decreasing the balloon size, in megabytes],  [1024],
+    ) <table-vboxwatchdog-config-params>
+
 
 === Oracle Solaris: Starting the Watchdog Service with SMF
 
+    On Oracle Solaris hosts, the #product_name() watchdog service daemon is integrated into
+    the SMF framework. You can change the parameters, but do not have to if the defaults already match your needs:
+    ```bash
+svccfg -s svc:/application/virtualbox/balloonctrl:default setprop \
+    config/balloon_interval=10000
+svccfg -s svc:/application/virtualbox/balloonctrl:default setprop \
+    config/balloon_safetymargin=134217728
+    ```
+
+    #myref(<table-vboxwatchdog-config-params>) also applies for Oracle Solaris. The parameter names must be changed to
+    lowercase and a prefix of #codeph[config/] has to be added. For example: #codeph[config/user] or
+    #codeph[config/balloon_safetymargin]. If you made any change, do not forget to run the following command to put the
+    changes into effect immediately:
+    ```bash
+svcadm refresh svc:/application/virtualbox/balloonctrl:default
+    ```
+
+    If you forget the above command then the previous settings will be used when enabling the service. Check the
+    current property settings with the following command:
+    ```bash
+svcprop -p config svc:/application/virtualbox/balloonctrl:default
+    ```
+
+    When everything is configured correctly you can start the #product_name() watchdog service with the following command:
+    ```bash
+svcadm enable svc:/application/virtualbox/balloonctrl:default
+    ```
+
+    For more information about SMF, please refer to the Oracle Solaris documentation.
 
 
 == Other Extension Packs
@@ -850,6 +1109,7 @@ net1              Ethernet             up         1000   full      vboxnet0]
 == Starting Virtual Machines During System Boot
 
     You can start VMs automatically during system boot on Linux, Oracle Solaris, and macOS platforms for all users.
+
 
 === Linux: Starting the Autostart Service with init <autostart-linux>
 

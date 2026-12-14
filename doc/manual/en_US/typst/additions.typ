@@ -95,7 +95,7 @@ VBoxWindowsAdditions.exe /extract
 
     The #product_name Guest Additions for Linux are a set of device drivers and system applications that
     may be installed in the guest operating system. The Linux Guest Additions will run on VMs running these
-    versions of Linux. See also @host-guest-matrix.
+    versions of Linux. See also #myref(<host-guest-matrix>).
 
     #section[Arm64 VMs]
 

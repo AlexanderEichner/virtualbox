@@ -2,7 +2,7 @@
 
 = Customizing #product_name()
 
-== #product_name() Programming Interfaces <VirtualBoxAPI>
+== #product_name() Programming Interfaces <VBoxAPI>
 
     #product_name() comes with comprehensive support for third-party developers.
     The so-called _Main API_ of #product_name() exposes the entire feature set of the virtualization engine.
