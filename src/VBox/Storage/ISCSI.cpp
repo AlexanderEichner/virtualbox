@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -642,7 +643,7 @@ typedef struct ISCSIIMAGE
 *********************************************************************************************************************************/
 
 /** Default initiator basename. */
-static const char *s_iscsiDefaultInitiatorBasename = "iqn.2009-08.com.sun.virtualbox.initiator";
+static const char *s_iscsiDefaultInitiatorBasename = "iqn.2009-08.org.vboxnameplaceholder.initiator";
 
 /** Default LUN. */
 static const char *s_iscsiConfigDefaultLUN = "0";

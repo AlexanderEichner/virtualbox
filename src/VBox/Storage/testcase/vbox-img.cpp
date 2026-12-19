@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1128,7 +1129,7 @@ static int handleConvert(HandlerArg *a)
         /* Will be stored in the destination image if it is a streamOptimized
          * VMDK, but it isn't really relevant - use it for "branding". */
         if (!RTStrICmp(pszDstFormat, "VMDK"))
-            pszDstFilename = "VirtualBoxStream.vmdk";
+            pszDstFilename = "VBoxNamePlaceholderStream.vmdk";
         else
             pszDstFilename = "stdout";
     }
