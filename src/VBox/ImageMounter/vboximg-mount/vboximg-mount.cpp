@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2009-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -224,7 +225,7 @@ briefUsage()
 {
     RTPrintf("usage: vboximg-mount [options] <mount point directory path>\n\n"
         "vboximg-mount options:\n\n"
-        "  [ { -i | --image } <specifier> ]   VirtualBox disk base image or snapshot,\n"
+        "  [ { -i | --image } <specifier> ]   VBoxNamePlaceholder disk base image or snapshot,\n"
         "                                     specified by UUID or path\n"
         "\n"
         "  [ { -l | --list } ]                If --image specified, list its partitions,\n"
@@ -254,7 +255,7 @@ briefUsage()
         "  [ { --help | -h | -? } ]           Display this usage information.\n"
     );
     RTPrintf("\n"
-      "vboximg-mount is a utility to make VirtualBox disk images available to the host\n"
+      "vboximg-mount is a utility to make VBoxNamePlaceholder disk images available to the host\n"
       "operating system for privileged or non-privileged access. Any version of the\n"
       "disk can be mounted from its available history of snapshots.\n"
       "\n"
