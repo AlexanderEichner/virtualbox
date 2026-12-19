@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -3127,7 +3128,7 @@ static void hlpPrntf(const char *pszFormat, ...)
  */
 static RTEXITCODE scmHelp(PCRTGETOPTDEF paOpts, size_t cOpts)
 {
-    RTPrintf("VirtualBox Source Code Massager\n"
+    RTPrintf("VBoxNamePlaceholder Source Code Massager\n"
              "\n"
              "Usage: %s [options] <files & dirs>\n"
              "\n"

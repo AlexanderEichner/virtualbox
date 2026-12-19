@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2012-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -2549,7 +2550,7 @@ static RTEXITCODE parseArguments(int argc,  char **argv)
                 else
                 {
                     /* --help or similar */
-                    RTPrintf("VirtualBox Tracepoint Generator\n"
+                    RTPrintf("VBoxNamePlaceholder Tracepoint Generator\n"
                              "\n"
                              "Usage: %s [options]\n"
                              "\n"
