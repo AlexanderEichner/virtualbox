@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -3111,7 +3112,7 @@ VBoxRT_LDFLAGS.win             = /MANIFEST \
 #endif
 
 if1of (VBoxRT, $(DLLS))
- $(call VBOX_SET_VER_INFO_DLL,VBoxRT,VirtualBox Runtime)
+ $(call VBOX_SET_VER_INFO_DLL,VBoxRT,VBoxNamePlaceholder Runtime)
 endif
 
 

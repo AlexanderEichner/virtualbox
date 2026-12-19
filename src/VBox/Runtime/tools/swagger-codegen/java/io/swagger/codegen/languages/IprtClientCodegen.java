@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2018-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -64,7 +65,7 @@ import io.swagger.util.Json; // for debugging
 
 public class IprtClientCodegen extends AbstractCppCodegen
 {
-    public static final String PROJECT_NAME = "VirtualBox";
+    public static final String PROJECT_NAME = "VBoxNamePlaceholder";
     public static final String PREFIX       = "IprtSwg";
 
     /** @name CLI options

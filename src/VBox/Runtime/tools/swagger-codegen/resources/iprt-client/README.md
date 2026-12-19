@@ -1,2 +1,2 @@
-VirtualBox IPRT Client.
+VBoxNamePlaceholder IPRT Client.
 
