@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -37,16 +38,16 @@ rm -f /etc/vbox/license_agreed
 rm -f /etc/vbox/module_not_compiled
 
 # defaults
-[ -r /etc/default/virtualbox ] && . /etc/default/virtualbox
+[ -r /etc/default/vboxnameplaceholder ] && . /etc/default/vboxnameplaceholder
 
 . /usr/share/debconf/confmodule
 db_version 2.0
 db_capb backup
 
-if ! /usr/lib/virtualbox/prerm-common.sh > /dev/null 2>&1; then
+if ! /usr/lib/vboxnameplaceholder/prerm-common.sh > /dev/null 2>&1; then
   if [ "$1" != "failed-upgrade" ]; then
-    db_fset virtualbox/old-running seen false || true
-    db_input critical virtualbox/old-running || true
+    db_fset vboxnameplaceholder/old-running seen false || true
+    db_input critical vboxnameplaceholder/old-running || true
     db_go || true
   fi
   exit 1

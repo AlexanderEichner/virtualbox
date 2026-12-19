@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -38,7 +39,7 @@
 LOG="/var/log/vbox-install.log"
 
 # defaults
-[ -r /etc/default/virtualbox ] && . /etc/default/virtualbox
+[ -r /etc/default/vboxnameplaceholder ] && . /etc/default/vboxnameplaceholder
 
 if [ "$1" = "configure" ]; then
 
@@ -57,38 +58,38 @@ if [ "$1" = "configure" ]; then
     rm /etc/vbox/vbox.cfg
   fi
 
-  # create users groups (disable with INSTALL_NO_GROUP=1 in /etc/default/virtualbox)
+  # create users groups (disable with INSTALL_NO_GROUP=1 in /etc/default/vboxnameplaceholder)
   if [ "$INSTALL_NO_GROUP" != "1" ]; then
-    db_input low virtualbox/group-vboxusers || true
+    db_input low vboxnameplaceholder/group-vboxusers || true
     db_go || true
     addgroup --system vboxusers || true
   fi
 
   # The starters need to be set-uid-to-root. They drop the privileges before
   # starting the real frontend.
-  if ! dpkg-statoverride --list /usr/lib/virtualbox/VirtualBoxVM > /dev/null 2>&1; then
-    chmod 4511 /usr/lib/virtualbox/VirtualBoxVM
+  if ! dpkg-statoverride --list /usr/lib/vboxnameplaceholder/VBoxNamePlaceholderVM > /dev/null 2>&1; then
+    chmod 4511 /usr/lib/vboxnameplaceholder/VBoxNamePlaceholderVM
   fi
-  if ! dpkg-statoverride --list /usr/lib/virtualbox/VBoxHeadless > /dev/null 2>&1; then
-    chmod 4511 /usr/lib/virtualbox/VBoxHeadless
+  if ! dpkg-statoverride --list /usr/lib/vboxnameplaceholder/VBoxHeadless > /dev/null 2>&1; then
+    chmod 4511 /usr/lib/vboxnameplaceholder/VBoxHeadless
   fi
-  if [ -x /usr/lib/virtualbox/VBoxSDL ]; then
-    if ! dpkg-statoverride --list /usr/lib/virtualbox/VBoxSDL > /dev/null 2>&1; then
-      chmod 4511 /usr/lib/virtualbox/VBoxSDL
+  if [ -x /usr/lib/vboxnameplaceholder/VBoxSDL ]; then
+    if ! dpkg-statoverride --list /usr/lib/vboxnameplaceholder/VBoxSDL > /dev/null 2>&1; then
+      chmod 4511 /usr/lib/vboxnameplaceholder/VBoxSDL
     fi
   fi
-  if ! dpkg-statoverride --list /usr/lib/virtualbox/VBoxNetDHCP > /dev/null 2>&1; then
-    chmod 4511 /usr/lib/virtualbox/VBoxNetDHCP
+  if ! dpkg-statoverride --list /usr/lib/vboxnameplaceholder/VBoxNetDHCP > /dev/null 2>&1; then
+    chmod 4511 /usr/lib/vboxnameplaceholder/VBoxNetDHCP
   fi
-  if ! dpkg-statoverride --list /usr/lib/virtualbox/VBoxNetNAT > /dev/null 2>&1; then
-    chmod 4511 /usr/lib/virtualbox/VBoxNetNAT
+  if ! dpkg-statoverride --list /usr/lib/vboxnameplaceholder/VBoxNetNAT > /dev/null 2>&1; then
+    chmod 4511 /usr/lib/vboxnameplaceholder/VBoxNetNAT
   fi
-  if ! dpkg-statoverride --list /usr/lib/virtualbox/VBoxNetAdpCtl > /dev/null 2>&1; then
-    chmod 4511 /usr/lib/virtualbox/VBoxNetAdpCtl
+  if ! dpkg-statoverride --list /usr/lib/vboxnameplaceholder/VBoxNetAdpCtl > /dev/null 2>&1; then
+    chmod 4511 /usr/lib/vboxnameplaceholder/VBoxNetAdpCtl
   fi
-  if [ -x /usr/lib/virtualbox/VBoxVolInfo ]; then
-    if ! dpkg-statoverride --list /usr/lib/virtualbox/VBoxVolInfo > /dev/null 2>&1; then
-      chmod 4511 /usr/lib/virtualbox/VBoxVolInfo
+  if [ -x /usr/lib/vboxnameplaceholder/VBoxVolInfo ]; then
+    if ! dpkg-statoverride --list /usr/lib/vboxnameplaceholder/VBoxVolInfo > /dev/null 2>&1; then
+      chmod 4511 /usr/lib/vboxnameplaceholder/VBoxVolInfo
     fi
   fi
 fi # $1 = "configure"
@@ -102,7 +103,7 @@ else
 fi
 
 # Install and start the new service scripts.
-/usr/lib/virtualbox/prerm-common.sh || true
-/usr/lib/virtualbox/postinst-common.sh ${POSTINST_START} > /dev/null || true
+/usr/lib/vboxnameplaceholder/prerm-common.sh || true
+/usr/lib/vboxnameplaceholder/postinst-common.sh ${POSTINST_START} > /dev/null || true
 
 exit 0
