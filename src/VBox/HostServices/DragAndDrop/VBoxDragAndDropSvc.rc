@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2015-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -43,7 +44,7 @@ BEGIN
   BEGIN
     BLOCK "040904b0" // Lang=US English, CharSet=Unicode
     BEGIN
-      VALUE "FileDescription",  "VirtualBox Drag and Drop Host Service\0"
+      VALUE "FileDescription",  "VBoxNamePlaceholder Drag and Drop Host Service\0"
       VALUE "InternalName",     "VBoxDragAndDropSvc\0"
       VALUE "OriginalFilename", "VBoxDragAndDropSvc.dll\0"
       VALUE "CompanyName",      VBOX_RC_COMPANY_NAME
