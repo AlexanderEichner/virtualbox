@@ -99,7 +99,7 @@ def patchWith(sFile, sVBoxInstallPath, sVBoxSdkPath):
                 fileDst.close()
             fileSrc.close()
     except IOError as exc:
-        print("ERROR: Opening VirtualBox Python source file '%s' failed: %s" % (sFile, exc))
+        print("ERROR: Opening VBoxNamePlaceholder Python source file '%s' failed: %s" % (sFile, exc))
         return False
     try:
         os.remove(sFile)
@@ -138,7 +138,7 @@ def testVBoxAPI():
         if oHost.architecture not in (oVBoxMgr.constants.PlatformArchitecture_x86,
                                       oVBoxMgr.constants.PlatformArchitecture_ARM):
             raise Exception('Host platform invalid!')
-        print("Testing VirtualBox Python bindings successful: Detected VirtualBox %s (%d)" % (oVBox.version, oHost.architecture))
+        print("Testing VBoxNamePlaceholder Python bindings successful: Detected VBoxNamePlaceholder %s (%d)" % (oVBox.version, oHost.architecture))
         aMachines = oVBox.getMachines()
         if aMachines is not None:
             for _, oMachine in enumerate(aMachines):
@@ -149,10 +149,10 @@ def testVBoxAPI():
         oVBoxMgr.deinit()
         del oVBoxMgr
     except ImportError as exc:
-        print("ERROR: Testing VirtualBox Python bindings failed: %s" % (exc,))
+        print("ERROR: Testing VBoxNamePlaceholder Python bindings failed: %s" % (exc,))
         return False
 
-    print("Installation of VirtualBox Python bindings for Python %d.%d successful."
+    print("Installation of VBoxNamePlaceholder Python bindings for Python %d.%d successful."
           % (sys.version_info.major, sys.version_info.minor))
     return True
 
@@ -226,11 +226,11 @@ def main():
     Main function for the setup script.
     """
 
-    print("Installing VirtualBox bindings for Python %d.%d ..." % (sys.version_info.major, sys.version_info.minor))
+    print("Installing VBoxNamePlaceholder bindings for Python %d.%d ..." % (sys.version_info.major, sys.version_info.minor))
 
     # Deprecation warning for older Python stuff (< Python 3.x).
     if sys.version_info.major < 3:
-        print("\nWarning: Running VirtualBox with Python %d.%d is marked as being deprecated.\n"
+        print("\nWarning: Running VBoxNamePlaceholder with Python %d.%d is marked as being deprecated.\n"
               "Please upgrade your Python installation to avoid breakage.\n"
               % (sys.version_info.major, sys.version_info.minor,))
 
@@ -247,7 +247,7 @@ def main():
         sVBoxVersion = "1.0"
 
     if g_fVerbose:
-        print("VirtualBox installation directory is: %s" % (sVBoxInstallPath))
+        print("VBoxNamePlaceholder installation directory is: %s" % (sVBoxInstallPath))
 
     if platform.system() == 'Windows':
         cleanupWinComCache()
@@ -299,10 +299,10 @@ def main():
                     print("Invoking setuptools directly ...")
                 setupTool = setup(name='vboxapi',
                                   version=sVBoxVersion,
-                                  description='Python interface to VirtualBox',
+                                  description='Python interface to VBoxNamePlaceholder',
                                   author='Oracle Corp.',
-                                  author_email='vbox-dev@virtualbox.org',
-                                  url='https://www.virtualbox.org',
+                                  author_email='info@urlcreate.todo',
+                                  url='https://www.urlcreate.todo',
                                   package_dir={'': 'src'},
                                   packages=['vboxapi'])
                 if setupTool:
@@ -324,7 +324,7 @@ def main():
                 testVBoxAPI() # Testing the VBox API does not affect the exit code.
 
     except RuntimeError as exc:
-        print("ERROR: Installation of VirtualBox Python bindings failed: %s" % (exc,))
+        print("ERROR: Installation of VBoxNamePlaceholder Python bindings failed: %s" % (exc,))
         return 1
 
     return 0

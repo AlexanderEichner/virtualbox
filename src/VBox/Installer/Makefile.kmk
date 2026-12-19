@@ -60,12 +60,12 @@ include $(PATH_SUB_CURRENT)/common/Makefile.kmk
 
 if defined(VBOX_ONLY_SDK) || defined(VBOX_WITH_SDK)
  #
- # Package the VirtualBox SDK.
+ # Package the VBoxNamePlaceholder SDK.
  #
- VBOX_SDK_ZIP  = $(PATH_STAGE_BIN)/VirtualBoxSDK-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).zip
+ VBOX_SDK_ZIP  = $(PATH_STAGE_BIN)/VBoxNamePlaceholderSDK-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).zip
  PACKING      += $(VBOX_SDK_ZIP)
  OTHER_CLEANS += $(VBOX_SDK_ZIP) \
- 	$(wildcard $(PATH_STAGE_BIN)/VirtualBoxSDK-*-r*.zip)
+ 	$(wildcard $(PATH_STAGE_BIN)/VBoxNamePlaceholderSDK-*-r*.zip)
 
  # @todo: wrong, it must depend on everything included in SDK
  $(VBOX_SDK_ZIP): \
