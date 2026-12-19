@@ -44,7 +44,7 @@ usage_msg="\
 Usage: `basename ${0}` --file <path>|--folder <path> \
     [--override-svn-rev <rev>] [--extra-version-string <string>] [--without-hardening]
 
-Exports the VirtualBox host kernel modules to the tar.gz archive or folder in \
+Exports the VBoxNamePlaceholder host kernel modules to the tar.gz archive or folder in \
 <path>, optionally adjusting the Make files to build them without hardening.
 
 Examples:

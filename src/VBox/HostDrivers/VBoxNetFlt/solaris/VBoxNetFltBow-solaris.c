@@ -84,7 +84,7 @@
 /** The module name. */
 #define DEVICE_NAME                     "vboxbow"
 /** The module descriptions as seen in 'modinfo'. */
-#define DEVICE_DESC_DRV                 "VirtualBox NetBow"
+#define DEVICE_DESC_DRV                 "VBoxNamePlaceholder NetBow"
 /** The dynamically created VNIC name (hardcoded in NetIf-solaris.cpp).
  *  @todo move this define into a common header. */
 #define VBOXBOW_VNIC_NAME               "vboxvnic"

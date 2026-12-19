@@ -115,7 +115,7 @@ HKR, Ndi\Interfaces, FilterMediaTypes,    , ethernet
 
 [Strings]
 ORACLE = "Oracle Corporation"
-DiskDescription = "VirtualBox NDIS6 Bridged Networking Driver"
-VBoxNetLwf_Desc = "VirtualBox NDIS6 Bridged Networking Driver"
-VBoxNetLwf_HELP = "VirtualBox NDIS6 Bridged Networking Driver"
-VBoxNetLwfService_Desc = "VirtualBox NDIS6 Bridged Networking Service"
+DiskDescription = "VBoxNamePlaceholder NDIS6 Bridged Networking Driver"
+VBoxNetLwf_Desc = "VBoxNamePlaceholder NDIS6 Bridged Networking Driver"
+VBoxNetLwf_HELP = "VBoxNamePlaceholder NDIS6 Bridged Networking Driver"
+VBoxNetLwfService_Desc = "VBoxNamePlaceholder NDIS6 Bridged Networking Service"

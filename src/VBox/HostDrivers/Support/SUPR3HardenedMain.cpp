@@ -1332,7 +1332,7 @@ static void supR3HardenedGetFullExePath(void)
         supR3HardenedFatal("supR3HardenedExecDir: _dyld_get_image_name(0) failed, cchImageName=%d\n", cchImageName);
     suplibHardenedMemCopy(g_szSupLibHardenedExePath, pszImageName, cchImageName + 1);
     /** @todo abspath the string or this won't work:
-     * cd /Applications/VirtualBox.app/Contents/Resources/VirtualBoxVM.app/Contents/MacOS/ && ./VirtualBoxVM --startvm name */
+     * cd /Applications/VBoxNamePlaceholder.app/Contents/Resources/VBoxNamePlaceholderVM.app/Contents/MacOS/ && ./VBoxNamePlaceholderVM --startvm name */
 
 #elif defined(RT_OS_WINDOWS)
     char *pszDst = g_szSupLibHardenedExePath;
@@ -1377,7 +1377,7 @@ static void supR3HardenedGetFullExePath(void)
                 size_t const cchMatch = s_aComponentsToSkip[i].cch;
                 if (cchMatch > 0)
                 {
-                    if (   cchPath >= cchMatch + sizeof("VirtualBox.app/Contents")
+                    if (   cchPath >= cchMatch + sizeof("VBoxNamePlaceholder.app/Contents")
                         && g_szSupLibHardenedAppBinPath[cchPath - cchMatch - 1] == '/'
                         && suplibHardenedMemComp(&g_szSupLibHardenedAppBinPath[cchPath - cchMatch],
                                                  s_aComponentsToSkip[i].psz, cchMatch) == 0)
@@ -1386,7 +1386,7 @@ static void supR3HardenedGetFullExePath(void)
                         supR3HardenedFatal("supR3HardenedExecDir: Bad helper app path (tail component #%u '%s'): %s\n",
                                            i, s_aComponentsToSkip[i].psz, g_szSupLibHardenedAppBinPath);
                 }
-                else if (   cchPath > g_cchSupLibHardenedExecName  + sizeof("VirtualBox.app/Contents/Resources/.app")
+                else if (   cchPath > g_cchSupLibHardenedExecName  + sizeof("VBoxNamePlaceholder.app/Contents/Resources/.app")
                          && suplibHardenedMemComp(&g_szSupLibHardenedAppBinPath[cchPath - 4], ".app", 4) == 0
                          && suplibHardenedMemComp(&g_szSupLibHardenedAppBinPath[cchPath - 4 - g_cchSupLibHardenedExecName],
                                                   &g_szSupLibHardenedExePath[g_offSupLibHardenedExecName],
@@ -1701,7 +1701,7 @@ DECL_NO_RETURN(DECLHIDDEN(void)) supR3HardenedFatalMsgV(const char *pszWhere, SU
         case kSupInitOp_Driver:
             suplibHardenedPrintChr('\n');
             suplibHardenedPrintPrefix();
-            suplibHardenedPrintStr("Tip! Make sure the kernel module is loaded. It may also help to reinstall VirtualBox.\n");
+            suplibHardenedPrintStr("Tip! Make sure the kernel module is loaded. It may also help to reinstall VBoxNamePlaceholder.\n");
             break;
 
         case kSupInitOp_Misc:
@@ -1710,7 +1710,7 @@ DECL_NO_RETURN(DECLHIDDEN(void)) supR3HardenedFatalMsgV(const char *pszWhere, SU
         case kSupInitOp_RootCheck:
             suplibHardenedPrintChr('\n');
             suplibHardenedPrintPrefix();
-            suplibHardenedPrintStr("Tip! It may help to reinstall VirtualBox.\n");
+            suplibHardenedPrintStr("Tip! It may help to reinstall VBoxNamePlaceholder.\n");
             break;
 
         default:
@@ -2428,7 +2428,7 @@ static int supR3HardenedMainGetTrustedLib(const char *pszProgName, uint32_t fMai
     }
 #ifdef RT_OS_DARWIN
     if (fMainFlags & SUPSECMAIN_FLAGS_OSX_VM_APP)
-        pszProgName = "VirtualBox";
+        pszProgName = "VBoxNamePlaceholder";
 #else
     RT_NOREF1(fMainFlags);
 #endif

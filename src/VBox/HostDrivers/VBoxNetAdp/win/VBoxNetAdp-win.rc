@@ -36,7 +36,7 @@
 #include <windows.h>
 #include <VBox/version.h>
 
-#define DESCRIPTION_STR    "VirtualBox NDIS 6.0 Host-Only Network Adapter Driver\0"
+#define DESCRIPTION_STR    "VBoxNamePlaceholder NDIS 6.0 Host-Only Network Adapter Driver\0"
 #define FILENAME_STR       "VBoxNetAdp6"
 
 LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US

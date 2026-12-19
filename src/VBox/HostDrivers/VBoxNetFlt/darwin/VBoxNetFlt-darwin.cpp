@@ -277,7 +277,7 @@ static kern_return_t    VBoxNetFltDarwinStart(struct kmod_info *pKModInfo, void 
     if (RT_SUCCESS(rc))
     {
         Log(("VBoxNetFltDarwinStart\n"));
-        errno_t err = mbuf_tag_id_find("org.VirtualBox.kext.VBoxFltDrv", &g_idTag);
+        errno_t err = mbuf_tag_id_find("org.VBoxNamePlaceholder.kext.VBoxFltDrv", &g_idTag);
         if (!err)
         {
             /*

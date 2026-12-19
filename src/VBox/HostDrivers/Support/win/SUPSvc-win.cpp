@@ -62,7 +62,7 @@
 /** The service name. */
 #define SUPSVC_SERVICE_NAME             "VBoxSupSvc"
 /** The service display name. */
-#define SUPSVC_SERVICE_DISPLAY_NAME     "VirtualBox Support Service"
+#define SUPSVC_SERVICE_DISPLAY_NAME     "VBoxNamePlaceholder Support Service"
 
 
 /*********************************************************************************************************************************
@@ -728,9 +728,9 @@ static int supSvcWinShowVersion(int argc, char **argv)
     if (fBrief)
         RTPrintf("%s\n", VBOX_VERSION_STRING);
     else
-        RTPrintf("VirtualBox System Service Version %s\n"
+        RTPrintf("VBoxNamePlaceholder System Service Version %s\n"
                  "Copyright (C) 2008-" VBOX_C_YEAR " Oracle and/or its affiliates\n\n",
-                 VBOX_VERSION_STRING);
+                 VBOX_VERSION_STRING); /** @todo Copyright years */
     return 0;
 }
 
@@ -742,9 +742,9 @@ static int supSvcWinShowVersion(int argc, char **argv)
  */
 static int supSvcWinShowHelp(void)
 {
-    RTPrintf("VirtualBox System Service Version %s\n"
+    RTPrintf("VBoxNamePlaceholder System Service Version %s\n"
              "Copyright (C) 2008-" VBOX_C_YEAR " Oracle and/or its affiliates\n\n",
-             VBOX_VERSION_STRING);
+             VBOX_VERSION_STRING); /** @todo Copyright years */
     RTPrintf("Usage:\n"
              "\n"
              "VBoxSupSvc\n"

@@ -52,7 +52,7 @@ BEGIN
   BEGIN
     BLOCK "040904b0" // Lang=US English, CharSet=Unicode
     BEGIN
-      VALUE "FileDescription",  "VirtualBox USB Driver\0"
+      VALUE "FileDescription",  "VBoxNamePlaceholder USB Driver\0"
       VALUE "InternalName",     "VBoxUSB\0"
       VALUE "OriginalFilename", "VBoxUSB.sys\0"
       VALUE "CompanyName",      VBOX_RC_COMPANY_NAME

@@ -83,9 +83,9 @@ HKR,,TypesSupported,0x00010001,7
 
 [Strings]
 ORACLE = "Oracle Corporation"
-VBoxUSBMon_SvcDesc = "VirtualBox USB Monitor Service"
-VBoxUSBMon_DrvDesc = "VirtualBox USB Monitor Driver"
-VBoxUSBMon_DiskDesc = "VirtualBox USB Monitor Driver Installation Disk"
+VBoxUSBMon_SvcDesc = "VBoxNamePlaceholder USB Monitor Service"
+VBoxUSBMon_DrvDesc = "VBoxNamePlaceholder USB Monitor Driver"
+VBoxUSBMon_DiskDesc = "VBoxNamePlaceholder USB Monitor Driver Installation Disk"
 
 ; Useful constants
 SERVICE_TYPE_KERNEL_DRIVER = 1

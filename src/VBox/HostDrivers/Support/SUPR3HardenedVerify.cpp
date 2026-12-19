@@ -208,13 +208,13 @@ static SUPINSTFILE const    g_aSupInstallFiles[] =
 //#endif
 
 //#ifdef VBOX_WITH_QTGUI
-    {   kSupIFT_Exe,  kSupID_AppBin,             true, "VirtualBox" SUPLIB_EXE_SUFF },
+    {   kSupIFT_Exe,  kSupID_AppBin,             true, "VBoxNamePlaceholder" SUPLIB_EXE_SUFF },
 # ifdef RT_OS_DARWIN
-    {   kSupIFT_Exe,  kSupID_AppMacHelper,       true, "VirtualBoxVM" SUPLIB_EXE_SUFF },
+    {   kSupIFT_Exe,  kSupID_AppMacHelper,       true, "VBoxNamePlaceholderVM" SUPLIB_EXE_SUFF },
 # else
-    {   kSupIFT_Exe,  kSupID_AppBin,             true, "VirtualBoxVM" SUPLIB_EXE_SUFF },
+    {   kSupIFT_Exe,  kSupID_AppBin,             true, "VBoxNamePlaceholderVM" SUPLIB_EXE_SUFF },
 # endif
-    {   kSupIFT_Dll,  kSupID_AppPrivArch,        true, "VirtualBoxVM" SUPLIB_DLL_SUFF },
+    {   kSupIFT_Dll,  kSupID_AppPrivArch,        true, "VBoxNamePlaceholderVM" SUPLIB_DLL_SUFF },
     {   kSupIFT_Dll,  kSupID_AppPrivArch,        true, "UICommon" SUPLIB_DLL_SUFF },
 # if !defined(RT_OS_DARWIN) && !defined(RT_OS_WINDOWS) && !defined(RT_OS_OS2)
     {   kSupIFT_Dll,  kSupID_AppSharedLib,       true, "VBoxKeyboard" SUPLIB_DLL_SUFF },
@@ -331,7 +331,7 @@ static int supR3HardenedMakePath(SUPINSTDIR enmDir, char *pszDst, size_t cchDst,
             rc = supR3HardenedPathAppBin(pszDst, cchDst);
             if (RT_SUCCESS(rc))
             {
-                /* Up one level from the VirtualBox.app/Contents/MacOS directory: */
+                /* Up one level from the VBoxNamePlaceholder.app/Contents/MacOS directory: */
                 size_t offDst = suplibHardenedStrLen(pszDst);
                 while (offDst > 1 && pszDst[offDst - 1] == '/')
                     offDst--;
@@ -922,8 +922,8 @@ static int supR3HardenedVerifyProgram(const char *pszProgName, const char *pszEx
 {
     /*
      * Search the table looking for the executable and the DLL/DYLIB/SO.
-     * Note! On darwin we have a hack in place for VirtualBoxVM helper app
-     *       to share VirtualBox.dylib with the VirtualBox app.  This ASSUMES
+     * Note! On darwin we have a hack in place for VBoxNamePlaceholderVM helper app
+     *       to share VBoxNamePlaceholder.dylib with the VBoxNamePlaceholder app.  This ASSUMES
      *       that cchProgNameDll is equal or shorter to the exe name.
      */
     int             rc = VINF_SUCCESS;
@@ -935,7 +935,7 @@ static int supR3HardenedVerifyProgram(const char *pszProgName, const char *pszEx
     NOREF(fMainFlags);
 #else
     size_t const    cchProgNameDll = fMainFlags & SUPSECMAIN_FLAGS_OSX_VM_APP
-                                   ? sizeof("VirtualBox") - 1
+                                   ? sizeof("VBoxNamePlaceholder") - 1
                                    : cchProgNameExe;
     if (cchProgNameDll > cchProgNameExe)
         return supR3HardenedError(VERR_INTERNAL_ERROR, fFatal,

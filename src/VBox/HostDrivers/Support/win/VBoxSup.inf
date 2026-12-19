@@ -79,9 +79,9 @@ ServiceBinary  = %12%\VBoxSup.sys
 
 [Strings]
 ORACLE = "Oracle Corporation"
-VBoxSup.SVCDESC = "VirtualBox Service"
-VBoxSup.DRVDESC = "VirtualBox Support Driver"
-VBoxSup.DSKDESC = "VirtualBox Support Driver Installation Disk"
+VBoxSup.SVCDESC = "VBoxNamePlaceholder Service"
+VBoxSup.DRVDESC = "VBoxNamePlaceholder Support Driver"
+VBoxSup.DSKDESC = "VBoxNamePlaceholder Support Driver Installation Disk"
 
 ; Useful constants
 SERVICE_TYPE_KERNEL_DRIVER = 1

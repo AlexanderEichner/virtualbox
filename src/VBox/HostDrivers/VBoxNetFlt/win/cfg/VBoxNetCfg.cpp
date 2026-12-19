@@ -97,10 +97,10 @@
 #define DRIVERHWID                  VBOXNETCFGWIN_NETADP_ID_WSZ
 
 /* We assume the following name matches the device description in vboxnetadp6.inf */
-#define HOSTONLY_ADAPTER_NAME_SZ    "VirtualBox Host-Only Ethernet Adapter"
+#define HOSTONLY_ADAPTER_NAME_SZ    "VBoxNamePlaceholder Host-Only Ethernet Adapter"
 #define HOSTONLY_ADAPTER_NAME_WSZ   RT_CONCAT(L,HOSTONLY_ADAPTER_NAME_SZ)
 
-#define VBOX_CONNECTION_NAME_SZ     "VirtualBox Host-Only Network"
+#define VBOX_CONNECTION_NAME_SZ     "VBoxNamePlaceholder Host-Only Network"
 #define VBOX_CONNECTION_NAME_WSZ    RT_CONCAT(L,VBOX_CONNECTION_NAME_SZ)
 
 #define VBOXNETCFGWIN_NETLWF_ID     L"oracle_VBoxNetLwf"
@@ -3438,7 +3438,7 @@ static HRESULT vboxNetCfgWinCreateHostOnlyNetworkInterface(IN LPCWSTR pwszInfPat
 
         INetCfg *pNetCfg = NULL;
         LPWSTR   pwszApp = NULL;
-        HRESULT hrc2 = VBoxNetCfgWinQueryINetCfg(&pNetCfg, TRUE, L"VirtualBox Host-Only Creation",
+        HRESULT hrc2 = VBoxNetCfgWinQueryINetCfg(&pNetCfg, TRUE, L"VBoxNamePlaceholder Host-Only Creation",
                                                  30 * 1000, /* on Vista we often get 6to4svc.dll holding the lock, wait for 30 sec.  */
                                                  /** @todo special handling for 6to4svc.dll ???, i.e. several retrieves */
                                                  &pwszApp);

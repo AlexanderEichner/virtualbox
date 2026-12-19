@@ -69,7 +69,7 @@
 /** The module name. */
 #define DEVICE_NAME                                     "vboxusb"
 /** The module description as seen in 'modinfo'. */
-#define DEVICE_DESC_DRV                                 "VirtualBox USB"
+#define DEVICE_DESC_DRV                                 "VBoxNamePlaceholder USB"
 
 /** -=-=-=-=-=-=- Standard Specifics -=-=-=-=-=-=- */
 /** Max. supported endpoints. */

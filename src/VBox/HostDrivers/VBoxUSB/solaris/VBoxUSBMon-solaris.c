@@ -75,7 +75,7 @@
 /** The module name. */
 #define DEVICE_NAME              "vboxusbmon"
 /** The module description as seen in 'modinfo'. */
-#define DEVICE_DESC_DRV          "VirtualBox USBMon"
+#define DEVICE_DESC_DRV          "VBoxNamePlaceholder USBMon"
 
 
 /*********************************************************************************************************************************

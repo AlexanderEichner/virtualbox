@@ -96,7 +96,7 @@ HKR, Ndi\Interfaces, LowerRange, 0, ethernet
 
 [Strings]
 ORACLE = "Oracle Corporation"
-DiskDescription = "VirtualBox NDIS 6.0 Miniport Driver"
-VBoxNetAdp6_Desc = "VirtualBox Host-Only Ethernet Adapter"
-VBoxNetAdp6_HELP = "VirtualBox NDIS 6.0 Miniport Driver"
-VBoxNetAdp6Service_Desc = "VirtualBox NDIS 6.0 Miniport Service"
+DiskDescription = "VBoxNamePlaceholder NDIS 6.0 Miniport Driver"
+VBoxNetAdp6_Desc = "VBoxNamePlaceholder Host-Only Ethernet Adapter"
+VBoxNetAdp6_HELP = "VBoxNamePlaceholder NDIS 6.0 Miniport Driver"
+VBoxNetAdp6Service_Desc = "VBoxNamePlaceholder NDIS 6.0 Miniport Service"

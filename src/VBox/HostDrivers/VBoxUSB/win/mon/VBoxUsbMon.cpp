@@ -186,7 +186,7 @@ static VBOXUSBMONGLOBALS g_VBoxUsbMonGlobals;
 static WCHAR const g_szBusQueryDeviceId[]      = L"USB\\Vid_80EE&Pid_CAFE";
 static WCHAR const g_szBusQueryHardwareIDs[]   = L"USB\\Vid_80EE&Pid_CAFE&Rev_0100\0USB\\Vid_80EE&Pid_CAFE\0\0";
 static WCHAR const g_szBusQueryCompatibleIDs[] = L"USB\\Class_ff&SubClass_00&Prot_00\0USB\\Class_ff&SubClass_00\0USB\\Class_ff\0\0";
-static WCHAR const g_szDeviceTextDescription[] = L"VirtualBox USB";
+static WCHAR const g_szDeviceTextDescription[] = L"VBoxNamePlaceholder USB";
 
 
 

@@ -55,9 +55,9 @@ hash "${SUDO}" 2> /dev/null || SUDO=pfexec
 #set -x
 
 # Disable the zone access service.
-servicefound=`svcs -H "virtualbox/zoneaccess" 2>/dev/null | grep '^online'`
+servicefound=`svcs -H "vboxnameplaceholder/zoneaccess" 2>/dev/null | grep '^online'`
 if test ! -z "$servicefound"; then
-    $SUDO svcadm disable svc:/application/virtualbox/zoneaccess:default
+    $SUDO svcadm disable svc:/application/vboxnameplaceholder/zoneaccess:default
 fi
 
 # Unload driver that may depend on the driver we're going to (re-)load

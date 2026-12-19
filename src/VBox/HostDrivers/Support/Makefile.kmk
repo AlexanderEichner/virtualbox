@@ -147,7 +147,7 @@ if   ("$(KBUILD_TARGET)" == "win"    && defined(VBOX_SIGNING_MODE)) \
  bldSUPSignedDummy_SOURCES          = bldSUPSignedDummy.cpp
  bldSUPSignedDummy_ORDERDEPS.win    = $(VBOX_SIGN_IMAGE_ORDERDEPS)
  bldSUPSignedDummy_POST_CMDS.win    = $(call VBOX_SIGN_IMAGE_FN,$(out),,2)
- bldSUPSignedDummy_POST_CMDS.darwin = $(call VBOX_SIGN_MACHO_FN,$(out),org.virtualbox.org.bldtool.$(target))
+ bldSUPSignedDummy_POST_CMDS.darwin = $(call VBOX_SIGN_MACHO_FN,$(out),org.vboxnameplaceholder.org.bldtool.$(target))
 endif
 
 $$(VBOX_SUP_WIN_CERTS_FILE): $(MAKEFILE_CURRENT) \

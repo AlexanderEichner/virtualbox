@@ -38,10 +38,10 @@ SCRIPT_NAME="loadnetadp"
 XNU_VERSION=`LC_ALL=C uname -r | LC_ALL=C cut -d . -f 1`
 
 DRVNAME="VBoxNetAdp.kext"
-BUNDLE="org.virtualbox.kext.VBoxNetAdp"
+BUNDLE="org.vboxnameplaceholder.kext.VBoxNetAdp"
 
 DEP_DRVNAME="VBoxDrv.kext"
-DEP_BUNDLE="org.virtualbox.kext.VBoxDrv"
+DEP_BUNDLE="org.vboxnameplaceholder.kext.VBoxDrv"
 
 
 DIR=`dirname "$0"`

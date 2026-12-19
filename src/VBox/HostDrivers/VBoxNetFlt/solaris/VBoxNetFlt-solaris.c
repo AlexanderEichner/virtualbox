@@ -102,8 +102,8 @@
 /** The module name. */
 #define DEVICE_NAME                     "vboxflt"
 /** The module descriptions as seen in 'modinfo'. */
-#define DEVICE_DESC_DRV                 "VirtualBox NetDrv"
-#define DEVICE_DESC_MOD                 "VirtualBox NetMod"
+#define DEVICE_DESC_DRV                 "VBoxNamePlaceholder NetDrv"
+#define DEVICE_DESC_MOD                 "VBoxNamePlaceholder NetMod"
 
 #ifdef VBOXNETFLT_SOLARIS_IPV6_POLLING
 /** Driver properties */
@@ -798,7 +798,7 @@ static int VBoxNetFltSolarisModOpen(queue_t *pQueue, dev_t *pDev, int fOpenMode,
     PVBOXNETFLTINS pThis = g_VBoxNetFltSolarisInstance;
     if (!pThis)
     {
-        LogRel((DEVICE_NAME ":VBoxNetFltSolarisModOpen failed to get VirtualBox instance.\n"));
+        LogRel((DEVICE_NAME ":VBoxNetFltSolarisModOpen failed to get VBoxNamePlaceholder instance.\n"));
         return ENOENT;
     }
 
@@ -810,7 +810,7 @@ static int VBoxNetFltSolarisModOpen(queue_t *pQueue, dev_t *pDev, int fOpenMode,
         && g_VBoxNetFltSolarisStreamType != kIp6Stream
         && g_VBoxNetFltSolarisStreamType != kIp4Stream)
     {
-        LogRel((DEVICE_NAME ":VBoxNetFltSolarisModOpen failed due to undefined VirtualBox open mode. Type=%d\n",
+        LogRel((DEVICE_NAME ":VBoxNetFltSolarisModOpen failed due to undefined VBoxNamePlaceholder open mode. Type=%d\n",
                 g_VBoxNetFltSolarisStreamType));
         return ENOENT;
     }
@@ -1280,7 +1280,7 @@ static int VBoxNetFltSolarisModReadPut(queue_t *pQueue, mblk_t *pMsg)
             vboxNetFltRelease(pThis, true /* fBusy */);
         }
         else
-            LogRel((DEVICE_NAME ":VBoxNetFltSolarisModReadPut: Could not find VirtualBox instance!!\n"));
+            LogRel((DEVICE_NAME ":VBoxNetFltSolarisModReadPut: Could not find VBoxNamePlaceholder instance!!\n"));
     }
 
     if (fSendUpstream)

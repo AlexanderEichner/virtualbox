@@ -90,7 +90,7 @@ extern caddr_t hat_kpm_pfn2va(pfn_t); /* Found in vm/hat.h on solaris 11.3, but 
 /** The user device name. */
 #define DEVICE_NAME_USR          "vboxdrvu"
 /** The module description as seen in 'modinfo'. */
-#define DEVICE_DESC              "VirtualBox HostDrv"
+#define DEVICE_DESC              "VBoxNamePlaceholder HostDrv"
 /** Maximum number of driver instances. */
 #define DEVICE_MAXINSTANCES      16
 

@@ -272,7 +272,7 @@ static struct { const char *pszName; SUPHNTVPIMAGEID enmImageId; } const g_aSupN
 static const char *g_apszSupNtVpAllowedVmExes[] =
 {
     "VBoxHeadless.exe",
-    "VirtualBoxVM.exe",
+    "VBoxNamePlaceholderVM.exe",
     "VBoxSDL.exe",
     "VBoxNetDHCP.exe",
     "VBoxNetNAT.exe",
@@ -1931,7 +1931,7 @@ static int supHardNtVpNewImage(PSUPHNTVPSTATE pThis, PSUPHNTVPIMAGE pImage, PMEM
             supHardNtVpSetInfo2(pThis, VERR_SUP_VP_SYSFER_DLL,
                                 "Found %ls at %p - This is probably part of Symantec Endpoint Protection. \n"
                                 "You or your admin need to add and exception to the Application and Device Control (ADC) "
-                                "component (or disable it) to prevent ADC from injecting itself into the VirtualBox VM processes. "
+                                "component (or disable it) to prevent ADC from injecting itself into the VBoxNamePlaceholder VM processes. "
                                 "See http://www.symantec.com/connect/articles/creating-application-control-exclusions-symantec-endpoint-protection-121"
                                 , pLongName->Buffer, pMemInfo->BaseAddress);
             return pThis->rcResult = VERR_SUP_VP_SYSFER_DLL; /* Try make sure this is what the user sees first! */

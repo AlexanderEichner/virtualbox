@@ -82,7 +82,7 @@ int  supSvcCreateAndStartServices(void);
 
 /** @name The Grant Service
  * @{ */
-#define SUPSVC_GRANT_SERVICE_NAME   "VirtualBoxGrantSvc"
+#define SUPSVC_GRANT_SERVICE_NAME   "VBoxNamePlaceholderGrantSvc"
 DECLCALLBACK(int)  supSvcGrantCreate(void **ppvInstance);
 DECLCALLBACK(void) supSvcGrantStart(void *pvInstance);
 DECLCALLBACK(int)  supSvcGrantTryStop(void *pvInstance);

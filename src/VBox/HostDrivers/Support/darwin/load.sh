@@ -37,7 +37,7 @@
 
 XNU_VERSION=`LC_ALL=C uname -r | LC_ALL=C cut -d . -f 1`
 DRVNAME="VBoxDrv.kext"
-BUNDLE="org.virtualbox.kext.VBoxDrv"
+BUNDLE="org.vboxnameplaceholder.kext.VBoxDrv"
 
 DIR=`dirname "$0"`
 DIR=`cd "$DIR" && pwd`
@@ -53,42 +53,42 @@ else
 fi
 
 # Make sure VBoxUSB is unloaded as it might be using symbols from us.
-LOADED=`kextstat -b org.virtualbox.kext.VBoxUSB -l`
+LOADED=`kextstat -b org.vboxnameplaceholder.kext.VBoxUSB -l`
 if test -n "$LOADED"; then
-    echo "load.sh: Unloading org.virtualbox.kext.VBoxUSB..."
-    sudo kextunload -v 6 -b org.virtualbox.kext.VBoxUSB
-    LOADED=`kextstat -b org.virtualbox.kext.VBoxUSB -l`
+    echo "load.sh: Unloading org.vboxnameplaceholder.kext.VBoxUSB..."
+    sudo kextunload -v 6 -b org.vboxnameplaceholder.kext.VBoxUSB
+    LOADED=`kextstat -b org.vboxnameplaceholder.kext.VBoxUSB -l`
     if test -n "$LOADED"; then
-        echo "load.sh: failed to unload org.virtualbox.kext.VBoxUSB, see above..."
+        echo "load.sh: failed to unload org.vboxnameplaceholder.kext.VBoxUSB, see above..."
         exit 1;
     fi
-    echo "load.sh: Successfully unloaded org.virtualbox.kext.VBoxUSB"
+    echo "load.sh: Successfully unloaded org.vboxnameplaceholder.kext.VBoxUSB"
 fi
 
 # Make sure VBoxNetFlt is unloaded as it might be using symbols from us.
-LOADED=`kextstat -b org.virtualbox.kext.VBoxNetFlt -l`
+LOADED=`kextstat -b org.vboxnameplaceholder.kext.VBoxNetFlt -l`
 if test -n "$LOADED"; then
-    echo "load.sh: Unloading org.virtualbox.kext.VBoxNetFlt..."
-    sudo kextunload -v 6 -b org.virtualbox.kext.VBoxNetFlt
-    LOADED=`kextstat -b org.virtualbox.kext.VBoxNetFlt -l`
+    echo "load.sh: Unloading org.vboxnameplaceholder.kext.VBoxNetFlt..."
+    sudo kextunload -v 6 -b org.vboxnameplaceholder.kext.VBoxNetFlt
+    LOADED=`kextstat -b org.vboxnameplaceholder.kext.VBoxNetFlt -l`
     if test -n "$LOADED"; then
-        echo "load.sh: failed to unload org.virtualbox.kext.VBoxNetFlt, see above..."
+        echo "load.sh: failed to unload org.vboxnameplaceholder.kext.VBoxNetFlt, see above..."
         exit 1;
     fi
-    echo "load.sh: Successfully unloaded org.virtualbox.kext.VBoxNetFlt"
+    echo "load.sh: Successfully unloaded org.vboxnameplaceholder.kext.VBoxNetFlt"
 fi
 
 # Make sure VBoxNetAdp is unloaded as it might be using symbols from us.
-LOADED=`kextstat -b org.virtualbox.kext.VBoxNetAdp -l`
+LOADED=`kextstat -b org.vboxnameplaceholder.kext.VBoxNetAdp -l`
 if test -n "$LOADED"; then
-    echo "load.sh: Unloading org.virtualbox.kext.VBoxNetAdp..."
-    sudo kextunload -v 6 -b org.virtualbox.kext.VBoxNetAdp
-    LOADED=`kextstat -b org.virtualbox.kext.VBoxNetAdp -l`
+    echo "load.sh: Unloading org.vboxnameplaceholder.kext.VBoxNetAdp..."
+    sudo kextunload -v 6 -b org.vboxnameplaceholder.kext.VBoxNetAdp
+    LOADED=`kextstat -b org.vboxnameplaceholder.kext.VBoxNetAdp -l`
     if test -n "$LOADED"; then
-        echo "load.sh: failed to unload org.virtualbox.kext.VBoxNetAdp, see above..."
+        echo "load.sh: failed to unload org.vboxnameplaceholder.kext.VBoxNetAdp, see above..."
         exit 1;
     fi
-    echo "load.sh: Successfully unloaded org.virtualbox.kext.VBoxNetAdp"
+    echo "load.sh: Successfully unloaded org.vboxnameplaceholder.kext.VBoxNetAdp"
 fi
 
 # Try unload any existing instance first.
@@ -156,7 +156,7 @@ fi
 sync
 sudo chown -R `whoami` "$DIR"
 #sudo chmod 666 /dev/vboxdrv
-kextstat | grep org.virtualbox.kext
+kextstat | grep org.vboxnameplaceholder.kext
 if [ -n "${VBOX_DARWIN_SYMS}"  -a   "$XNU_VERSION" -ge "10" ]; then
     dsymutil -o "${VBOX_DARWIN_SYMS}/${DRVNAME}.dSYM" "${DIR}/Contents/MacOS/`basename -s .kext ${DRVNAME}`"
     sync

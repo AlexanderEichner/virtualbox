@@ -71,7 +71,7 @@
 *********************************************************************************************************************************/
 #define DEVICE_NAME              "vboxnet"
 /** The module descriptions as seen in 'modinfo'. */
-#define DEVICE_DESC_DRV          "VirtualBox NetAdp"
+#define DEVICE_DESC_DRV          "VBoxNamePlaceholder NetAdp"
 /** The maximum MTU size permittable, value taken from "Oracle Quad 10 Gb or Dual 40
  *  Gb Ethernet Adapter User's Guide". */
 #define DEVICE_MAX_MTU_SIZE      9706

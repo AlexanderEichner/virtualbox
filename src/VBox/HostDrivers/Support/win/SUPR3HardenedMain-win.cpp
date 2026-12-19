@@ -2886,7 +2886,7 @@ static void supR3HardenedWinHookFailed(const char *pszWhich, uint8_t const *pbPr
     supR3HardenedFatalMsg("supR3HardenedWinInstallHooks", kSupInitOp_Misc, VERR_NO_MEMORY,
                           "Failed to install %s monitor: %x %x %x %x  %x %x %x %x  %x %x %x %x  %x %x %x %x\n "
 #ifdef RT_ARCH_X86
-                          "(It is also possible you are running 32-bit VirtualBox under 64-bit windows.)\n"
+                          "(It is also possible you are running 32-bit VBoxNamePlaceholder under 64-bit windows.)\n"
 #endif
                           ,
                           pszWhich,
@@ -5406,7 +5406,7 @@ static void supR3HardenedWinInitJobObject(void)
     SYSTEMTIME Now = {0};
     GetSystemTime(&Now);
     char szJobName[128];
-    RTStrPrintf(szJobName, sizeof(szJobName), "VirtualBox-obj-%04u-%02u-%02uT%02u-%02u-%02uZ%zx:%zx",
+    RTStrPrintf(szJobName, sizeof(szJobName), "VBoxNamePlaceholder-obj-%04u-%02u-%02uT%02u-%02u-%02uZ%zx:%zx",
                 Now.wYear, Now.wMonth, Now.wDay, Now.wHour, Now.wMinute, Now.wSecond,
                 pTeb->ClientId.UniqueProcess, pTeb->ClientId.UniqueThread);
 
@@ -5543,7 +5543,7 @@ static DECL_NO_RETURN(void) supR3HardenedWinDoReSpawn(int iWhich)
                         &SiEx.StartupInfo,
                         &ProcessInfoW32))
         supR3HardenedFatalMsg("supR3HardenedWinReSpawn", kSupInitOp_Misc, VERR_INVALID_NAME,
-                              "Error relaunching VirtualBox VM process: %u\n"
+                              "Error relaunching VBoxNamePlaceholder VM process: %u\n"
                               "Command line: '%ls %ls'",
                               RtlGetLastWin32Error(), g_wszSupLibHardenedExePath, pwszCmdLine);
     supR3HardenedWinDisableThreadCreation();
@@ -5604,7 +5604,7 @@ static DECL_NO_RETURN(void) supR3HardenedWinDoReSpawn(int iWhich)
                                 &ProcessInfoNt);
     if (!NT_SUCCESS(rcNt))
         supR3HardenedFatalMsg("supR3HardenedWinReSpawn", kSupInitOp_Misc, VERR_INVALID_NAME,
-                              "Error relaunching VirtualBox VM process: %#x\n"
+                              "Error relaunching VBoxNamePlaceholder VM process: %#x\n"
                               "Command line: '%ls'",
                               rcNt, CmdLine.Buffer);
 
@@ -6090,7 +6090,7 @@ DECLHIDDEN(void) supR3HardenedWinOpenStubDevice(int iWhich)
                                           "NtCreateFile(%ls) failed: %#x%s (%u retries)\n"
                                           "\n"
                                           "Driver is does not appear to be loaded. Try 'sc.exe start vboxsup', reinstall "
-                                          "VirtualBox or reboot.%s"
+                                          "VBoxNamePlaceholder or reboot.%s"
                                           , s_wszName, rcNt, pszDefine, iTry,
                                           supR3HardenedWinReadErrorInfoDevice(szErrorInfo, sizeof(szErrorInfo),
                                                                               "\nVBoxDrvStub error: "));
@@ -7499,7 +7499,7 @@ static uint32_t supR3HardenedWinFindAdversaries(void)
     SUP_DPRINTF(("supR3HardenedWinFindAdversaries: %#x\n", fFound));
     if (fFound & SUPHARDNT_ADVERSARY_SENTINEL_ONE)
         SUP_DPRINTF(("Warning! We detected the SentinalOne Agent driver. Should the process crash later during SELF_PURIFICATION\n"
-                     "         please try whitelisting the VirtualBoxVM.exe, VBoxHeadless.exe, VBoxNetDHCP.exe and VBoxNetNAT.exe\n"
+                     "         please try whitelisting the VBoxNamePlaceholderVM.exe, VBoxHeadless.exe, VBoxNetDHCP.exe and VBoxNetNAT.exe\n"
                      "         processes. (See github issue 360.)\n"));
     return fFound;
 }

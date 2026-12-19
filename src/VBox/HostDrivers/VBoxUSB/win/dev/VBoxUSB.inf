@@ -89,8 +89,8 @@ VBoxUSB.sys
 
 [Strings]
 ORACLE="Oracle Corporation"
-VBoxUSB_SvcDesc="VirtualBox USB Service"
-VBoxUSB_DrvDesc="VirtualBox USB Driver"
+VBoxUSB_SvcDesc="VBoxNamePlaceholder USB Service"
+VBoxUSB_DrvDesc="VBoxNamePlaceholder USB Driver"
 VBoxUSB_DiskDesc="VBoxUSB Installation Disk"
 
 ; Useful constants
