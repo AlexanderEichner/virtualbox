@@ -63,7 +63,7 @@ g_sVBoxSdkDir = os.environ.get("VBOX_SDK_PATH", None)
 
 if g_sVBoxBinDir is None:
     if platform.system() == 'Darwin':
-        g_sVBoxBinDir = '/Applications/VirtualBox.app/Contents/MacOS'
+        g_sVBoxBinDir = '/Applications/VBoxNamePlaceholder.app/Contents/MacOS'
     else: # Will be set by the installer
         g_sVBoxBinDir = "%VBOX_INSTALL_PATH%"
 else:
@@ -71,7 +71,7 @@ else:
 
 if g_sVBoxSdkDir is None:
     if platform.system() == 'Darwin':
-        g_sVBoxSdkDir = '/Applications/VirtualBox.app/Contents/MacOS/sdk'
+        g_sVBoxSdkDir = '/Applications/VBoxNamePlaceholder.app/Contents/MacOS/sdk'
     else: # Will be set by the installer
         g_sVBoxSdkDir = "%VBOX_SDK_PATH%"
 else:

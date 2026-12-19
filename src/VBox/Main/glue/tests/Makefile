@@ -29,9 +29,9 @@
 
 # The host OS: linux, solaris, win, darwin, freebsd
 HOSTOS=linux
-# Absolute (!) path to the VirtualBox install directory
-VBOX_BIN = /opt/VirtualBox
-# Path to the sdk directory of the unpacked VirtualBox SDK
+# Absolute (!) path to the VBoxNamePlaceholder install directory
+VBOX_BIN = /opt/VBoxNamePlaceholder
+# Path to the sdk directory of the unpacked VBoxNamePlaceholder SDK
 VBOX_SDK = ../../..
 # On Windows, if you want to use the COM API: install directory of Jacob lib
 JACOB_DIR =

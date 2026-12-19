@@ -43,7 +43,7 @@ BEGIN
   BEGIN
     BLOCK "040904b0" // Lang=US English, CharSet=Unicode
     BEGIN
-      VALUE "FileDescription",  "VirtualBox C Bindings\0"
+      VALUE "FileDescription",  "VBoxNamePlaceholder C Bindings\0"
       VALUE "InternalName",     "VBoxCAPI\0"
       VALUE "OriginalFilename", "VBoxCAPI.dll\0"
       VALUE "CompanyName",      VBOX_RC_COMPANY_NAME

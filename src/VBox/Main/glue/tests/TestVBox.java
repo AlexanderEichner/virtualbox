@@ -266,7 +266,7 @@ public class TestVBox
             IVirtualBox vbox = mgr.getVBox();
             if (vbox != null)
             {
-                System.out.println("VirtualBox version: " + vbox.getVersion() + "\n");
+                System.out.println("VBoxNamePlaceholder version: " + vbox.getVersion() + "\n");
                 testEnumeration(mgr, vbox);
                 testReadLog(mgr, vbox);
                 testStart(mgr, vbox);

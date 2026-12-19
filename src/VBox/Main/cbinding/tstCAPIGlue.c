@@ -1058,7 +1058,7 @@ int main(int argc, char **argv)
     hrc = IVirtualBoxClient_get_VirtualBox(vboxclient, &vbox);
     if (FAILED(hrc) || !vbox)
     {
-        PrintErrorInfo(argv[0], "FATAL: could not get VirtualBox reference", hrc);
+        PrintErrorInfo(argv[0], "FATAL: could not get VBoxNamePlaceholder reference", hrc);
         return EXIT_FAILURE;
     }
     hrc = IVirtualBoxClient_get_Session(vboxclient, &session);

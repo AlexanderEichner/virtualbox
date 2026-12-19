@@ -34,12 +34,12 @@ name = "vboxapi"
 version = "1"
 description = "Python interface to VirtualBox"
 dependencies = [ "packaging" ]
-authors = [ { name = "Oracle Corp.", email = "vbox-dev@virtualbox.org" } ]
+authors = [ { name = "VBoxNamePlaceHolderTeam", email = "info@urlcreate.todo" } ]
 
 [project.urls]
-Homepage = "https://www.virtualbox.org"
-Repo = "https://www.virtualbox.org/svn/vbox/"
-Issues = "https://www.virtualbox.org/wiki/Bugtracker"
+Homepage = "https://www.urlcreate.todo"
+Repo = "https://www.urlcreate.todo/repo"
+Issues = "https://www.urlcreate.todo/issues"
 
 [build-system]
 requires = [ "setuptools" ]

@@ -452,7 +452,7 @@ VBoxComInitialize(const char *pszVirtualBoxIID, IVirtualBox **ppVirtualBox,
 #endif /* !VBOX_WITH_XPCOM */
     if (FAILED(hrc))
     {
-        Log(("Cbinding: Could not instantiate VirtualBox object! hrc=%Rhrc\n",hrc));
+        Log(("Cbinding: Could not instantiate VBoxNamePlaceholder object! hrc=%Rhrc\n",hrc));
 #ifdef VBOX_WITH_XPCOM
         pManager->Release();
         pManager = NULL;

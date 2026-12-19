@@ -7,6 +7,7 @@
 -->
 <!--
     Copyright (C) 2006-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -450,7 +451,7 @@ owns the object will most likely fail or crash your application.
 /*
  *  DO NOT EDIT! This is a generated file.
  *
- *  Doxygen IDL definition for VirtualBox Main API (COM interfaces)
+ *  Doxygen IDL definition for VBoxNamePlaceholder Main API (COM interfaces)
  *  generated from XIDL (XML interface definition).
  *
  *  Source    : src/VBox/Main/idl/VirtualBox.xidl

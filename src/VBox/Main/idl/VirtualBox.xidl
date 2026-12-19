@@ -75,31 +75,31 @@
 <idl>
 
 <desc>
-  Welcome to the <b>VirtualBox Main API documentation</b>. This documentation
-  describes the so-called <i>VirtualBox Main API</i> which comprises all public
-  COM interfaces and components provided by the VirtualBox server and by the
-  VirtualBox client library.
+  Welcome to the <b>VBoxNamePlaceholder Main API documentation</b>. This documentation
+  describes the so-called <i>VBoxNamePlaceholder Main API</i> which comprises all public
+  COM interfaces and components provided by the VBoxNamePlaceholder server and by the
+  VBoxNamePlaceholder client library.
 
-  VirtualBox employs a client-server design, meaning that whenever any part of
-  VirtualBox is running -- be it the Qt GUI, the VBoxManage command-line
+  VBoxNamePlaceholder employs a client-server design, meaning that whenever any part of
+  VBoxNamePlaceholder is running -- be it the Qt GUI, the VBoxManage command-line
   interface or any virtual machine --, a dedicated server process named
   VBoxSVC runs in the background. This allows multiple processes working with
-  VirtualBox to cooperate without conflicts. These processes communicate to each
+  VBoxNamePlaceholder to cooperate without conflicts. These processes communicate to each
   other using inter-process communication facilities provided by the COM
   implementation of the host computer.
 
-  On Windows platforms, the VirtualBox Main API uses Microsoft COM, a native COM
+  On Windows platforms, the VBoxNamePlaceholder Main API uses Microsoft COM, a native COM
   implementation. On all other platforms, Mozilla XPCOM, an open-source COM
   implementation, is used.
 
-  All the parts that a typical VirtualBox user interacts with (the Qt GUI
+  All the parts that a typical VBoxNamePlaceholder user interacts with (the Qt GUI
   and the VBoxManage command-line interface) are technically
   front-ends to the Main API and only use the interfaces that are documented
   in this Main API documentation. This ensures that, with any given release
-  version of VirtualBox, all capabilities of the product that could be useful
+  version of VBoxNamePlaceholder, all capabilities of the product that could be useful
   to an external client program are always exposed by way of this API.
 
-  The VirtualBox Main API (also called the <i>VirtualBox COM library</i>)
+  The VBoxNamePlaceholder Main API (also called the <i>VBoxNamePlaceholder COM library</i>)
   contains two public component classes:
   <tt>%VirtualBox.VirtualBox</tt> and <tt>%VirtualBox.Session</tt>, which
   implement IVirtualBox and ISession interfaces respectively. These two classes
@@ -109,7 +109,7 @@
 
   The <tt>%VirtualBox.VirtualBox</tt> class is a singleton. This means that
   there can be only one object of this class on the local machine at any given
-  time. This object is a parent of many other objects in the VirtualBox COM
+  time. This object is a parent of many other objects in the VBoxNamePlaceholder COM
   library and lives in the VBoxSVC process. In fact, when you create an instance
   of <tt>VirtualBox.VirtualBox</tt>, the COM subsystem checks if the VBoxSVC
   process is already running, starts it if not, and returns a reference to

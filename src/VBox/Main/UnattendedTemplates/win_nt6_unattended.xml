@@ -285,7 +285,7 @@
                 </SynchronousCommand>
                 <SynchronousCommand wcm:action="add">
                     <Order>2</Order>
-                    <Description>VirtualBox post guest install steps </Description>
+                    <Description>VBoxNamePlaceholder post guest install steps </Description>
                     <CommandLine>cmd.exe /c @@VBOX_INSERT_AUXILIARY_INSTALL_DIR@@VBOXPOST.CMD --vista-or-newer</CommandLine>
                 </SynchronousCommand>
             </FirstLogonCommands>

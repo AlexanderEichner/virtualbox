@@ -33,7 +33,7 @@
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   xmlns:xsd="http://www.w3.org/2001/XMLSchema"
   xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
-  xmlns:vbox="http://www.virtualbox.org/">
+  xmlns:vbox="https://www.urlcreate.todo/">
 
 <xsl:variable name="G_xsltIncludeFilename" select="'typemap-shared.inc.xsl'" />
 
@@ -49,7 +49,7 @@
 
 <!-- target namespace; this must match the xmlns:vbox in stylesheet opening tags! -->
 <xsl:variable name="G_targetNamespace"
-              select='"http://www.virtualbox.org/"' />
+              select='"https://www.urlcreate.todo/"' />
 <xsl:variable name="G_targetNamespaceSeparator"
               select='""' />
 

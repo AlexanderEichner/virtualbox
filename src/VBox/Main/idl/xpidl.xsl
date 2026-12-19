@@ -7,6 +7,7 @@
 -->
 <!--
     Copyright (C) 2006-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -69,7 +70,7 @@
 /*
  *  DO NOT EDIT! This is a generated file.
  *
- *  XPCOM IDL (XPIDL) definition for VirtualBox Main API (COM interfaces)
+ *  XPCOM IDL (XPIDL) definition for VBoxNamePlaceholder Main API (COM interfaces)
  *  generated from XIDL (XML interface definition).
  *
  *  Source    : src/VBox/Main/idl/VirtualBox.xidl

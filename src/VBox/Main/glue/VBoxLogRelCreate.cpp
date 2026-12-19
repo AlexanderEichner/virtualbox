@@ -65,7 +65,7 @@ static DECLCALLBACK(void) vboxHeaderFooter(PRTLOGGER pReleaseLogger, RTLOGPHASE 
         {
             bool fOldBuffered = RTLogSetBuffering(pReleaseLogger, true /*fBuffered*/);
             pfnLog(pReleaseLogger,
-                   "VirtualBox %s %s r%u %s (%s %s) release log\n"
+                   "VBoxNamePlaceholder %s %s r%u %s (%s %s) release log\n"
 #ifdef VBOX_BLEEDING_EDGE
                    "EXPERIMENTAL build " VBOX_BLEEDING_EDGE "\n"
 #endif

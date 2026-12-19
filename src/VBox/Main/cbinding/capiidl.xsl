@@ -66,7 +66,7 @@
   <xsl:text>/*
  *  DO NOT EDIT! This is a generated file.
  *
- *  Header file which provides C declarations for VirtualBox Main API
+ *  Header file which provides C declarations for VBoxNamePlaceholder Main API
  *  (COM interfaces), generated from XIDL (XML interface definition).
  *  On Windows (which uses COM instead of XPCOM) the native C support
  *  is used, and most of this file is not used.
@@ -156,7 +156,7 @@
 # define VBOX_EXTERN_CONST(type, name) extern const type name
 #endif /* !__GNUC__ */
 
-/* Treat WIN32 completely separately, as on Windows VirtualBox uses COM, not
+/* Treat WIN32 completely separately, as on Windows VBoxNamePlaceholder uses COM, not
  * XPCOM like on all other platforms. While the code below would also compile
  * on Windows, we need to switch to the native C support provided by the header
  * files produced by the COM IDL compiler. */

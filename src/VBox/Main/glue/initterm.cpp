@@ -582,7 +582,7 @@ HRESULT Initialize(uint32_t fInitFlags /*=VBOX_COM_INIT_F_DEFAULT*/)
         && gCOMMainThread == NIL_RTTHREAD)
     {
         SetLastError(ERROR_SUCCESS);
-        HANDLE hLeakIt = CreateMutexW(NULL/*pSecAttr*/, FALSE, L"Global\\VirtualBoxComLazyRegistrationMutant");
+        HANDLE hLeakIt = CreateMutexW(NULL/*pSecAttr*/, FALSE, L"Global\\VBoxNamePlaceholderComLazyRegistrationMutant");
         DWORD  dwErr   = GetLastError();
         AssertMsg(dwErr == ERROR_SUCCESS || dwErr == ERROR_ALREADY_EXISTS || dwErr == ERROR_ACCESS_DENIED, ("%u\n", dwErr));
         if (dwErr == ERROR_SUCCESS)

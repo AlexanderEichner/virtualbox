@@ -128,7 +128,7 @@ chroot_which()
 # Log header.
 #
 echo "******************************************************************************" >> "${MY_LOGFILE}"
-echo "** VirtualBox Unattended Guest Installation - Late installation actions" >> "${MY_LOGFILE}"
+echo "** VBoxNamePlaceholder Unattended Guest Installation - Late installation actions" >> "${MY_LOGFILE}"
 echo "** Date:    `date -R`" >> "${MY_LOGFILE}"
 echo "** Started: $0 $*" >> "${MY_LOGFILE}"
 
@@ -206,7 +206,7 @@ log_command_in_target yum -y install perl
 #
 @@VBOX_COND_IS_INSTALLING_ADDITIONS@@
 echo "--------------------------------------------------" >> "${MY_LOGFILE}"
-echo '** Installing VirtualBox Guest Additions...' | tee -a "${MY_LOGFILE}"
+echo '** Installing VBoxNamePlaceholder Guest Additions...' | tee -a "${MY_LOGFILE}"
 MY_IGNORE_EXITCODE=2  # returned if modules already loaded and reboot required.
 log_command_in_target /bin/bash "${MY_CHROOT_CDROM}/vboxadditions/VBoxLinuxAdditions.run" --nox11
 log_command_in_target /bin/bash -c "udevadm control --reload-rules" # GAs doesn't yet do this.

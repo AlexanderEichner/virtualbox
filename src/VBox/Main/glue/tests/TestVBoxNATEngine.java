@@ -163,7 +163,7 @@ public class TestVBoxNATEngine
                     }
                     else
                         vm = vbox.getMachines().get(0);
-                    System.out.println("VirtualBox version: " + vbox.getVersion() + "\n");
+                    System.out.println("VBoxNamePlaceholder version: " + vbox.getVersion() + "\n");
                     if (vm != null)
                     {
                         testEnumeration(mgr, vbox, vm);

@@ -67,10 +67,11 @@ templates for file headers
  */
 
 /*
- * Copyright (C) 2022-</xsl:text><xsl:value-of select="$g_uVBoxCopyrightYear"/><xsl:text> Oracle and/or its affiliates.
+ * Copyright (C) 2022-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026-</xsl:text><xsl:value-of select="$g_uVBoxCopyrightYear"/><xsl:text> VBoxNamePlaceHolderTeam
  *
- * This file is part of VirtualBox base platform packages, as
- * available from https://www.virtualbox.org.
+ * This file is part of VBoxNamePlaceholder platform packages, as
+ * available from https://www.urlcreate.todo.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License

@@ -311,31 +311,31 @@ int VBoxCGlueInit(void)
      * Try the known standard locations.
      */
 #if defined(__gnu__linux__) || defined(__linux__)
-    if (tryLoadLibrary("/opt/VirtualBox", DYNLIB_SUBDIR, 1) == 0)
+    if (tryLoadLibrary("/opt/VBoxNamePlaceholder", DYNLIB_SUBDIR, 1) == 0)
         return 0;
-    if (tryLoadLibrary("/usr/lib/virtualbox", DYNLIB_SUBDIR, 1) == 0)
+    if (tryLoadLibrary("/usr/lib/vboxnameplaceholder", DYNLIB_SUBDIR, 1) == 0)
         return 0;
 #elif defined(__sun__)
-    if (tryLoadLibrary("/opt/VirtualBox/amd64", NULL, 1) == 0)
+    if (tryLoadLibrary("/opt/VBoxNamePlaceholder/amd64", NULL, 1) == 0)
         return 0;
-    if (tryLoadLibrary("/opt/VirtualBox/i386", NULL, 1) == 0)
+    if (tryLoadLibrary("/opt/VBoxNamePlaceholder/i386", NULL, 1) == 0)
         return 0;
 #elif defined(__APPLE__)
-    if (tryLoadLibrary("/Applications/VirtualBox.app/Contents/MacOS", DYNLIB_SUBDIR, 1) == 0)
+    if (tryLoadLibrary("/Applications/VBoxNamePlaceholder.app/Contents/MacOS", DYNLIB_SUBDIR, 1) == 0)
         return 0;
 #elif defined(__FreeBSD__)
-    if (tryLoadLibrary("/usr/local/lib/virtualbox", DYNLIB_SUBDIR, 1) == 0)
+    if (tryLoadLibrary("/usr/local/lib/vboxnameplaceholder", DYNLIB_SUBDIR, 1) == 0)
         return 0;
 #elif defined(WIN32)
 # ifdef IS_32_ON_64
     pszHome = getenv("ProgramW6432");
-    if (pszHome && tryLoadLibrary(pszHome, "\\Oracle\\VirtualBox" SLASH_DYNLIB_SUBDIR, 1) == 0)
+    if (pszHome && tryLoadLibrary(pszHome, "\\VBoxNamePlaceholder" SLASH_DYNLIB_SUBDIR, 1) == 0)
         return 0;
 # endif
     pszHome = getenv("ProgramFiles");
-    if (pszHome && tryLoadLibrary(pszHome, "\\Oracle\\VirtualBox" SLASH_DYNLIB_SUBDIR, 1) == 0)
+    if (pszHome && tryLoadLibrary(pszHome, "\\VBoxNamePlaceholder" SLASH_DYNLIB_SUBDIR, 1) == 0)
         return 0;
-    if (tryLoadLibrary("C:\\Program Files\\Oracle\\VirtualBox", DYNLIB_SUBDIR, 1) == 0)
+    if (tryLoadLibrary("C:\\Program Files\\VBoxNamePlaceholder", DYNLIB_SUBDIR, 1) == 0)
         return 0;
 #else
 # error "port me"

@@ -48,6 +48,7 @@
 *********************************************************************************************************************************/
 #if !defined(RT_OS_DARWIN) && !defined(RT_OS_WINDOWS)
 char g_szXdgConfigHome[RTPATH_MAX] = "";
+char g_szXdgConfigHomeNew[RTPATH_MAX] = "";
 #endif
 
 /**
@@ -62,10 +63,13 @@ const char * const g_apcszUserHome[] =
 {
 #ifdef RT_OS_DARWIN
     "Library/VirtualBox",
+    "Library/VBoxNamePlaceholder",
 #elif defined RT_OS_WINDOWS
     ".VirtualBox",
+    ".VBoxNamePlaceholder"
 #else
     ".VirtualBox", g_szXdgConfigHome,
+    g_szXdgConfigHomeNew
 #endif
 };
 
@@ -117,6 +121,14 @@ int GetVBoxUserHomeDirectory(char *aDir, size_t aDirLen, bool fCreateDir)
             AssertMsg(vrc == VINF_SUCCESS || vrc == VERR_ENV_VAR_NOT_FOUND, ("%Rrc\n", vrc));
             if (RT_FAILURE_NP(vrc))
                 vrc = RTStrCopy(g_szXdgConfigHome, sizeof(g_szXdgConfigHome), ".config/VirtualBox");
+
+            /** @todo */
+            vrc = RTEnvGetEx(RTENV_DEFAULT, "XDG_CONFIG_HOME", g_szXdgConfigHomeNew, sizeof(g_szXdgConfigHomeNew), NULL);
+            if (RT_SUCCESS(vrc))
+                vrc = RTPathAppend(g_szXdgConfigHomeNew, sizeof(g_szXdgConfigHomeNew), "VBoxNamePlaceholder");
+            AssertMsg(vrc == VINF_SUCCESS || vrc == VERR_ENV_VAR_NOT_FOUND, ("%Rrc\n", vrc));
+            if (RT_FAILURE_NP(vrc))
+                vrc = RTStrCopy(g_szXdgConfigHomeNew, sizeof(g_szXdgConfigHomeNew), ".config/VBoxNamePlaceholder");
 #endif
             for (unsigned i = 0; i < RT_ELEMENTS(g_apcszUserHome); ++i)
             {
