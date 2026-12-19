@@ -4,6 +4,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -51,7 +52,7 @@ RT_C_DECLS_BEGIN
 /** The userspace internal network service identifier. */
 #if defined(RT_OS_DARWIN) && defined(VBOX_WITH_INTNET_SERVICE_IN_R3)
 /** The XPC service identififer. */
-# define INTNET_R3_SVC_NAME                 "org.virtualbox.intnet"
+# define INTNET_R3_SVC_NAME                 "org.vboxnameplaceholder.intnet"
 /** The high 32 bits pattern for the "rc" status code field to recognize errors
  * where xpc_dictionary_get_int64() might return 0 which could be confused with VINF_SUCCESS. */
 # define INTNET_R3_SVC_RC_PATTERN           ((uint64_t)RT_MAKE_U32_FROM_U8('V', 'B', 'O', 'X'))

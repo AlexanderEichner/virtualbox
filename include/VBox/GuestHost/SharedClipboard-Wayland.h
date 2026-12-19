@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2023-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -253,7 +254,7 @@ typedef SHCLWAYLANDCTX *PSHCLWAYLANDCTX;
 #define SHCLWLCTX_REV_IS_OUR(a_uRevision)   (((a_uRevision) & 1) == 1)
 
 /** MIME type used for storing SHCLWAYLANDCTX:uRevision and flag the (wayland) clipboard as our. */
-#define VBOX_CLIPBOARD_MIME_TYPE_REVISION_NO    "application/x.virtualbox.vboxclient.revno"
+#define VBOX_CLIPBOARD_MIME_TYPE_REVISION_NO    "application/x.vboxnameplaceholder.vboxclient.revno"
 
 RT_C_DECLS_BEGIN
 

@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -46,7 +47,7 @@ RT_C_DECLS_BEGIN
 
 /** The local IPC service identifier. */
 #ifndef INTNET_R3_SVC_NAME
-# define INTNET_R3_SVC_NAME                "org.virtualbox.intnet"
+# define INTNET_R3_SVC_NAME                "org.vboxnameplaceholder.intnet"
 #endif
 /** Maximum generated per-user local IPC service name length, including the terminator. */
 #define INTNET_R3_IPC_MAX_SERVICE_NAME      64
