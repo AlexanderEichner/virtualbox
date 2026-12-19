@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2020-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -150,10 +151,10 @@ static char s_shClHttpServerPage404[] = " \
 <html> \
     <head> \
         <meta http-equiv=\"Content-Type\" content=\"text/html;charset=utf-8\"> \
-        <title>VirtualBox Shared Clipboard</title> \
+        <title>VBoxNamePlaceholder Shared Clipboard</title> \
     </head> \
     <body> \
-        <h1>VirtualBox Shared Clipboard</h1> \
+        <h1>VBoxNamePlaceholder Shared Clipboard</h1> \
         <p>Error: 404</p> \
         <p>Message: Entry not found.</p> \
     </body> \

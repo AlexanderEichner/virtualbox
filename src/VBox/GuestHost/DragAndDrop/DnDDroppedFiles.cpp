@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2014-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -248,7 +249,7 @@ int DnDDroppedFilesOpenEx(PDNDDROPPEDFILES pDF,
          *        can be used. */
 
         /* Append our base drop directory. */
-        rc = RTPathAppend(szDropDir, sizeof(szDropDir), "VirtualBox Dropped Files"); /** @todo Make this tag configurable? */
+        rc = RTPathAppend(szDropDir, sizeof(szDropDir), "VBoxNamePlaceholder Dropped Files"); /** @todo Make this tag configurable? */
         if (RT_FAILURE(rc))
             break;
 

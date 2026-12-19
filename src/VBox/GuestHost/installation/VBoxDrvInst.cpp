@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2024-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -309,7 +310,7 @@ const VBOXDRVINSTCMD g_CmdStatus =
 {
     "status",
     vboxDrvInstCmdStatusMain,
-    "Shows the VirtualBox status.",
+    "Shows the VBoxNamePlaceholder status.",
     0,
     NULL,
     NULL
@@ -730,7 +731,7 @@ static DECLCALLBACK(const char *) vboxDrvInstCmdUninstallHelp(PCRTGETOPTDEF pOpt
 {
     switch (pOpt->iShort)
     {
-        case VBOXDRVINST_UNINSTALL_OPT_HOST:          return "Uninstalls all VirtualBox host drivers";
+        case VBOXDRVINST_UNINSTALL_OPT_HOST:          return "Uninstalls all VBoxNamePlaceholder host drivers";
         case VBOXDRVINST_UNINSTALL_OPT_INF_FILE:      return "Specifies the INF File to uninstall";
         case VBOXDRVINST_UNINSTALL_OPT_INF_SECTION:   return "Specifies the INF section to uninstall";
         case VBOXDRVINST_UNINSTALL_OPT_MODEL:         return "Specifies the driver model to uninstall";
@@ -746,7 +747,7 @@ static DECLCALLBACK(const char *) vboxDrvInstCmdUninstallHelp(PCRTGETOPTDEF pOpt
 }
 
 /**
- * Uninstalls all (see notes below) VirtualBox host-related drivers.
+ * Uninstalls all (see notes below) VBoxNamePlaceholder host-related drivers.
  *
  * @returns VBox status code.
  * @param   hDrvInst            Windows driver installer handle to use.
@@ -754,7 +755,7 @@ static DECLCALLBACK(const char *) vboxDrvInstCmdUninstallHelp(PCRTGETOPTDEF pOpt
  */
 static int vboxDrvInstCmdUninstallVBoxHost(VBOXWINDRVINST hDrvInst, uint32_t fInstallFlags)
 {
-    /** @todo Check for running VirtualBox processes first? */
+    /** @todo Check for running VBoxNamePlaceholder processes first? */
 
     int rc;
 
@@ -781,7 +782,7 @@ static int vboxDrvInstCmdUninstallVBoxHost(VBOXWINDRVINST hDrvInst, uint32_t fIn
 
     /*
      * Note! The order how to uninstall all drivers is important here,
-     *       as drivers can (and will!) hold references to the VBoxSUP (VirtualBox support) driver.
+     *       as drivers can (and will!) hold references to the VBoxSUP (VBoxNamePlaceholder support) driver.
      *       So do not change the order here unless you exactly know what you are doing.
      */
     static const char *s_aszDriverUninstallOrdered[] =
@@ -1197,7 +1198,7 @@ static DECLCALLBACK(RTEXITCODE) vboxDrvInstCmdStatusMain(PRTGETOPTSTATE pGetStat
                 RTPrintf("%2zu warning(s) found.\n", cWarnings);
         }
         else
-            RTPrintf("No service(s) found -- either VirtualBox isn't installed (properly) or having insufficient access rights.\n");
+            RTPrintf("No service(s) found -- either VBoxNamePlaceholder isn't installed (properly) or having insufficient access rights.\n");
 
         if (cErrors)
             RTPrintf("%2zu errors(s) found.\n", cErrors);
@@ -1578,7 +1579,7 @@ int main(int argc, char **argv)
         }
     }
 
-    /* Print the VirtualBox driver / service statuses if no command is given. */
+    /* Print the VBoxNamePlaceholder driver / service statuses if no command is given. */
     rc = vboxDrvInstInit();
     if (RT_FAILURE(rc))
         return RTEXITCODE_FAILURE;
