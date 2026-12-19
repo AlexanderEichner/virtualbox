@@ -771,7 +771,7 @@ static void dbgcCmdHelpAll(PDBGC pDbgc, PDBGCCMDHLP pCmdHlp, uint32_t *pcHits)
     *pcHits += 1;
     DBGCCmdHlpPrintf(pCmdHlp,
                      "\n"
-                     "VirtualBox Debugger Help\n"
+                     "VBoxNamePlaceholder Debugger Help\n"
                      "------------------------\n"
                      "\n");
     dbgcCmdHelpCommands(pDbgc, pCmdHlp, pcHits);
@@ -788,7 +788,7 @@ static void dbgcCmdHelpSummary(PDBGC pDbgc, PDBGCCMDHLP pCmdHlp, uint32_t *pcHit
     *pcHits += 1;
     DBGCCmdHlpPrintf(pCmdHlp,
                      "\n"
-                     "VirtualBox Debugger Help Summary\n"
+                     "VBoxNamePlaceholder Debugger Help Summary\n"
                      "--------------------------------\n"
                      "\n"
                      "help commands      Show help on all commands.\n"

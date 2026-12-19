@@ -109,7 +109,7 @@ PROGRAMS += VBoxDumpImage
 VBoxDumpImage_TEMPLATE = VBoxR3Tool
 VBoxDumpImage_DEFS    := DBGC_DUMP_IMAGE_TOOL
 VBoxDumpImage_SOURCES := DBGCDumpImage.cpp
-$(call VBOX_SET_VER_INFO_DLL,VBoxDumpImage,VirtualBox Executable Image Dumper Utility)
+$(call VBOX_SET_VER_INFO_DLL,VBoxDumpImage,VBoxNamePlaceholder Executable Image Dumper Utility)
 
 
 #
@@ -130,7 +130,7 @@ DbgPlugInDiggers_SOURCES = \
 DbgPlugInDiggers_LIBS = \
 	$(PATH_STAGE_LIB)/DisasmR3$(VBOX_SUFF_LIB) \
 	$(LIB_RUNTIME)
-$(call VBOX_SET_VER_INFO_DLL,DbgPlugInDiggers,VirtualBox Debugger Guest OS Digger Plug-in)
+$(call VBOX_SET_VER_INFO_DLL,DbgPlugInDiggers,VBoxNamePlaceholder Debugger Guest OS Digger Plug-in)
 
 
 #
@@ -171,7 +171,7 @@ if defined(VBOX_WITH_QTGUI) && defined(VBOX_WITH_DEBUGGER_GUI)
  VBoxDbg_CXXFLAGS.win += /permissive-
  VBoxDbg_LDFLAGS.darwin = \
  	-install_name $(VBOX_DYLD_EXECUTABLE_PATH)/VBoxDbg.dylib
- $(call VBOX_SET_VER_INFO_DLL,VBoxDbg,VirtualBox Debugger GUI)
+ $(call VBOX_SET_VER_INFO_DLL,VBoxDbg,VBoxNamePlaceholder Debugger GUI)
 endif # Qt
 
 
