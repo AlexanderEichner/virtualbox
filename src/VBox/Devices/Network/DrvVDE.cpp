@@ -7,6 +7,7 @@
  * Contributed by Renzo Davoli. VirtualSquare. University of Bologna, 2010
  *
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -615,7 +616,7 @@ static DECLCALLBACK(int) drvVDEConstruct(PPDMDRVINS pDrvIns, PCFGMNODE pCfg, uin
     if (RT_FAILURE(DrvVDELoadVDEPlug()))
         return PDMDrvHlpVMSetError(pDrvIns, VERR_PDM_HIF_OPEN_FAILED, RT_SRC_POS,
                                    N_("VDEplug library: not found"));
-    pThis->pVdeConn = vde_open(szNetwork, "VirtualBOX", NULL);
+    pThis->pVdeConn = vde_open(szNetwork, "VBoxNamePlaceholder", NULL);
     if (pThis->pVdeConn == NULL)
         return PDMDrvHlpVMSetError(pThis->pDrvIns, VERR_PDM_HIF_OPEN_FAILED, RT_SRC_POS,
                                    N_("Failed to connect to the VDE SWITCH"));

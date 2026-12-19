@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -71,7 +72,7 @@
 #include <VBox/version.h>
 #endif
 
-static  const char  bios_cvs_version_string[] = "VirtualBox " VBOX_VERSION_STRING;
+static  const char  bios_cvs_version_string[] = "VBoxNamePlaceholder " VBOX_VERSION_STRING;
 
 uint8_t inb_cmos(uint8_t cmos_reg)
 {

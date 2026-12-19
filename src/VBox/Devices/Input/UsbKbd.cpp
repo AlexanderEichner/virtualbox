@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -323,10 +324,10 @@ typedef USBHID *PUSBHID;
 *********************************************************************************************************************************/
 static const PDMUSBDESCCACHESTRING g_aUsbHidStrings_en_US[] =
 {
-    { USBHID_STR_ID_MANUFACTURER,   "VirtualBox"    },
-    { USBHID_STR_ID_PRODUCT,        "USB Keyboard"  },
-    { USBHID_STR_ID_IF_KBD,         "Keyboard"      },
-    { USBHID_STR_ID_IF_EXT,         "System Control"},
+    { USBHID_STR_ID_MANUFACTURER,   "VBoxNamePlaceholder" },
+    { USBHID_STR_ID_PRODUCT,        "USB Keyboard"        },
+    { USBHID_STR_ID_IF_KBD,         "Keyboard"            },
+    { USBHID_STR_ID_IF_EXT,         "System Control"      },
 };
 
 static const PDMUSBDESCCACHELANG g_aUsbHidLanguages[] =

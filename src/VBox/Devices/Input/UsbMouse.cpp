@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -348,11 +349,11 @@ typedef union USBHIDALL_REPORT
 *********************************************************************************************************************************/
 static const PDMUSBDESCCACHESTRING g_aUsbHidStrings_en_US[] =
 {
-    { USBHID_STR_ID_MANUFACTURER,   "VirtualBox"      },
-    { USBHID_STR_ID_PRODUCT_M,      "USB Mouse"       },
-    { USBHID_STR_ID_PRODUCT_T,      "USB Tablet"      },
-    { USBHID_STR_ID_PRODUCT_MT,     "USB Multi-Touch" },
-    { USBHID_STR_ID_PRODUCT_TP,     "USB Touchpad"    },
+    { USBHID_STR_ID_MANUFACTURER,   "VBoxNamePlaceholder" },
+    { USBHID_STR_ID_PRODUCT_M,      "USB Mouse"           },
+    { USBHID_STR_ID_PRODUCT_T,      "USB Tablet"          },
+    { USBHID_STR_ID_PRODUCT_MT,     "USB Multi-Touch"     },
+    { USBHID_STR_ID_PRODUCT_TP,     "USB Touchpad"        },
 };
 
 static const PDMUSBDESCCACHELANG g_aUsbHidLanguages[] =

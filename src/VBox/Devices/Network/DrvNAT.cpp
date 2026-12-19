@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2022-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1158,7 +1159,7 @@ static void drvNATInfoHelp(PCDBGFINFOHLP pHlp)
                     "  flows     | f  Show libslirp TCP/UDP/ICMP connection state.\n"
                     "  flowsr    | fr Show libslirp TCP/UDP/ICMP connection state with destination reverse DNS.\n"
                     "  neighbors | n  Show libslirp ARP/NDP neighbor state.\n"
-                    "  pf             Show VirtualBox-tracked active port-forwarding rules.\n"
+                    "  pf             Show VBoxNamePlaceholder-tracked active port-forwarding rules.\n"
                     "  counters  | c  Show diagnostic counters (debug builds only).\n"
                     "  dns            Show DNS update/proxy state.\n"
                     "  poll      | p  Show poll/wakeup state.\n"
@@ -1479,7 +1480,7 @@ static void drvNATInfoNeighbors(PDRVNAT pThis, PCDBGFINFOHLP pHlp)
  */
 static void drvNATInfoPortForwarding(PDRVNAT pThis, PCDBGFINFOHLP pHlp)
 {
-    pHlp->pfnPrintf(pHlp, "VirtualBox port-forwarding rules:\n");
+    pHlp->pfnPrintf(pHlp, "VBoxNamePlaceholder port-forwarding rules:\n");
     pHlp->pfnPrintf(pHlp, "  Proto  Host address  Port  Guest address  Port\n");
 
     uint32_t cRules = 0;

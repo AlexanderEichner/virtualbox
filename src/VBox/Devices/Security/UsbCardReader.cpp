@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2011-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -84,8 +85,8 @@ extern void usbCardReaderInitLogging(void);
 #define USCR_VENDOR_ID_VBOX          VBOX_PCI_VENDORID
 #define USCR_PRODUCT_ID_VBOX         0x0040
 #define USCR_FW_VER_VBOX             0x0100 /* 1.00 */
-#define USCR_VENDOR_STR_VBOX         "VirtualBox"
-#define USCR_PRODUCT_STR_VBOX        "VirtualBox USB Smart Card Reader"
+#define USCR_VENDOR_STR_VBOX         "VBoxNamePlaceholder"
+#define USCR_PRODUCT_STR_VBOX        "VBoxNamePlaceholder USB Smart Card Reader"
 #define USCR_SERIAL_STR_VBOX         "0002"
 
 #define USCR_VENDOR_ID_SCR335        0x04e6  /* SCM */

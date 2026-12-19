@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -279,9 +280,9 @@ typedef USBMSD *PUSBMSD;
 *********************************************************************************************************************************/
 static const PDMUSBDESCCACHESTRING g_aUsbMsdStrings_en_US[] =
 {
-    { USBMSD_STR_ID_MANUFACTURER,   "VirtualBox"   },
-    { USBMSD_STR_ID_PRODUCT_HD,     "USB Harddisk" },
-    { USBMSD_STR_ID_PRODUCT_CDROM,  "USB CD-ROM"   }
+    { USBMSD_STR_ID_MANUFACTURER,   "VBoxNamePlaceholder"   },
+    { USBMSD_STR_ID_PRODUCT_HD,     "USB Harddisk"          },
+    { USBMSD_STR_ID_PRODUCT_CDROM,  "USB CD-ROM"            }
 };
 
 static const PDMUSBDESCCACHELANG g_aUsbMsdLanguages[] =

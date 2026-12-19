@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2013-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -345,7 +346,7 @@ static int hwcCaptureStart(PDRVHOSTWEBCAM pThis)
             break;
         }
 
-        dispatch_queue_t dq = dispatch_queue_create("VirtualBox.HWCQueue", NULL);
+        dispatch_queue_t dq = dispatch_queue_create("VBoxNamePlaceholder.HWCQueue", NULL);
         [pHostWebcam->avcVideoDataOutput setSampleBufferDelegate:pHostWebcam->captureDelegate queue:dq];
         dispatch_release(dq);
 

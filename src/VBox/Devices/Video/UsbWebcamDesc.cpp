@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2013-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -922,8 +923,8 @@ int usbWebcamDescriptorsBuild(PPDMUSBDESCCACHE *ppDescCache,
                 uwcFillDescriptorCache(pDC, pvClassVC, cbClassVC, pvClassVS, cbClassVS);
 
                 /* Set default values. */
-                RTStrCopy(pDC->achManufacturer, sizeof(pDC->achManufacturer), "VirtualBox");
-                RTStrCopy(pDC->achProduct,      sizeof(pDC->achProduct),      "VirtualBox Webcam");
+                RTStrCopy(pDC->achManufacturer, sizeof(pDC->achManufacturer), "VBoxNamePlaceholder");
+                RTStrCopy(pDC->achProduct,      sizeof(pDC->achProduct),      "VBoxNamePlaceholder Webcam");
                 RTStrCopy(pDC->achSerial,       sizeof(pDC->achSerial),       "00000011");
 
                 /* Update descriptors using optional values. */

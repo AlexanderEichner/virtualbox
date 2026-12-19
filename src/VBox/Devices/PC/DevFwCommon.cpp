@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2009-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -67,25 +68,25 @@ static const int32_t g_iDefDmiBIOSReleaseMinor  = 1;
 static const int32_t g_iDefDmiBIOSFirmwareMajor = 0;
 static const int32_t g_iDefDmiBIOSFirmwareMinor = 1;
 static const char   *g_pszDefDmiBIOSVendor      = "innotek GmbH";
-static const char   *g_pszDefDmiBIOSVersion     = "VirtualBox";
+static const char   *g_pszDefDmiBIOSVersion     = "VBoxNamePlaceholder"; /** @todo Necessary/Potential re-activation problems? */
 static const char   *g_pszDefDmiBIOSReleaseDate = "12/01/2006";
 /* type 1 -- DMI system information */
 static const char   *g_pszDefDmiSystemVendor    = "innotek GmbH";
-static const char   *g_pszDefDmiSystemProduct   = "VirtualBox";
+static const char   *g_pszDefDmiSystemProduct   = "VBoxNamePlaceholder";/** @todo Necessary/Potential re-activation problems? */
 static const char   *g_pszDefDmiSystemVersion   = "1.2";
 static const char   *g_pszDefDmiSystemSerial    = "0";
 static const char   *g_pszDefDmiSystemSKU       = "";
 static const char   *g_pszDefDmiSystemFamily    = "Virtual Machine";
 /* type 2 -- DMI board information */
-static const char   *g_pszDefDmiBoardVendor     = "Oracle Corporation";
-static const char   *g_pszDefDmiBoardProduct    = "VirtualBox";
+static const char   *g_pszDefDmiBoardVendor     = "VBoxNamePlaceHolderTeam";/** @todo Necessary/Potential re-activation problems? */
+static const char   *g_pszDefDmiBoardProduct    = "VBoxNamePlaceholder";/** @todo Necessary/Potential re-activation problems? */
 static const char   *g_pszDefDmiBoardVersion    = "1.2";
 static const char   *g_pszDefDmiBoardSerial     = "0";
 static const char   *g_pszDefDmiBoardAssetTag   = "";
 static const char   *g_pszDefDmiBoardLocInChass = "";
 static const int32_t g_iDefDmiBoardBoardType    = 0x0A; /* Motherboard */
 /* type 3 -- DMI chassis information */
-static const char   *g_pszDefDmiChassisVendor   = "Oracle Corporation";
+static const char   *g_pszDefDmiChassisVendor   = "VBoxNamePlaceHolderTeam";/** @todo Necessary/Potential re-activation problems? */
 static const int32_t g_iDefDmiChassisType       = 0x01; /* ''other'', no chassis lock present */
 static const char   *g_pszDefDmiChassisVersion  = "";
 static const char   *g_pszDefDmiChassisSerial   = "";

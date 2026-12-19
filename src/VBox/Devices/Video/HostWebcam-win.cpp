@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2013-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1020,7 +1021,7 @@ static DECLCALLBACK(int) hwcThreadMonitorWorker(PPDMDRVINS pDrvIns, PPDMTHREAD p
      */
 
     /* Use iInstance to generate uniq class name for the process. */
-    RTUTF16 wszClassName[64] = L"VIRTUALBOX.HWCMONITOR";
+    RTUTF16 wszClassName[64] = L"VBOXNAMEPLACEHOLDER.HWCMONITOR";
 
     char szInstance[32];
     RTStrPrintf(szInstance, sizeof(szInstance), "%d", pThis->pDrvIns->iInstance);

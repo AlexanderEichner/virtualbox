@@ -1222,7 +1222,7 @@ static DECLCALLBACK(int) drvHstAudPaHA_StreamCreate(PPDMIHOSTAUDIO pInterface, P
      * Prepare name, sample spec and the stream instance data.
      */
     char szName[256];
-    RTStrPrintf(szName, sizeof(szName), "VirtualBox %s [%s]", PDMAudioPathGetName(pCfgReq->enmPath), pThis->szStreamName);
+    RTStrPrintf(szName, sizeof(szName), "VBoxNamePlaceholder %s [%s]", PDMAudioPathGetName(pCfgReq->enmPath), pThis->szStreamName);
 
     pStreamPA->pDrv                = pThis;
     pStreamPA->pDrainOp            = NULL;

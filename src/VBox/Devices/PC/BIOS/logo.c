@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2004-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -474,7 +475,7 @@ done:
             clear_screen();
 
             // Show menu. Note that some versions of bcc freak out if we split these strings.
-            printf("\nVirtualBox temporary boot device selection\n\nDetected Hard disks:\n\n");
+            printf("\VBoxNamePlaceHolderTeam temporary boot device selection\n\nDetected Hard disks:\n\n");
             print_detected_harddisks();
             printf("\nOther boot devices:\n f) Floppy\n c) CD-ROM\n l) LAN\n\n b) Continue booting\n");
 

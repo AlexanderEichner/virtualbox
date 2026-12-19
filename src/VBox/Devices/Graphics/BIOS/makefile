@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2012-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -41,8 +42,8 @@ Q=\"
 Q="
 !endif
 CFLAGS = -q -3 -wx -zu -zl -s -oas -d1 -ms
-DEFS   = -DVBOX -DVBE -DVBOX_VERSION_STRING=$(Q)0.9.90$(Q) -DVBOX_VENDOR=$(Q)Oracle_Corporation$(Q) -DVBOX_PRODUCT=$(Q)Oracle_VirtualBox$(Q) -DVBOX_BIOS_CPU=80386
-#DEFS   = -DVBOX -DVBOX_VERSION_STRING=$(Q)0.9$(Q) -DVBOX_VENDOR=$(Q)Oracle$(Q) -DVBOX_PRODUCT=$(Q)VirtualBox$(Q)
+DEFS   = -DVBOX -DVBE -DVBOX_VERSION_STRING=$(Q)0.9.90$(Q) -DVBOX_VENDOR=$(Q)VBoxNamePlaceHolderTeam$(Q) -DVBOX_PRODUCT=$(Q)VBoxNamePlaceholder$(Q) -DVBOX_BIOS_CPU=80386
+#DEFS   = -DVBOX -DVBOX_VERSION_STRING=$(Q)0.9$(Q) -DVBOX_VENDOR=$(Q)VBoxNamePlaceHolderTeamShort$(Q) -DVBOX_PRODUCT=$(Q)VBoxNamePlaceholder$(Q)
 
 AFLAGS = -q -0 -wx
 

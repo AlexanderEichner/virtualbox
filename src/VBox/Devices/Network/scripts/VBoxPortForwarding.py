@@ -2,6 +2,7 @@
 
 """
 Copyright (C) 2009-2026 Oracle and/or its affiliates.
+Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
 This file is part of VirtualBox base platform packages, as
 available from https://www.virtualbox.org.
@@ -82,7 +83,7 @@ def main(argv):
 
     man = VirtualBoxManager(None, None)
     vb = man.getVirtualBox()
-    print "VirtualBox version: %s" % vb.version,
+    print "VBoxNamePlaceholder version: %s" % vb.version,
     print "r%s" % vb.revision
 
     vm = None

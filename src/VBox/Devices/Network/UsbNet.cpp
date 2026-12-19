@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -2401,7 +2402,7 @@ static DECLCALLBACK(int) usbNetConstruct(PPDMUSBINS pUsbIns, int iInstance, PCFG
      * Build the USB descriptors.
      */
     pThis->aUsbStringsEnUs[0].idx = USBNET_STR_ID_MANUFACTURER;
-    pThis->aUsbStringsEnUs[0].psz = "VirtualBox";
+    pThis->aUsbStringsEnUs[0].psz = "VBoxNamePlaceholder";
 
     pThis->aUsbStringsEnUs[1].idx = USBNET_STR_ID_PRODUCT;
     pThis->aUsbStringsEnUs[1].psz = "USB Ethernet";

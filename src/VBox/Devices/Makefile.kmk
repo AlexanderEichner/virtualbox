@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -136,7 +137,7 @@ if !defined(VBOX_ONLY_EXTPACKS)
  endif
 
  VBoxDDU_LDFLAGS.linux    = $(VBOX_GCC_NO_UNDEFINED)
- $(call VBOX_SET_VER_INFO_DLL,VBoxDDU,VirtualBox VMM Devices and Drivers Utilities)
+ $(call VBOX_SET_VER_INFO_DLL,VBoxDDU,VBoxNamePlaceholder VMM Devices and Drivers Utilities)
 
 
 endif # VBOX_ONLY_EXTPACKS
@@ -937,7 +938,7 @@ if !defined(VBOX_ONLY_EXTPACKS) && "$(intersects $(KBUILD_TARGET_ARCH),$(VBOX_SU
  Graphics/DevVGA.cpp_INCS = $(VgaBiosBin_0_OUTDIR) $(VBOX_GRAPHICS_INCS)
  Graphics/DevVGA.cpp_DEPS = $(VgaBiosBin_0_OUTDIR)/vbetables.h
 
- $(call VBOX_SET_VER_INFO_DLL,VBoxDD,VirtualBox VMM Devices and Drivers) # (last!)
+ $(call VBOX_SET_VER_INFO_DLL,VBoxDD,VBoxNamePlaceholder VMM Devices and Drivers) # (last!)
 
 
  ifdef VBOX_WITH_RAW_MODE
@@ -1077,7 +1078,7 @@ if !defined(VBOX_ONLY_EXTPACKS) && "$(intersects $(KBUILD_TARGET_ARCH),$(VBOX_SU
    	$(PATH_STAGE_LIB)/VMMRCBuiltin$(VBOX_SUFF_LIB) \
    	$(PATH_STAGE_LIB)/VMMRCImp$(VBOX_SUFF_LIB)
   endif
-  $(call VBOX_SET_VER_INFO_RC,VBoxDDRC,VirtualBox VMM Devices and Drivers$(COMMA) raw-mode) # last!
+  $(call VBOX_SET_VER_INFO_RC,VBoxDDRC,VBoxNamePlaceholder VMM Devices and Drivers$(COMMA) raw-mode) # last!
  endif # VBOX_WITH_RAW_MODE
 
 
@@ -1131,7 +1132,7 @@ if !defined(VBOX_ONLY_EXTPACKS) && "$(intersects $(KBUILD_TARGET_ARCH),$(VBOX_SU
   endif
  endif
 
- $(call VBOX_SET_VER_INFO_DLL,VBoxDD2,VirtualBox VMM Devices and Drivers 2) # (last!)
+ $(call VBOX_SET_VER_INFO_DLL,VBoxDD2,VBoxNamePlaceholder VMM Devices and Drivers 2) # (last!)
 
  #
  # VBoxDDR0 (sysmod)
@@ -1319,7 +1320,7 @@ if !defined(VBOX_ONLY_EXTPACKS) && "$(intersects $(KBUILD_TARGET_ARCH),$(VBOX_SU
  	$(VBOX_LIB_SUPR0)
 
  if defined(VBOX_WITH_R0_MODULES) && !defined(VBOX_WITH_MINIMAL_R0)
-  $(call VBOX_SET_VER_INFO_R0,VBoxDDR0,VirtualBox VMM Devices and Drivers$(COMMA) ring-0) # (last!)
+  $(call VBOX_SET_VER_INFO_R0,VBoxDDR0,VBoxNamePlaceholder VMM Devices and Drivers$(COMMA) ring-0) # (last!)
  endif
 
  ifdef VBOX_WITH_KMOD_WRAPPED_R0_MODS
@@ -1583,7 +1584,7 @@ if defined(VBOX_WITH_VMSVGA3D) && !defined(VBOX_ONLY_EXTPACKS) && "$(intersects 
  endif
  VBoxSVGA3D_LDFLAGS.darwin += \
  	-install_name $(VBOX_DYLD_EXECUTABLE_PATH)/VBoxSVGA3D.dylib
- $(call VBOX_SET_VER_INFO_DLL,VBoxSVGA3D,VirtualBox VMSVGA 3D)
+ $(call VBOX_SET_VER_INFO_DLL,VBoxSVGA3D,VBoxNamePlaceholder VMSVGA 3D)
  #  -wd4100: unreferenced format parameter
  #  -wd4204: nonstandard extension used : non-constant initializer
  #  -wd4245: '=' : conversion from 'int' to 'DWORD', signed/unsigned mismatch
@@ -1628,7 +1629,7 @@ if !defined(VBOX_ONLY_BUILD)
  VBoxTraceLogDecoders_SOURCES       = \
  	Trace/VBoxTraceLogDecoders.cpp
  VBoxTraceLogDecoders_LIBS          = $(LIB_RUNTIME)
- $(call VBOX_SET_VER_INFO_DLL,VBoxTraceLogDecoders,VirtualBox Tracelog decoder plugin)
+ $(call VBOX_SET_VER_INFO_DLL,VBoxTraceLogDecoders,VBoxNamePlaceholder Tracelog decoder plugin)
 endif
 
 include $(FILE_KBUILD_SUB_FOOTER)
