@@ -1,6 +1,6 @@
-# Oracle VirtualBox
+# VBoxNamePlaceholder
 
-VirtualBox is a general-purpose full virtualization software for x86_64
+VBoxNamePlaceholder is a general-purpose full virtualization software for x86_64
 hardware (with version 7.1 additionally for macOS/Arm), targeted at laptop,
 desktop, server and embedded use.
 
@@ -14,15 +14,15 @@ reduce effort with a large number of tasks including software testing.
 
 ## Getting started
 
-VirtualBox is a complex product with multiple dependencies, some of them
+VBoxNamePlaceholder is a complex product with multiple dependencies, some of them
 specific to the operating system on which you want to run it.
 
-The basics for building VirtualBox are described on the [build
+The basics for building VBoxNamePlaceholder are described on the [build
 instructions](https://www.virtualbox.org/wiki/Build_instructions) page.
 
 ## Documentation
 
-The [VirtualBox User
+The [VBoxNamePlaceholder User
 Guide](https://docs.oracle.com/en/virtualization/virtualbox/index.html)
 contains all information relevant for users, including the product features and
 their configuration.
@@ -34,19 +34,18 @@ many aspects of the project and its features.
 
 ## Examples
 
-Tutorials on how to install and use Oracle VirtualBox are available at
-[Learn to Install Oracle VirtualBox and Run Virtual Machines](https://blogs.oracle.com/linux/post/learn-to-install-oracle-virtualbox-and-run-virtual-machines)
-and [Use Oracle VirtualBox on Oracle Linux](https://docs.oracle.com/en/learn/ol-vbox/index.html).
+Tutorials on how to install and use VBoxNamePlaceholder are available at
+[Learn to Install VBoxNamePlaceholder and Run Virtual Machines](https://www.urlcreate.todo)
 
 ## Help
 
-Oracle customers with a support contract covering Oracle VirtualBox should
+Oracle customers with a support contract covering VBoxNamePlaceholder should
 reach out to [Oracle Support](https://www.oracle.com/support/).
 
-Everyone can use the [VirtualBox Forums](https://forums.virtualbox.org/)
-for questions about the product or discussing its functionality. Open an [issue](https://github.com/VirtualBox/virtualbox/issues)
+Everyone can use the [VBoxNamePlaceholder Forums](https://www.urlcreate.todo)
+for questions about the product or discussing its functionality. Open an [issue](https://github.com/VBoxNamePlaceHolderTeam/vboxnameplaceholder/issues)
 for bug reports or request for enhancements. Report a security vulnerability
-according to the [Reporting Vulnerabilities Guide](https://www.oracle.com/corporate/security-practices/assurance/vulnerability/reporting.html).
+according to the [Reporting Vulnerabilities Guide](https://www.urlcreate.todo).
 
 ## Contributing
 
@@ -59,9 +58,9 @@ Please consult the [security guide](./SECURITY.md) for our responsible security 
 
 ## License
 
-The correct copyright notice format for both documentation and software is
+The correct copyright notice format for new files is
 
-    Copyright (C) [year-]year Oracle and/or its affiliates.
+    Copyright (C) [year-]year VBoxNamePlaceHolderTeam.
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -79,10 +78,15 @@ The correct copyright notice format for both documentation and software is
     You should have received a copy of the GNU General Public License
     along with this program; if not, see <https://www.gnu.org/licenses>.
 
-You must include the year the content was first released (on any platform) and
-the most recent year in which it was revised:
+For changes to existing sources the original copyright notice including the following line need to be retained
 
-    Copyright (C) 2025 Oracle and/or its affiliates.
+    Copyright (C) [year-]year Oracle and/or its affiliates.
+
+However you must include the year the content was first released (on any platform) and
+the most recent year in which it was revised and added to the copyright notice:
+
+    Copyright (C) [year-]year Oracle and/or its affiliates.
+    Copyright (C) [year-]year VBoxNamePlaceHolderTeam.
 
 Released under the GNU General Public License v3.0 as shown at
 [COPYING](./COPYING) which contains clarifications regarding allowed licenses

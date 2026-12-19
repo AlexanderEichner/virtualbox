@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -267,11 +268,11 @@ if   !defined(VBOX_ONLY_ADDITIONS) \
   qt-bin_INSTALLER = $(INSTALL) $(if $(uid),-o $(uid)) $(if $(gid),-g $(gid)) $(if $(mode),-m $(mode)) $(4) -- "$(1)" "$(2)" \
   	$(if-expr "$(source_type_prefix)" == "EXEC_" \
   		,$(NLTAB)install_name_tool \
-  		$(if-expr "$(suffix $2)" == "", -id "$(if $(VBOX_WITH_HARDENING),/Applications/VirtualBox.app/Contents/Framework,@rpath)/$(notdir $(2)).framework/Version/A/$(notdir $(2))",) \
+  		$(if-expr "$(suffix $2)" == "", -id "$(if $(VBOX_WITH_HARDENING),/Applications/VBoxNamePlaceholder.app/Contents/Framework,@rpath)/$(notdir $(2)).framework/Version/A/$(notdir $(2))",) \
   		$(foreach qtmod, $(VBOX_QT_MOD_NAMES), \
   			$(foreach prefix, @executable_path/../Frameworks/ $(PATH_SDK_QT6)/Frameworks/ $(PATH_SDK_QT6)/, \
   				-change "$(prefix)$(qtmod).framework/Versions/A/$(qtmod)" \
-  				"$(if $(VBOX_WITH_HARDENING),/Applications/VirtualBox.app/Contents/Frameworks,@rpath)/$(qtmod).framework/Versions/A/$(qtmod)") ) \
+  				"$(if $(VBOX_WITH_HARDENING),/Applications/VBoxNamePlaceholder.app/Contents/Frameworks,@rpath)/$(qtmod).framework/Versions/A/$(qtmod)") ) \
   		"$(2)",) # HACK ALERT! Using $(source_type_prefix) to detect EXEC_SOURCES.
  else if defined(VBOX_WITH_QTGUI) && !defined(VBOX_ONLY_SDK) && (defined(VBOX_WITH_ORACLE_QT) || defined(VBOX_WITH_QT_PAYLOAD))
   # win x11
@@ -395,9 +396,9 @@ if   !defined(VBOX_ONLY_ADDITIONS) \
   	$(buildserver-docs_0_OUTDIR)/VBoxDocumentation.zip \
   	$(buildserver-docs_0_OUTDIR)/VBoxDocumentation.zip.tmp \
   	$(addprefix $(PATH_TARGET)/, \
-  		VirtualBox.chm UserManual.qch UserManual.qhc UserManual.pdf \
+  		VBoxNamePlaceholder.chm UserManual.qch UserManual.qhc UserManual.pdf \
   		$(foreach f,$(VBOX_MANUAL_ADD_LANGUAGES), \
-  			VirtualBox_$(f).chm \
+  			VBoxNamePlaceholder$(f).chm \
   			UserManual_$(f).qch UserManual_$(f).qhc \
   			UserManual_$(f).pdf))
 
@@ -2232,7 +2233,7 @@ sdk-packing:
 
 
 #
-# Generate VirtualBox-x.x.x.zip (PUEL) snapshot archive for internal use only
+# Generate VBoxNamePlaceholder-x.x.x.zip (PUEL) snapshot archive for internal use only
 # - includes kBuild
 # - must be executed on an PUEL checkout
 #
@@ -2240,9 +2241,9 @@ sdk-packing:
 # the path where to store the zip archive
 ZIPPATH ?= $(abspath $(PATH_ROOT)/..)
 # the root directory inside the zip archive
-ZIPROOT ?= VirtualBox-$(VBOX_VERSION_STRING)
+ZIPROOT ?= VBoxNamePlaceholder-$(VBOX_VERSION_STRING)
 # the name of the zip archive
-ZIPNAME ?= VirtualBox-$(VBOX_VERSION_STRING).zip
+ZIPNAME ?= VBoxNamePlaceholder-$(VBOX_VERSION_STRING).zip
 snapshot-puel:
 	@$(call MSG_L1,Creating zip $(ZIPPATH)/$(ZIPNAME))
 	@if [ ! -r "$(PATH_ROOT)/src/VBox/ExtPacks/Puel/ExtPack.xml" ]; then \
@@ -2294,23 +2295,23 @@ snapshot-puel:
 
 
 #
-# Generate VirtualBox-x.x.x.tar.bz2 (OSE) snapshot archive
+# Generate VBoxNamePlaceholder-x.x.x.tar.bz2 (OSE) snapshot archive
 # - includes kBuild
 #
 
 snapshot-ose:
 ifndef VBOX_OSE
-	$(QUIET)$(RM) -Rf $(wildcard $(PATH_OUT)/vbox-ose-snap-*) $(wildcard $(PATH_OUT)/VirtualBox-*.tar.bz2)
+	$(QUIET)$(RM) -Rf $(wildcard $(PATH_OUT)/vbox-ose-snap-*) $(wildcard $(PATH_OUT)/VBoxNamePlaceholder-*.tar.bz2)
 	$(call MSG_L1,Making OSE snapshot at $(PATH_OUT)/vbox-ose-snap-$(VBOX_VERSION_STRING))
 	$(KBUILD_DEVTOOLS)/bin/ose-snapshot.sh $(PATH_OUT)/vbox-ose-snap-$(VBOX_VERSION_STRING)
-	$(call MSG_L1,Creating OSE tarball $(PATH_OUT)/VirtualBox-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).tar.bz2)
+	$(call MSG_L1,Creating OSE tarball $(PATH_OUT)/VBoxNamePlaceholder-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).tar.bz2)
 	$(REDIRECT) -C $(PATH_OUT)/vbox-ose-snap-$(VBOX_VERSION_STRING) -- \
-		$(KBUILD_DEVTOOLS)/bin/ose-tarball.sh $(PATH_OUT)/VirtualBox-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).tar.bz2
+		$(KBUILD_DEVTOOLS)/bin/ose-tarball.sh $(PATH_OUT)/VBoxNamePlaceholder-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).tar.bz2
 else
-	$(QUIET)$(RM) $(wildcard $(PATH_OUT)/VirtualBox-*.tar.bz2)
-	$(call MSG_L1,Creating OSE tarball $(PATH_OUT)/VirtualBox-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).tar.bz2)
+	$(QUIET)$(RM) $(wildcard $(PATH_OUT)/VBoxNamePlaceholder-*.tar.bz2)
+	$(call MSG_L1,Creating OSE tarball $(PATH_OUT)/VBoxNamePlaceholder-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).tar.bz2)
 	$(REDIRECT) -C $(PATH_ROOT) -- \
-		$(KBUILD_DEVTOOLS)/bin/ose-tarball.sh $(PATH_OUT)/VirtualBox-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).tar.bz2
+		$(KBUILD_DEVTOOLS)/bin/ose-tarball.sh $(PATH_OUT)/VBoxNamePlaceholder-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).tar.bz2
 endif
 
 
@@ -2373,7 +2374,7 @@ quick: \
 		$(if-expr defined(VBOX_WITH_RAW_MODE),VMMRC VBoxDDRC VBoxDD2RC,) \
 		$(if-expr defined(VBOX_WITH_MIDL_PROXY_STUB) && "$(KBUILD_TARGET)" == "win",VBoxProxyStub,) \
 		$(if-expr defined(VBOX_WITH_SDS),VBoxSDS,) \
-		$(if-expr defined(VBOX_WITH_QTGUI),VirtualBox,)
+		$(if-expr defined(VBOX_WITH_QTGUI),VBoxNamePlaceholder,)
 
 
 #

@@ -1,6 +1,6 @@
-# AGENTS.md — VirtualBox (`trunk/`)
+# AGENTS.md — VBoxNamePlaceholder (`trunk/`)
 
-This file defines how coding agents should work in the VirtualBox source tree.
+This file defines how coding agents should work in the VBoxNamePlaceholder source tree.
 It applies to both the internal SVN repository and the public GitHub mirror.
 
 If a more specific `AGENTS.md` exists in a subdirectory, follow the nearest one.
@@ -9,7 +9,7 @@ subtrees have stricter local rules than the tree-wide defaults.
 
 ## 1. Repository Model
 
-VirtualBox development is centered on SVN:
+VBoxNamePlaceholder development is centered on SVN:
 
 - The canonical repository is SVN.
 - The GitHub repository is a public mirror and may lag SVN.
@@ -55,25 +55,25 @@ Important top-level locations under `trunk/`:
 - `out/` — build outputs; do not hand-edit
 
 Additionally, these are the important locations under `trunk/src/`:
-- `libs/` - Most 3rd party libraries currently in use in VirtualBox code.
-- `VBox/Additions` - Guest aditions, this gets packaged up and installed by the end-user on VMs running in VirtualBox
+- `libs/` - Most 3rd party libraries currently in use in VBoxNamePlaceholder code.
+- `VBox/Additions` - Guest aditions, this gets packaged up and installed by the end-user on VMs running in VBoxNamePlaceholder
 - `VBox/Debugger` - Built-in VM debugger (examine and control low level VM state).
 - `VBox/Devices` - Various guest devices that the VMM virtualizes, such as the audio, network, and graphics card, as well as the virtual hard disk and USB controller.
-- `VBox/Disassembler` - Disassembler which analyzes guest code on commission of various other VirtualBox components
-- `VBox/Frontends` - Various user interfaces. The primary two being `VBox/Frontends/VirtualBox` (the GUI that most end-users will use) and `VBox/Frontends/VBoxManage` the textual interface that exposes the API in Main to the command line
+- `VBox/Disassembler` - Disassembler which analyzes guest code on commission of various other VBoxNamePlaceholder components
+- `VBox/Frontends` - Various user interfaces. The primary two being `VBox/Frontends/VBoxNamePlaceholder` (the GUI that most end-users will use) and `VBox/Frontends/VBoxManage` the textual interface that exposes the API in Main to the command line
 - `VBox/GuestHost` - Shared protocol/data/path/MIME/transfer logic reused by host services and Guest Additions.
 - `VBox/HostDrivers` - All things related drivers that need to be installed on the end-user host machine for proper functionality.
 - `VBox/HostServices` - Features that bridge the host and guest (VM) such as shared clipboard, shared folders, drag and drop of files, etc.
 - `VBox/Installer` - Installers for all supported host OSes
-- `VBox/Main` - The XPCOM backend API which lies on top of the VMM code. All frontends utilize this Main API to control VirtualBox.
-- `VBox/NetworkServices` - Network services for VirtualBox including Internal Networking, DHCP, and (parts of) NAT Network.
+- `VBox/Main` - The XPCOM backend API which lies on top of the VMM code. All frontends utilize this Main API to control VBoxNamePlaceholder.
+- `VBox/NetworkServices` - Network services for VBoxNamePlaceholder including Internal Networking, DHCP, and (parts of) NAT Network.
 - `VBox/Runtime` - Contains IPRT: A portable runtime library which abstracts file access, threading, and string manipulation.
 - `VBox/Storage` - Support for different virtual storage types
-- `VBox/ValidationKit` - Automated testing suite for VirtualBox
+- `VBox/ValidationKit` - Automated testing suite for VBoxNamePlaceholder
 - `VBox/VMM` - The Virtual Machine Monitor. Core of the hypervisor.
 
 Third-party or imported code lives primarily under `src/libs/` and some firmware
-subtrees. In those areas, preserve the local style and keep the VirtualBox delta
+subtrees. In those areas, preserve the local style and keep the VBoxNamePlaceholder delta
 small and well-isolated.
 
 ## 4. Environment Setup
@@ -276,14 +276,14 @@ working in these areas:
 - `src/VBox/Main/`
   - Follow the `cppmain` section in `doc/VBox-CodingGuidelines.cpp`.
 
-- `src/VBox/Frontends/VirtualBox/`
+- `src/VBox/Frontends/VBoxNamePlaceholder/`
   - Follow the Qt GUI section in `doc/VBox-CodingGuidelines.cpp`.
 
 For `src/libs/` and other imported third-party trees:
 
 - Prefer no changes unless necessary.
 - Preserve upstream/local style instead of reformatting to core VBox style.
-- Keep VirtualBox-specific changes narrow and easy to rebase or diff.
+- Keep VBoxNamePlaceholder-specific changes narrow and easy to rebase or diff.
 - If the subtree already uses `#ifdef VBOX` integration points, follow the existing pattern rather than inventing a new one.
 
 ## 9. Security Rules
@@ -312,7 +312,7 @@ When a task touches a vulnerability or possible vulnerability:
 Public reporting guidance in this repo is:
 
 - `SECURITY.md`
-- Oracle security reports go to `secalert_us@oracle.com`
+- Security reports go to `security@urlcreate.todo`
 - external reporters should use Oracle's vulnerability reporting process, not GitHub issues
 
 Security-related feature ideas that are not vulnerability reports may still go
@@ -320,7 +320,7 @@ through normal GitHub issue flow.
 
 ## 10. Logging, Diagnostics, And Debugging
 
-VirtualBox has extensive logging. Ask for or collect the minimum logs needed to
+VBoxNamePlaceholder has extensive logging. Ask for or collect the minimum logs needed to
 diagnose the target subsystem.
 
 Common log artifacts seen in this tree and bugreports include:

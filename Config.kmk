@@ -8,6 +8,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -103,9 +104,9 @@ PROPS_SYSMODS_ACCUMULATE_L   += INTERMEDIATES
 PROPS_MISCBINS_ACCUMULATE_L  += INTERMEDIATES
 
 # Some info on the vendor
-VBOX_VENDOR       = Oracle and/or its affiliates
-VBOX_VENDOR_SHORT = Oracle
-VBOX_PRODUCT      = $(VBOX_VENDOR_SHORT) VirtualBox
+VBOX_VENDOR       = VBoxNamePlaceHolderTeam
+VBOX_VENDOR_SHORT = VBoxNamePlaceHolderTeamShort
+VBOX_PRODUCT      = $(VBOX_VENDOR_SHORT) VBoxNamePlaceholder
 VBOX_PUEL_PRODUCT = $(VBOX_PRODUCT) Extension Pack
 # Not all could be done automatically. Here is a list of known places which
 # have to be updated manually, please keep this up to date:
@@ -149,7 +150,7 @@ ifeq ($(KBUILD_TARGET),darwin)
  INST_SDK             = $(INST_DIST)sdk/
 
  # the bundles
- INST_VIRTUALBOX      = $(INST_DIST)VirtualBox.app/
+ INST_VIRTUALBOX      = $(INST_DIST)VBoxNamePlaceholder.app/
  INST_VBOXDRV         = $(INST_DIST)VBoxDrv.kext/
  INST_VBOXNETFLT      = $(INST_DIST)VBoxNetFlt.kext/
  INST_VBOXNETADP      = $(INST_DIST)VBoxNetAdp.kext/
@@ -1193,20 +1194,20 @@ ifndef VBOX_WITH_DRIVERLESS_FORCED # No need for hardening when not using the dr
  endif
 endif
 # Where the application files are (going to be) installed.
-#VBOX_PATH_APP_PRIVATE       = /usr/lib/virtualbox
+#VBOX_PATH_APP_PRIVATE       = /usr/lib/vboxnameplaceholder
 ifdef VBOX_WITH_HARDENING
  if1of ($(KBUILD_TARGET), linux solaris)
-  VBOX_PATH_APP_PRIVATE      = /opt/VirtualBox
+  VBOX_PATH_APP_PRIVATE      = /opt/VBoxNamePlaceholder
  else ifeq ($(KBUILD_TARGET),darwin)
-  VBOX_PATH_APP_PRIVATE      = /Applications/VirtualBox.app/Contents/MacOS
+  VBOX_PATH_APP_PRIVATE      = /Applications/VBoxNamePlaceholder.app/Contents/MacOS
  else ifeq ($(KBUILD_TARGET),freebsd)
-  VBOX_PATH_APP_PRIVATE      = /usr/local/lib/virtualbox
+  VBOX_PATH_APP_PRIVATE      = /usr/local/lib/vboxnameplaceholder
  else ifeq ($(KBUILD_TARGET),haiku)
-  VBOX_PATH_APP_PRIVATE      = /boot/system/apps/VirtualBox
+  VBOX_PATH_APP_PRIVATE      = /boot/system/apps/vboxnameplaceholder
  endif
 endif
 # Where the architecture specific application files are (going to be) installed.
-#VBOX_PATH_APP_PRIVATE_ARCH  = /usr/lib/virtualbox
+#VBOX_PATH_APP_PRIVATE_ARCH  = /usr/lib/vboxnameplaceholder
 ifdef VBOX_WITH_HARDENING
  if1of ($(KBUILD_TARGET), solaris)
   VBOX_PATH_APP_PRIVATE_ARCH_TOP = $(VBOX_PATH_APP_PRIVATE)
@@ -1225,7 +1226,7 @@ ifdef VBOX_WITH_HARDENING
  endif
 endif
 # Where the documentation is (going to be) installed.
-#VBOX_PATH_APP_DOCS         = /usr/share/doc/virtualbox
+#VBOX_PATH_APP_DOCS         = /usr/share/doc/vboxnameplaceholder
 ifdef VBOX_WITH_HARDENING
  ifdef VBOX_PATH_APP_PRIVATE
   VBOX_PATH_APP_DOCS         = $(VBOX_PATH_APP_PRIVATE)
@@ -1234,7 +1235,7 @@ endif
 # The DT_RPATH/DT_RUNPATH to embed into the binaries (ELF).
 # (This one is used for all binaries, there is no need to adjust this
 # depending on the location of the object.)
-#VBOX_WITH_RUNPATH = /usr/lib/virtualbox
+#VBOX_WITH_RUNPATH = /usr/lib/vboxnameplaceholder
 ifdef VBOX_WITH_HARDENING
  if1of ($(KBUILD_TARGET), solaris)
   VBOX_WITH_RUNPATH = $(VBOX_PATH_APP_PRIVATE)/$(if-expr $(KBUILD_TARGET_ARCH) == "amd64",amd64,i386)
@@ -4829,7 +4830,7 @@ ifdef VBOX_SIGNING_MODE
 	$(RM) -Rf -- "$$($1.kext_0_OUTDIR)/Contents/_CodeSignature/" "$$($1.kext_0_OUTDIR)/Contents/MacOS/"
 	$(MKDIR) -p -- "$$($1.kext_0_OUTDIR)/Contents/MacOS/"
 	$(INSTALL) -m 644 $$($1_1_TARGET) $$($1.kext_0_OUTDIR)/Contents/MacOS/$1
-	$(call VBOX_SIGN_BUNDLE_FN,$$($1.kext_0_OUTDIR),org.virtualbox.app.kext.$1,)
+	$(call VBOX_SIGN_BUNDLE_FN,$$($1.kext_0_OUTDIR),org.vboxnameplaceholder.app.kext.$1,)
    endef
   else
    VBOX_TEST_SIGN_KEXT =
@@ -5863,7 +5864,7 @@ ifeq ($(VBOX_LDR_FMT),macho)
  TEMPLATE_VBoxR0_CXXFLAGS.arm64    += -mkernel
  TEMPLATE_VBoxR0_CFLAGS.arm64      += -mkernel
  TEMPLATE_VBoxR0_LDFLAGS           += -Wl,-kext -mkernel
- TEMPLATE_VBoxR0_POST_CMDS          = $(if $(eq $(tool_do),LINK_LIBRARY),,$(call VBOX_SIGN_VMM_MOD_FN,$(out),org.virtualbox.app.r0.$(target)))
+ TEMPLATE_VBoxR0_POST_CMDS          = $(if $(eq $(tool_do),LINK_LIBRARY),,$(call VBOX_SIGN_VMM_MOD_FN,$(out),org.vboxnameplaceholder.app.r0.$(target)))
 endif
 
 ifeq ($(VBOX_LDR_FMT),lx)
@@ -8547,7 +8548,7 @@ ifdef VBOX_WITH_QTGUI
   TEMPLATE_VBoxQtGuiExe_POST_CMDS = $(QUIET)install_name_tool $(foreach qtmod, $(VBOX_QT_MOD_NAMES), \
   		$(foreach prefix, @executable_path/../Frameworks/ $(VBOX_PATH_QT)/Frameworks/ $(PATH_SDK_QT6)/, \
   			-change "$(prefix)$(qtmod).framework/Versions/A/$(qtmod)" \
-  			"$(if $(VBOX_WITH_HARDENING),/Applications/VirtualBox.app/Contents/Frameworks,@rpath)/$(qtmod).framework/Versions/A/$(qtmod)" ) ) "$(out)"
+  			"$(if $(VBOX_WITH_HARDENING),/Applications/VBoxNamePlaceholder.app/Contents/Frameworks,@rpath)/$(qtmod).framework/Versions/A/$(qtmod)" ) ) "$(out)"
  endif
 
  #

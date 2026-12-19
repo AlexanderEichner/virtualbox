@@ -39,6 +39,7 @@ exit 1
 __copyright__ = \
 """
 Copyright (C) 2025-2026 Oracle and/or its affiliates.
+Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
 This file is part of VirtualBox base platform packages, as
 available from https://www.virtualbox.org.
@@ -3915,7 +3916,7 @@ def main():
         print(__revision__);
         return 0;
 
-    print(f'VirtualBox configuration script - r{__revision__ }');
+    print(f'VBoxNamePlaceholder configuration script - r{__revision__ }');
     print();
     print(f'Running on {platform.system()} {platform.release()} ({platform.machine()})');
     print(f'Using Python {sys.version} (platform: {sysconfig.get_platform()})');
@@ -4311,11 +4312,11 @@ def main():
                 print();
                 if g_oArgs.config_build_target == BuildTarget.WINDOWS:
                     print();
-                    print('Execute env.bat once before you starting to build VirtualBox:');
+                    print('Execute env.bat once before you starting to build VBoxNamePlaceholder:');
                     print();
                     print('  env.bat');
                 else:
-                    print(f'Source {g_oArgs.config_file_env} once before you starting to build VirtualBox:');
+                    print(f'Source {g_oArgs.config_file_env} once before you starting to build VBoxNamePlaceholder:');
                     print();
                     print(f'  source "{g_oArgs.config_file_env}"');
 
