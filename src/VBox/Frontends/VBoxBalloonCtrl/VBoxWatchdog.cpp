@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2011-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -950,7 +951,7 @@ static int watchdogSetup()
             RTMsgError("Failed to create a session object (rc=%Rhrc)!", hrc);
     }
     else
-        RTMsgError("Failed to get VirtualBox object (rc=%Rhrc)!", hrc);
+        RTMsgError("Failed to get VBoxNamePlaceholder object (rc=%Rhrc)!", hrc);
 
     if (FAILED(hrc))
         return VERR_COM_OBJECT_NOT_FOUND;
@@ -1184,7 +1185,7 @@ int main(int argc, char *argv[])
         if (!info.isFullAvailable() && !info.isBasicAvailable())
         {
             com::GluePrintRCMessage(hrc);
-            RTMsgError("Most likely, the VirtualBox COM server is not running or failed to start.");
+            RTMsgError("Most likely, the VBoxNamePlaceholder COM server is not running or failed to start.");
         }
         else
             com::GluePrintErrorInfo(info);

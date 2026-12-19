@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2012-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -71,7 +72,7 @@
 /** The service name. */
 #define AUTOSTART_SERVICE_NAME             "VBoxAutostartSvc"
 /** The service display name. */
-#define AUTOSTART_SERVICE_DISPLAY_NAME     "VirtualBox Autostart Service"
+#define AUTOSTART_SERVICE_DISPLAY_NAME     "VBoxNamePlaceholder Autostart Service"
 
 /* just define it here instead of including
  * a bunch of nt headers */
@@ -1156,7 +1157,7 @@ static RTEXITCODE autostartSvcWinRunIt(int argc, char **argv)
                                            /* :fCreateDir */ false);
         if (RT_FAILURE(vrc))
         {
-            autostartSvcLogError("Failed to get VirtualBox user home directory: %Rrc\n", vrc);
+            autostartSvcLogError("Failed to get VBoxNamePlaceholder user home directory: %Rrc\n", vrc);
             break;
         }
 

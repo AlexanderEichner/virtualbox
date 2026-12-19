@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -580,9 +581,9 @@ static void show_usage()
              "                                       between two port numbers specifies range\n"
              "                                     \"TCP/Address\" - interface IP the VRDE\n"
              "                                       server will bind to\n"
-             "   --settingspw <pw>                 Specify the VirtualBox settings password\n"
+             "   --settingspw <pw>                 Specify the VBoxNamePlaceholder settings password\n"
              "   --settingspwfile <file>           Specify a file containing the\n"
-             "                                       VirtualBox settings password\n"
+             "                                       VBoxNamePlaceholder settings password\n"
              "   --password <file>|-               Specify the VM password. Either file containing\n"
              "                                     the VM password or \"-\" to read it from console\n"
              "   --password-id <id>                Specify the password id for the VM password\n"
@@ -652,7 +653,7 @@ static void parse_environ(uint32_t *pulFrameWidth, uint32_t *pulFrameHeight,
 
 #ifdef RT_OS_WINDOWS
 
-#define MAIN_WND_CLASS L"VirtualBox Headless Interface"
+#define MAIN_WND_CLASS L"VBoxNamePlaceholder Headless Interface"
 
 HINSTANCE g_hInstance = NULL;
 HWND g_hWindow = NULL;
@@ -1201,7 +1202,7 @@ extern "C" DECLEXPORT(int) TrustedMain(int argc, char **argv, char **envp)
             if (!info.isFullAvailable() && !info.isBasicAvailable())
             {
                 com::GluePrintRCMessage(hrc);
-                RTPrintf("Most likely, the VirtualBox COM server is not running or failed to start.\n");
+                RTPrintf("Most likely, the VBoxNamePlaceholder COM server is not running or failed to start.\n");
             }
             else
                 GluePrintErrorInfo(info);
@@ -1682,8 +1683,8 @@ extern "C" DECLEXPORT(int) TrustedMain(int argc, char **argv, char **envp)
 extern "C" const char *_dyld_get_image_name(uint32_t);
 
 /** Init runtime with the executable path pointing into the
- * VirtualBox.app/Contents/MacOS/ rather than
- * VirtualBox.app/Contents/Resource/VBoxHeadless.app/Contents/MacOS/.
+ * VBoxNamePlaceholder.app/Contents/MacOS/ rather than
+ * VBoxNamePlaceholder.app/Contents/Resource/VBoxHeadless.app/Contents/MacOS/.
  *
  * This is a HACK to make codesign and friends happy on OS X.   The idea is to
  * improve and eliminate this over time.
@@ -1703,11 +1704,11 @@ DECL_NO_INLINE(static, int) initIprtForDarwinHelperApp(int cArgs, char ***ppapsz
         {
             char const chSavedFilename0 = *pszFilename;
             *pszFilename = '\0';
-            RTPathStripTrailingSlash(szTmpPath); /* VirtualBox.app/Contents/Resources/VBoxHeadless.app/Contents/MacOS */
-            RTPathStripFilename(szTmpPath);      /* VirtualBox.app/Contents/Resources/VBoxHeadless.app/Contents/ */
-            RTPathStripFilename(szTmpPath);      /* VirtualBox.app/Contents/Resources/VBoxHeadless.app */
-            RTPathStripFilename(szTmpPath);      /* VirtualBox.app/Contents/Resources */
-            RTPathStripFilename(szTmpPath);      /* VirtualBox.app/Contents */
+            RTPathStripTrailingSlash(szTmpPath); /* VBoxNamePlaceholder.app/Contents/Resources/VBoxHeadless.app/Contents/MacOS */
+            RTPathStripFilename(szTmpPath);      /* VBoxNamePlaceholder.app/Contents/Resources/VBoxHeadless.app/Contents/ */
+            RTPathStripFilename(szTmpPath);      /* VBoxNamePlaceholder.app/Contents/Resources/VBoxHeadless.app */
+            RTPathStripFilename(szTmpPath);      /* VBoxNamePlaceholder.app/Contents/Resources */
+            RTPathStripFilename(szTmpPath);      /* VBoxNamePlaceholder.app/Contents */
             char *pszDst = strchr(szTmpPath, '\0');
             pszDst = (char *)memcpy(pszDst, RT_STR_TUPLE("/MacOS/")) + sizeof("/MacOS/") - 1; /** @todo where is mempcpy? */
             *pszFilename = chSavedFilename0;

@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -40,7 +41,7 @@ ifdef VBOX_WITH_HARDENING
  VBoxHeadlessHardened_DEFS   += $(if $(VBOX_WITH_DRIVERLESS_NEM_FALLBACK),VBOX_WITH_DRIVERLESS_NEM_FALLBACK,)
  VBoxHeadlessHardened_SOURCES = VBoxHeadlessHardened.cpp
  VBoxHeadlessHardened_NAME = VBoxHeadless
- $(call VBOX_SET_VER_INFO_DLL,VBoxHeadlessHardened,VirtualBox Headless Frontend,$(VBOX_WINDOWS_ICON_FILE)) # Version info / description.
+ $(call VBOX_SET_VER_INFO_DLL,VBoxHeadlessHardened,VBoxNamePlaceholder Headless Frontend,$(VBOX_WINDOWS_ICON_FILE)) # Version info / description.
 endif
 
 
@@ -79,9 +80,9 @@ ifndef VBOX_WITH_PARFAIT
 endif
 
 ifdef VBOX_WITH_HARDENING
- $(call VBOX_SET_VER_INFO_DLL,VBoxHeadless,VirtualBox Headless Frontend (dll),$(VBOX_WINDOWS_ICON_FILE)) # Version info / description.
+ $(call VBOX_SET_VER_INFO_DLL,VBoxHeadless,VBoxNamePlaceholder Headless Frontend (dll),$(VBOX_WINDOWS_ICON_FILE)) # Version info / description.
 else
- $(call VBOX_SET_VER_INFO_EXE,VBoxHeadless,VirtualBox Headless Frontend,$(VBOX_WINDOWS_ICON_FILE)) # Version info / description.
+ $(call VBOX_SET_VER_INFO_EXE,VBoxHeadless,VBoxNamePlaceholder Headless Frontend,$(VBOX_WINDOWS_ICON_FILE)) # Version info / description.
 endif
 
 ifeq ($(KBUILD_TARGET),darwin)

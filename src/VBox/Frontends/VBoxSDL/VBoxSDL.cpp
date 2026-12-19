@@ -6,6 +6,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1364,7 +1365,7 @@ DECLEXPORT(int) TrustedMain(int argc, char **argv, char **envp)
     hrc = pVirtualBoxClient->COMGETTER(VirtualBox)(pVirtualBox.asOutParam());
     if (FAILED(hrc))
     {
-        RTPrintf("Failed to get VirtualBox object (rc=%Rhrc)!\n", hrc);
+        RTPrintf("Failed to get VBoxNamePlaceholder object (rc=%Rhrc)!\n", hrc);
         goto leave;
     }
     hrc = pVirtualBoxClient->COMGETTER(Session)(pSession.asOutParam());
@@ -1503,13 +1504,13 @@ DECLEXPORT(int) TrustedMain(int argc, char **argv, char **envp)
     {
         com::ErrorInfo info;
         if (info.isFullAvailable())
-            PrintError("Could not open VirtualBox session",
+            PrintError("Could not open VBoxNamePlaceholder session",
                        info.getText().raw(), info.getComponent().raw());
         goto leave;
     }
     if (!pSession)
     {
-        RTPrintf("Could not open VirtualBox session!\n");
+        RTPrintf("Could not open VBoxNamePlaceholder session!\n");
         goto leave;
     }
     sessionOpened = true;
@@ -2849,7 +2850,7 @@ leave:
     LogFlow(("Releasing machine, session...\n"));
     gpMachine = NULL;
     pSession = NULL;
-    LogFlow(("Releasing VirtualBox object...\n"));
+    LogFlow(("Releasing VBoxNamePlaceholder object...\n"));
     pVirtualBox = NULL;
     LogFlow(("Releasing VirtualBoxClient object...\n"));
     pVirtualBoxClient = NULL;

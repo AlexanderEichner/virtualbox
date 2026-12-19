@@ -1248,9 +1248,9 @@ and compartment &apos;%s&apos;:
         <translation>Не удалось клонировать облачный экземпляр</translation>
     </message>
     <message>
-        <source>Cloned instance UUID in VirtualBox: %ls
+        <source>Cloned instance UUID in VBoxNamePlaceholder: %ls
 </source>
-        <translation>UUID клонированного экземпляра в VirtualBox: %ls
+        <translation>UUID клонированного экземпляра в VBoxNamePlaceholder: %ls
 </translation>
     </message>
     <message>
@@ -10924,10 +10924,10 @@ to the VBoxManage command line.
         <translation>Не удалось проверить обновления.</translation>
     </message>
     <message>
-        <source>A new version of %ls has been released! Version %ls is available at virtualbox.org.
+        <source>A new version of %ls has been released! Version %ls is available at https://www.urlcreate.todo.
 You can download this version here: %ls
 </source>
-        <translation>Выпущена новая версия %ls! Версия %ls доступна на сайте virtualbox.org.
+        <translation>Выпущена новая версия %ls! Версия %ls доступна на сайте https://www.urlcreate.todo.
 Вы можете загрузить эту версию здесь: %ls
 </translation>
     </message>
@@ -10970,15 +10970,15 @@ Please check network connection and try again later.
         <translation>Не запрошено изменений</translation>
     </message>
     <message>
-        <source>Checking for a new VirtualBox version...
+        <source>Checking for a new VBoxNamePlaceholder version...
 </source>
-        <translation type="vanished">Проверка на наличие новой версии VirtualBox...
+        <translation type="vanished">Проверка на наличие новой версии VBoxNamePlaceholder...
 </translation>
     </message>
     <message>
-        <source>VirtualBox update checking has been disabled.
+        <source>VBoxNamePlaceholder update checking has been disabled.
 </source>
-        <translation type="vanished">Проверка обновлений VirtualBox отключена.
+        <translation type="vanished">Проверка обновлений VBoxNamePlaceholder отключена.
 </translation>
     </message>
     <message>
@@ -10992,17 +10992,17 @@ Please check network connection and try again later.
         <translation type="vanished">Не удалось проверить обновления.</translation>
     </message>
     <message>
-        <source>A new version of VirtualBox has been released! Version %ls is available at virtualbox.org.
+        <source>A new version of VBoxNamePlaceholder has been released! Version %ls is available at https://www.urlcreate.todo.
 You can download this version here: %ls
 </source>
-        <translation type="vanished">Выпущена новая версия VirtualBox! Версия %ls доступна на сайте virtualbox.org.
+        <translation type="vanished">Выпущена новая версия VBoxNamePlaceholder! Версия %ls доступна на сайте https://www.urlcreate.todo.
 Вы можете загрузить эту версию здесь: %ls
 </translation>
     </message>
     <message>
-        <source>You are already running the most recent version of VirtualBox.
+        <source>You are already running the most recent version of VBoxNamePlaceholder.
 </source>
-        <translation type="vanished">Вы уже используете последнюю версию VirtualBox.
+        <translation type="vanished">Вы уже используете последнюю версию VBoxNamePlaceholder.
 </translation>
     </message>
 </context>
@@ -11181,12 +11181,12 @@ You can download this version here: %ls
         <translation>Не удалось создать объект сессии!</translation>
     </message>
     <message>
-        <source>Failed to create the VirtualBox object!</source>
-        <translation>Не удалось создать объект VirtualBox!</translation>
+        <source>Failed to create the VBoxNamePlaceholder object!</source>
+        <translation>Не удалось создать объект VBoxNamePlaceholder!</translation>
     </message>
     <message>
-        <source>Most likely, the VirtualBox COM server is not running or failed to start.</source>
-        <translation>Наиболее вероятно, что COM сервер VirtualBox не запущен или не смог запуститься.</translation>
+        <source>Most likely, the VBoxNamePlaceholder COM server is not running or failed to start.</source>
+        <translation>Наиболее вероятно, что COM сервер VBoxNamePlaceholder не запущен или не смог запуститься.</translation>
     </message>
 </context>
 </TS>

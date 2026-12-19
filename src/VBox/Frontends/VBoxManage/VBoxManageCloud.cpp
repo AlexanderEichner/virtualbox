@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -975,7 +976,7 @@ static RTEXITCODE cloneCloudInstance(HandlerArg *a, int iFirst, PCLOUDCOMMONOPT 
 
     Bstr strAttr;
     pClonedMachine->COMGETTER(Id)(strAttr.asOutParam());
-    RTPrintf(Cloud::tr("Cloned instance UUID in VirtualBox: %ls\n"), strAttr.raw());
+    RTPrintf(Cloud::tr("Cloned instance UUID in VBoxNamePlaceholder: %ls\n"), strAttr.raw());
     strAttr.setNull();
     pClonedMachine->COMGETTER(Name)(strAttr.asOutParam());
     RTPrintf(Cloud::tr("Cloned instance name: %ls\n"), strAttr.raw());
@@ -1261,7 +1262,7 @@ static RTEXITCODE cloudInstanceMetricList(HandlerArg *a, int iFirst, PCLOUDCOMMO
     if (bstrFoundMachineVBoxId.isEmpty())
     {
         RTPrintf("The passed cloud instance Id \'%s\' WASN'T found among the cloud machines "
-                 "of user \'%s\' registered with VirtualBox\n",
+                 "of user \'%s\' registered with VBoxNamePlaceholder\n",
                  strInstanceId.c_str(), pCommonOpts->profile.pszProfileName);
         return RTEXITCODE_FAILURE;
     }
@@ -1465,7 +1466,7 @@ static RTEXITCODE cloudInstanceMetricData(HandlerArg *a, int iFirst, PCLOUDCOMMO
     if (bstrFoundMachineVBoxId.isEmpty())
     {
         RTPrintf("The passed cloud instance Id \'%s\' WASN'T found among the cloud machines "
-                 "of user \'%s\' registered with VirtualBox\n",
+                 "of user \'%s\' registered with VBoxNamePlaceholder\n",
                  strInstanceId.c_str(), pCommonOpts->profile.pszProfileName);
         return RTEXITCODE_FAILURE;
     }

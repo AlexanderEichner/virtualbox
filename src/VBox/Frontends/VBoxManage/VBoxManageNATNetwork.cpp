@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -761,7 +762,7 @@ static RTEXITCODE handleNATLog(HandlerArg *a)
     vrc = com::GetVBoxUserHomeDirectory(szLogFile, sizeof(szLogFile), false /* fCreateDir */);
     if (RT_FAILURE(vrc))
         return RTMsgErrorExit(RTEXITCODE_FAILURE,
-                              Nat::tr("Cannot determine VirtualBox global configuration directory: %Rrc"), vrc);
+                              Nat::tr("Cannot determine VBoxNamePlaceholder global configuration directory: %Rrc"), vrc);
 
     char szLogFileName[RTPATH_MAX];
     ssize_t cchLogFileName = RTStrPrintf2(szLogFileName, sizeof(szLogFileName), "%s.log", pszLogName);

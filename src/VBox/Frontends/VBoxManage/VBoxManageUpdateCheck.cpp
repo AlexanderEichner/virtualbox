@@ -318,7 +318,7 @@ static RTEXITCODE doUpdateCheck(int argc, char **argv, ComPtr<IUpdateAgent> pUpd
 
             if (!fMachineReadable)
                 RTPrintf(UpdateCheck::tr(
-                            "A new version of %ls has been released! Version %ls is available at virtualbox.org.\n"
+                            "A new version of %ls has been released! Version %ls is available at https://www.urlcreate.todo.\n"
                             "You can download this version here: %ls\n"),
                          bstrName.raw(), bstrUpdateVersion.raw(), bstrUpdateURL.raw());
             else

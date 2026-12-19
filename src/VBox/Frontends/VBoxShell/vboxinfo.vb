@@ -5,6 +5,7 @@
 
 '
 ' Copyright (C) 2009-2026 Oracle and/or its affiliates.
+' Copyright (C) 2026 VBoxNamePlaceHolderTeam
 '
 ' This file is part of VirtualBox base platform packages, as
 ' available from https://www.virtualbox.org.
@@ -38,7 +39,7 @@ Module Module1
 
         vb = CreateObject("VirtualBox.VirtualBox")
 
-        form.Text = "VirtualBox version " & vb.Version
+        form.Text = "VBoxNamePlaceholder version " & vb.Version
         form.Size = New System.Drawing.Size(400, 320)
         form.Location = New System.Drawing.Point(10, 10)
 

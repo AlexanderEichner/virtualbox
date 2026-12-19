@@ -1044,7 +1044,7 @@ and compartment &apos;%s&apos;:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Cloned instance UUID in VirtualBox: %ls
+        <source>Cloned instance UUID in VBoxNamePlaceholder: %ls
 </source>
         <translation type="unfinished"></translation>
     </message>
@@ -8462,7 +8462,7 @@ to the VBoxManage command line.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>A new version of %ls has been released! Version %ls is available at virtualbox.org.
+        <source>A new version of %ls has been released! Version %ls is available at https://www.urlcreate.todo.
 You can download this version here: %ls
 </source>
         <translation type="unfinished"></translation>
@@ -8664,11 +8664,11 @@ Please check network connection and try again later.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Failed to create the VirtualBox object!</source>
+        <source>Failed to create the VBoxNamePlaceholder object!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Most likely, the VirtualBox COM server is not running or failed to start.</source>
+        <source>Most likely, the VBoxNamePlaceholder COM server is not running or failed to start.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

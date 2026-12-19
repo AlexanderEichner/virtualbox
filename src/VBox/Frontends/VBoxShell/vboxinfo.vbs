@@ -5,6 +5,7 @@
 
 '
 ' Copyright (C) 2009-2026 Oracle and/or its affiliates.
+' Copyright (C) 2026 VBoxNamePlaceHolderTeam
 '
 ' This file is part of VirtualBox base platform packages, as
 ' available from https://www.virtualbox.org.
@@ -53,7 +54,7 @@ Sub Main
    Dim vb, mach
 
    set vb = CreateObject("VirtualBox.VirtualBox")
-   Print "VirtualBox version " & vb.version
+   Print "VBoxNamePlaceholder version " & vb.version
 
    ' Safe arrays not fully functional from Visual Basic Script, as we
    ' return real safe arrays, not ones wrapped to VARIANT and VBS engine

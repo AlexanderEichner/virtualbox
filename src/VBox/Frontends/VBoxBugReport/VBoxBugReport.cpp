@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -757,7 +758,7 @@ int main(int argc, char *argv[])
             else
                 hr = virtualBox.createLocalObject(CLSID_VirtualBox);
             if (FAILED(hr))
-                RTStrmPrintf(g_pStdErr, "WARNING: Failed to create the VirtualBox object (hr=0x%x)\n", hr);
+                RTStrmPrintf(g_pStdErr, "WARNING: Failed to create the VBoxNamePlaceholder object (hr=0x%x)\n", hr);
             else
             {
                 hr = session.createInprocObject(CLSID_Session);

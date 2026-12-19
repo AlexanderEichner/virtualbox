@@ -8,6 +8,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -70,7 +71,7 @@ int main(int argc, char *argv[])
         { "scale",         no_argument,       NULL, 'c' }
     };
 
-    printf("VirtualBox DirectFB GUI built %s %s\n"
+    printf("VBoxNamePlaceholder DirectFB GUI built %s %s\n"
            "Copyright (C) 2004-" VBOX_C_YEAR " " VBOX_VENDOR "\n"
            "Copyright (C) 2004-2005 secunet Security Networks AG\n", __DATE__, __TIME__);
 

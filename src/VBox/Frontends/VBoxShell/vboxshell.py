@@ -44,6 +44,7 @@ from __future__ import print_function
 __copyright__ = \
 """
 Copyright (C) 2009-2026 Oracle and/or its affiliates.
+Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
 This file is part of VirtualBox base platform packages, as
 available from https://www.virtualbox.org.
@@ -1609,7 +1610,7 @@ def colorsCmd(_ctx, args):
 def hostCmd(ctx, _args):
     vbox = ctx['vb']
     try:
-        print("VirtualBox version %s" % (colored(vbox.version, 'blue')))
+        print("VBoxNamePlaceholder version %s" % (colored(vbox.version, 'blue')))
     except Exception as e:
         printErr(ctx, e)
         if g_fVerbose:
@@ -1959,7 +1960,7 @@ def connectCmd(ctx, args):
     ctx['wsinfo'] = [url, user, passwd]
     ctx['vb'] = ctx['global'].platform.connect(url, user, passwd)
     try:
-        print("Running VirtualBox version %s" % (ctx['vb'].version))
+        print("Running VBoxNamePlaceholder version %s" % (ctx['vb'].version))
     except Exception as e:
         printErr(ctx, e)
         if g_fVerbose:
@@ -1998,7 +1999,7 @@ def reconnectCmd(ctx, _args):
     [url, user, passwd] = ctx['wsinfo']
     ctx['vb'] = ctx['global'].platform.connect(url, user, passwd)
     try:
-        print("Running VirtualBox version %s" % (ctx['vb'].version))
+        print("Running VBoxNamePlaceholder version %s" % (ctx['vb'].version))
     except Exception as e:
         printErr(ctx, e)
         if g_fVerbose:
@@ -2633,7 +2634,7 @@ def guiCmd(ctx, args):
 
     binDir = ctx['global'].getBinDir()
 
-    vbox = os.path.join(binDir, 'VirtualBox')
+    vbox = os.path.join(binDir, 'VBoxNamePlaceholder')
     try:
         os.system(vbox)
     except KeyboardInterrupt:
@@ -3361,7 +3362,7 @@ commands = {'help':['Prints help information', helpCmd, 0],
             'monitorGuestKbd':['Monitor guest keyboard for some time: monitorGuestKbd mytestvm 10', monitorGuestKbdCmd, 0],
             'monitorGuestMouse':['Monitor guest mouse for some time: monitorGuestMouse mytestvm 10', monitorGuestMouseCmd, 0],
             'monitorGuestMultiTouch':['Monitor guest touch screen for some time: monitorGuestMultiTouch mytestvm 10', monitorGuestMultiTouchCmd, 0],
-            'monitorVBox':['Monitor what happens with VirtualBox for some time: monitorVBox 10', monitorVBoxCmd, 0],
+            'monitorVBox':['Monitor what happens with VBoxNamePlaceholder for some time: monitorVBox 10', monitorVBoxCmd, 0],
             'portForward':['Setup permanent port forwarding for a VM, takes adapter number host port and guest port: portForward mytestvm 0 8080 80', portForwardCmd, 0],
             'showLog':['Show log file of the VM, : showLog mytestvm', showLogCmd, 0],
             'findLog':['Show entries matching pattern in log file of the VM, : findLog mytestvm PDM|CPUM', findLogCmd, 0],
@@ -3383,12 +3384,12 @@ commands = {'help':['Prints help information', helpCmd, 0],
             'unplugcpu':['Remove a CPU from a running VM (additions required, Windows cannot unplug): unplugcpu Linux 1', unplugcpuCmd, 0],
             'createHdd': ['Create virtual HDD:  createHdd 1000 /disk.vdi ', createHddCmd, 0],
             'removeHdd': ['Permanently remove virtual HDD: removeHdd /disk.vdi', removeHddCmd, 0],
-            'registerHdd': ['Register HDD image with VirtualBox instance: registerHdd /disk.vdi', registerHddCmd, 0],
-            'unregisterHdd': ['Unregister HDD image with VirtualBox instance: unregisterHdd /disk.vdi', unregisterHddCmd, 0],
+            'registerHdd': ['Register HDD image with VBoxNamePlaceholder instance: registerHdd /disk.vdi', registerHddCmd, 0],
+            'unregisterHdd': ['Unregister HDD image with VBoxNamePlaceholder instance: unregisterHdd /disk.vdi', unregisterHddCmd, 0],
             'attachHdd': ['Attach HDD to the VM: attachHdd mytestvm /disk.vdi "IDE Controller" 0:1', attachHddCmd, 0],
             'detachHdd': ['Detach HDD from the VM: detachHdd mytestvm /disk.vdi', detachHddCmd, 0],
-            'registerIso': ['Register CD/DVD image with VirtualBox instance: registerIso /os.iso', registerIsoCmd, 0],
-            'unregisterIso': ['Unregister CD/DVD image with VirtualBox instance: unregisterIso /os.iso', unregisterIsoCmd, 0],
+            'registerIso': ['Register CD/DVD image with VBoxNamePlaceholder instance: registerIso /os.iso', registerIsoCmd, 0],
+            'unregisterIso': ['Unregister CD/DVD image with VBoxNamePlaceholder instance: unregisterIso /os.iso', unregisterIsoCmd, 0],
             'removeIso': ['Permanently remove CD/DVD image: removeIso /os.iso', removeIsoCmd, 0],
             'attachIso': ['Attach CD/DVD to the VM: attachIso mytestvm /os.iso "IDE Controller" 0:1', attachIsoCmd, 0],
             'detachIso': ['Detach CD/DVD from the VM: detachIso mytestvm /os.iso', detachIsoCmd, 0],
@@ -3505,7 +3506,7 @@ def interpret(ctx):
     vbox = ctx['vb']
     if vbox is not None:
         try:
-            print("Running VirtualBox version %s" % (vbox.version))
+            print("Running VBoxNamePlaceholder version %s" % (vbox.version))
         except Exception as e:
             printErr(ctx, e)
             if g_fVerbose:
@@ -3634,8 +3635,8 @@ def main(_argv):
         sPath = os.environ.get("VBOX_PROGRAM_PATH")
         if sPath is None:
             for sCurLoc in asLocations:
-                if   os.path.isfile(os.path.join(sCurLoc, "VirtualBox")) \
-                  or os.path.isfile(os.path.join(sCurLoc, "VirtualBox.exe")):
+                if   os.path.isfile(os.path.join(sCurLoc, "VBoxNamePlaceholder")) \
+                  or os.path.isfile(os.path.join(sCurLoc, "VBoxNamePlaceholder.exe")):
                     print("Autodetected VBOX_PROGRAM_PATH as", sCurLoc)
                     os.environ["VBOX_PROGRAM_PATH"] = sCurLoc
                     sPath = sCurLoc

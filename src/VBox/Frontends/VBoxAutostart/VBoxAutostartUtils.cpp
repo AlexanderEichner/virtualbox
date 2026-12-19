@@ -6,6 +6,7 @@
 
 /*
  * Copyright (C) 2012-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -107,7 +108,7 @@ DECLHIDDEN(const char *) machineStateToName(MachineState_T machineState, bool fS
 
 DECLHIDDEN(void) autostartSvcShowHeader(void)
 {
-    RTPrintf(VBOX_PRODUCT " VirtualBox Autostart Service Version " VBOX_VERSION_STRING " - r%s\n"
+    RTPrintf(VBOX_PRODUCT " VBoxNamePlaceholder Autostart Service Version " VBOX_VERSION_STRING " - r%s\n"
              "Copyright (C) " VBOX_C_YEAR " " VBOX_VENDOR "\n\n", RTBldCfgRevisionStr());
 }
 
