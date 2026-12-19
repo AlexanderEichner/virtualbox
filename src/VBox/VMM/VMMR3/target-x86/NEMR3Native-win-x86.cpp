@@ -11,6 +11,7 @@
 
 /*
  * Copyright (C) 2018-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1965,7 +1966,7 @@ static int nemR3WinInitCreatePartition(PVM pVM, PRTERRINFO pErrInfo)
                 pVM->nem.s.fCreatedEmts     = false;
                 pVM->nem.s.hPartition       = hPartition;
                 LogRel(("NEM: Created partition %p\nNEM: APIC emulation mode: %s\n", hPartition,
-                        pVM->nem.s.fLocalApicEmulation ? "Hyper-V" : "VirtualBox"));
+                        pVM->nem.s.fLocalApicEmulation ? "Hyper-V" : "VBoxNamePlaceholder"));
                 return VINF_SUCCESS;
             }
         }
@@ -2411,7 +2412,7 @@ DECLHIDDEN(int) nemR3NativeInitAfterCPUM(PVM pVM)
                               hrc, RTNtLastStatusValue(), RTNtLastErrorValue()), VERR_NEM_VM_CREATE_FAILED);
         LogRel(("NEM: cbXSaveArea=%u\n", pVM->nem.s.cbXSaveArea));
         AssertLogRelMsgReturn(pVM->nem.s.cbXSaveArea <= sizeof(pVCpu->cpum.GstCtx.XState),
-                              ("Returned XSAVE area exceeds what VirtualBox supported (%u > %zu)\n",
+                              ("Returned XSAVE area exceeds what VBoxNamePlaceholder supported (%u > %zu)\n",
                               pVM->nem.s.cbXSaveArea, sizeof(pVCpu->cpum.GstCtx.XState)),
                               VERR_NEM_VM_CREATE_FAILED);
 

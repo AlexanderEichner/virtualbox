@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -256,10 +257,10 @@ VMMR3DECL(int)   VMR3Create(uint32_t cCpus, PCVMM2USERMETHODS pVmm2UserMethods, 
             {
                 case VERR_VMX_IN_VMX_ROOT_MODE:
 #ifdef RT_OS_LINUX
-                    pszError = N_("VirtualBox can't operate in VMX root mode. "
+                    pszError = N_("VBoxNamePlaceholder can't operate in VMX root mode. "
                                   "Please disable the KVM kernel extension, recompile your kernel and reboot");
 #else
-                    pszError = N_("VirtualBox can't operate in VMX root mode. Please close all other virtualization programs.");
+                    pszError = N_("VBoxNamePlaceholder can't operate in VMX root mode. Please close all other virtualization programs.");
 #endif
                     break;
 
@@ -272,17 +273,17 @@ VMMR3DECL(int)   VMR3Create(uint32_t cCpus, PCVMM2USERMETHODS pVmm2UserMethods, 
 
                 case VERR_SVM_IN_USE:
 #ifdef RT_OS_LINUX
-                    pszError = N_("VirtualBox can't enable the AMD-V extension. "
+                    pszError = N_("VBoxNamePlaceholder can't enable the AMD-V extension. "
                                   "Please disable the KVM kernel extension, recompile your kernel and reboot");
 #else
-                    pszError = N_("VirtualBox can't enable the AMD-V extension. Please close all other virtualization programs.");
+                    pszError = N_("VBoxNamePlaceholder can't enable the AMD-V extension. Please close all other virtualization programs.");
 #endif
                     break;
 
 #ifdef RT_OS_LINUX
                 case VERR_SUPDRV_COMPONENT_NOT_FOUND:
                     pszError = N_("One of the kernel modules was not successfully loaded. Make sure "
-                                  "that VirtualBox is correctly installed, and if you are using EFI "
+                                  "that VBoxNamePlaceholder is correctly installed, and if you are using EFI "
                                   "Secure Boot that the modules are signed if necessary in the right "
                                   "way for your host system.  Then try to recompile and reload the "
                                   "kernel modules by executing "
@@ -292,18 +293,18 @@ VMMR3DECL(int)   VMR3Create(uint32_t cCpus, PCVMM2USERMETHODS pVmm2UserMethods, 
 
                 case VERR_RAW_MODE_INVALID_SMP:
                     pszError = N_("VT-x/AMD-V is either not available on your host or disabled. "
-                                  "VirtualBox requires this hardware extension to emulate more than one "
+                                  "VBoxNamePlaceholder requires this hardware extension to emulate more than one "
                                   "guest CPU");
                     break;
 
                 case VERR_SUPDRV_KERNEL_TOO_OLD_FOR_VTX:
 #ifdef RT_OS_LINUX
-                    pszError = N_("Because the host kernel is too old, VirtualBox cannot enable the VT-x "
+                    pszError = N_("Because the host kernel is too old, VBoxNamePlaceholder cannot enable the VT-x "
                                   "extension. Either upgrade your kernel to Linux 2.6.13 or later or disable "
                                   "the VT-x extension in the VM settings. Note that without VT-x you have "
                                   "to reduce the number of guest CPUs to one");
 #else
-                    pszError = N_("Because the host kernel is too old, VirtualBox cannot enable the VT-x "
+                    pszError = N_("Because the host kernel is too old, VBoxNamePlaceholder cannot enable the VT-x "
                                   "extension. Either upgrade your kernel or disable the VT-x extension in the "
                                   "VM settings. Note that without VT-x you have to reduce the number of guest "
                                   "CPUs to one");
@@ -314,7 +315,7 @@ VMMR3DECL(int)   VMR3Create(uint32_t cCpus, PCVMM2USERMETHODS pVmm2UserMethods, 
                     pszError = N_("A virtual device is configured in the VM settings but the device "
                                   "implementation is missing.\n"
                                   "A possible reason for this error is a missing extension pack. Note "
-                                  "that as of VirtualBox 4.0, certain features (for example USB 2.0 "
+                                  "that as of VBoxNamePlaceholder 4.0, certain features (for example USB 2.0 "
                                   "support and remote desktop) are only available from an 'extension "
                                   "pack' which must be downloaded and installed separately");
                     break;
@@ -352,43 +353,43 @@ VMMR3DECL(int)   VMR3Create(uint32_t cCpus, PCVMM2USERMETHODS pVmm2UserMethods, 
             {
                 case VERR_VM_DRIVER_LOAD_ERROR:
 #ifdef RT_OS_LINUX
-                    pszError = N_("VirtualBox kernel driver not loaded. The vboxdrv kernel module "
+                    pszError = N_("VBoxNamePlaceholder kernel driver not loaded. The vboxdrv kernel module "
                                   "was either not loaded, /dev/vboxdrv is not set up properly, "
                                   "or you are using EFI Secure Boot and the module is not signed "
                                   "in the right way for your system.  If necessary, try setting up "
                                   "the kernel module again by executing "
                                   "'/sbin/vboxconfig' as root");
 #else
-                    pszError = N_("VirtualBox kernel driver not loaded");
+                    pszError = N_("VBoxNamePlaceholder kernel driver not loaded");
 #endif
                     break;
                 case VERR_VM_DRIVER_OPEN_ERROR:
-                    pszError = N_("VirtualBox kernel driver cannot be opened");
+                    pszError = N_("VBoxNamePlaceholder kernel driver cannot be opened");
                     break;
                 case VERR_VM_DRIVER_NOT_ACCESSIBLE:
 #ifdef VBOX_WITH_HARDENING
                     /* This should only happen if the executable wasn't hardened - bad code/build. */
-                    pszError = N_("VirtualBox kernel driver not accessible, permission problem. "
-                                  "Re-install VirtualBox. If you are building it yourself, you "
+                    pszError = N_("VBoxNamePlaceholder kernel driver not accessible, permission problem. "
+                                  "Re-install VBoxNamePlaceholder. If you are building it yourself, you "
                                   "should make sure it installed correctly and that the setuid "
                                   "bit is set on the executables calling VMR3Create.");
 #else
                     /* This should only happen when mixing builds or with the usual /dev/vboxdrv access issues. */
 # if defined(RT_OS_DARWIN)
-                    pszError = N_("VirtualBox KEXT is not accessible, permission problem. "
-                                  "If you have built VirtualBox yourself, make sure that you do not "
+                    pszError = N_("VBoxNamePlaceholder KEXT is not accessible, permission problem. "
+                                  "If you have built VBoxNamePlaceholder yourself, make sure that you do not "
                                   "have the vboxdrv KEXT from a different build or installation loaded.");
 # elif defined(RT_OS_LINUX)
-                    pszError = N_("VirtualBox kernel driver is not accessible, permission problem. "
-                                  "If you have built VirtualBox yourself, make sure that you do "
+                    pszError = N_("VBoxNamePlaceholder kernel driver is not accessible, permission problem. "
+                                  "If you have built VBoxNamePlaceholder yourself, make sure that you do "
                                   "not have the vboxdrv kernel module from a different build or "
                                   "installation loaded. Also, make sure the vboxdrv udev rule gives "
                                   "you the permission you need to access the device.");
 # elif defined(RT_OS_WINDOWS)
-                    pszError = N_("VirtualBox kernel driver is not accessible, permission problem.");
+                    pszError = N_("VBoxNamePlaceholder kernel driver is not accessible, permission problem.");
 # else /* solaris, freebsd, ++. */
-                    pszError = N_("VirtualBox kernel module is not accessible, permission problem. "
-                                  "If you have built VirtualBox yourself, make sure that you do "
+                    pszError = N_("VBoxNamePlaceholder kernel module is not accessible, permission problem. "
+                                  "If you have built VBoxNamePlaceholder yourself, make sure that you do "
                                   "not have the vboxdrv kernel module from a different install loaded.");
 # endif
 #endif
@@ -396,24 +397,24 @@ VMMR3DECL(int)   VMR3Create(uint32_t cCpus, PCVMM2USERMETHODS pVmm2UserMethods, 
                 case VERR_INVALID_HANDLE: /** @todo track down and fix this error. */
                 case VERR_VM_DRIVER_NOT_INSTALLED:
 #ifdef RT_OS_LINUX
-                    pszError = N_("VirtualBox kernel driver not Installed. The vboxdrv kernel module "
+                    pszError = N_("VBoxNamePlaceholder kernel driver not Installed. The vboxdrv kernel module "
                                   "was either not loaded, /dev/vboxdrv is not set up properly, "
                                   "or you are using EFI Secure Boot and the module is not signed "
                                   "in the right way for your system.  If necessary, try setting up "
                                   "the kernel module again by executing "
                                   "'/sbin/vboxconfig' as root");
 #else
-                    pszError = N_("VirtualBox kernel driver not installed");
+                    pszError = N_("VBoxNamePlaceholder kernel driver not installed");
 #endif
                     break;
                 case VERR_NO_MEMORY:
-                    pszError = N_("VirtualBox support library out of memory");
+                    pszError = N_("VBoxNamePlaceholder support library out of memory");
                     break;
                 case VERR_VERSION_MISMATCH:
                 case VERR_VM_DRIVER_VERSION_MISMATCH:
-                    pszError = N_("The VirtualBox support driver which is running is from a different "
-                                  "version of VirtualBox.  You can correct this by stopping all "
-                                  "running instances of VirtualBox and reinstalling the software.");
+                    pszError = N_("The VBoxNamePlaceholder support driver which is running is from a different "
+                                  "version of VBoxNamePlaceholder.  You can correct this by stopping all "
+                                  "running instances of VBoxNamePlaceholder and reinstalling the software.");
                     break;
                 default:
                     pszError = N_("Unknown error initializing kernel driver");
@@ -1894,7 +1895,7 @@ static DECLCALLBACK(int) vmR3Load(PUVM pUVM, const char *pszFilename, PCSSMSTRMO
         if (cErrorsPriorToSave == VMR3GetErrorCount(pUVM))
             rc = VMSetError(pVM, rc, RT_SRC_POS,
                             N_("Unable to restore the virtual machine's saved state from '%s'. "
-                               "It may be damaged or from an older version of VirtualBox.  "
+                               "It may be damaged or from an older version of VBoxNamePlaceholder.  "
                                "Please discard the saved state before starting the virtual machine"),
                             pszFilename);
     }

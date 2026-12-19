@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2024-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -46,7 +47,7 @@ VMM_INT_DECL(const char *) PDMGicGetBackendName(PDMGICBACKENDTYPE enmBackendType
     switch (enmBackendType)
     {
         case PDMGICBACKENDTYPE_NONE:   return "None";
-        case PDMGICBACKENDTYPE_VBOX:   return "VirtualBox";
+        case PDMGICBACKENDTYPE_VBOX:   return "VBoxNamePlaceholder";
         case PDMGICBACKENDTYPE_KVM:    return "KVM";
         case PDMGICBACKENDTYPE_HYPERV: return "Hyper-V";
         case PDMGICBACKENDTYPE_HVF:    return "Hypervisor.Framework";

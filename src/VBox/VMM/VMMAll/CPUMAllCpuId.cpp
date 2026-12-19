@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2013-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1321,7 +1322,7 @@ VMMDECL(int) CPUMCpuIdCollectLeavesFromX86Host(PCPUMCPUIDLEAF *ppaLeaves, uint32
                             LogRel(("CPUM: %#010x, %#010x/%#010x => %#010x %#010x %#010x %#010x\n",
                                     (*ppaLeaves)[i].uLeaf, (*ppaLeaves)[i].uSubLeaf,  (*ppaLeaves)[i].fSubLeafMask,
                                     (*ppaLeaves)[i].uEax, (*ppaLeaves)[i].uEbx, (*ppaLeaves)[i].uEcx, (*ppaLeaves)[i].uEdx));
-                        LogRel(("\nPlease create a defect on virtualbox.org and attach this log file!\n\n"));
+                        LogRel(("\nPlease create a defect on https://www.urlcreate.todo and attach this log file!\n\n"));
                         return VERR_CPUM_TOO_MANY_CPUID_SUBLEAVES;
                     }
 

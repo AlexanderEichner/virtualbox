@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -43,11 +44,11 @@ endif
 # Fail on unsupported hosts.
 ifeq ($(KBUILD_TARGET_ARCH),x86)
  ifeq ($(KBUILD_TARGET),darwin)
-  $(error 32-bit darwin is no longer a supported VirtualBox host. Go back to 4.3 or older for 32-bit host support.)
+  $(error 32-bit darwin is no longer a supported VBoxNamePlaceholder host. Go back to 4.3 or older for 32-bit host support.)
  else ifeq ($(KBUILD_TARGET),solaris)
-  $(error 32-bit solaris is no longer a supported VirtualBox host. Go back to 4.2 or older for 32-bit host support.)
+  $(error 32-bit solaris is no longer a supported VBoxNamePlaceholder host. Go back to 4.2 or older for 32-bit host support.)
  else ifn1of ($(KBUILD_TARGET_ARCH), $(VBOX_SUPPORTED_HOST_ARCHS))
-  $(error 32-bit builds of the VirtualBox host are no longer supported. Go back to 6.0 or older for 32-bit host support.)
+  $(error 32-bit builds of the VBoxNamePlaceholder host are no longer supported. Go back to 6.0 or older for 32-bit host support.)
  endif
 endif
 
@@ -405,7 +406,7 @@ if "$(USERNAME)" == "bird" && "$(KBUILD_TARGET)" == "win"
  		IEMAllN8veRecompBltIn.cod IEMAllN8veLiveness1-x86.cod IEMAllN8veLiveness2-x86.cod PGMAll.cod PDMAllCritSect.cod)
 endif
 
-$(call VBOX_SET_VER_INFO_DLL,VBoxVMM,VirtualBox VMM) # Version info / description.
+$(call VBOX_SET_VER_INFO_DLL,VBoxVMM,VBoxNamePlaceholder VMM) # Version info / description.
 
 ifdef VBOX_WITH_VIRT_ARMV8
  #
@@ -1124,7 +1125,7 @@ if defined(VBOX_WITH_R0_MODULES) && !defined(VBOX_ONLY_BUILD)
   VMMR0_DEFS.darwin.amd64    += VBOX_WITH_NATIVE_NEM VBOX_WITH_NEM_R0
  endif
 
- $(call VBOX_SET_VER_INFO_R0,VMMR0,VirtualBox VMM - ring-0 context parts) # Version info / description.
+ $(call VBOX_SET_VER_INFO_R0,VMMR0,VBoxNamePlaceholder VMM - ring-0 context parts) # Version info / description.
 
  if "$(USERNAME)" == "bird" && "$(KBUILD_TARGET)" == "win"
   VMMR0_VMMAll/IEMAll.cpp_CXXFLAGS                      = /FAcs /Fa$(subst /,\\,$(outbase).cod)
