@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2017-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -164,7 +165,7 @@ int Config::i_homeInit() RT_NOEXCEPT
     if (RT_SUCCESS(rc))
         rc = m_strHome.assignNoThrow(szHome);
     else
-        DHCP_LOG_MSG_ERROR(("unable to locate the VirtualBox home directory: %Rrc\n", rc));
+        DHCP_LOG_MSG_ERROR(("unable to locate the VBoxNamePlaceholder home directory: %Rrc\n", rc));
     return rc;
 }
 

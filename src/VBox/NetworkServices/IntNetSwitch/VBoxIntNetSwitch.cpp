@@ -1281,7 +1281,7 @@ static int intnetR3LocalIpcAcquireLock(PRTFILE phLock)
 # else
     if (RT_SUCCESS(rc))
 # endif
-        rc = RTPathAppend(szLock, sizeof(szLock), ".VirtualBox");
+        rc = RTPathAppend(szLock, sizeof(szLock), ".VirtualBox"); /** @todo */
 # ifdef VBOX_INTNET_TESTCASE_LOCALIPC
     if (RT_SUCCESS(rc) && (!pszTestLock || !*pszTestLock))
 # else

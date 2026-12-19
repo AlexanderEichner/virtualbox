@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2022-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -63,7 +64,7 @@ ifeq ($(KBUILD_TARGET),darwin)
  INSTALLS += VBoxIntNetSwitch.xpc
 
  VBoxIntNetSwitch.xpc_MODE = 644
- VBoxIntNetSwitch.xpc_INST = $(INST_VIRTUALBOX)Contents/XPCServices/org.virtualbox.intnet.xpc/Contents/
+ VBoxIntNetSwitch.xpc_INST = $(INST_VIRTUALBOX)Contents/XPCServices/org.vboxnameplaceholder.intnet.xpc/Contents/
  VBoxIntNetSwitch.xpc_SOURCES = \
  	$(VBoxIntNetSwitch.xpc_0_OUTDIR)/Info.plist
 
@@ -81,6 +82,6 @@ ifeq ($(KBUILD_TARGET),darwin)
 		$< > $@
 endif
 
-$(call VBOX_SET_VER_INFO_EXE,VBoxIntNetSwitch,VirtualBox Internal Network Switch,$(VBOX_WINDOWS_ICON_FILE))       # Version info / description.
+$(call VBOX_SET_VER_INFO_EXE,VBoxIntNetSwitch,VBoxNamePlaceholder Internal Network Switch,$(VBOX_WINDOWS_ICON_FILE))       # Version info / description.
 
 include $(FILE_KBUILD_SUB_FOOTER)
