@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * Permission is hereby granted, free of charge, to any person
  * obtaining a copy of this software and associated documentation
@@ -114,7 +115,7 @@ extern "C" DECLEXPORT(int) VBoxExtPackRegister(PCVBOXEXTPACKHLP pHlp, PCVBOXEXTP
     if (   VBOX_FULL_VERSION_GET_MAJOR(pHlp->uVBoxFullVersion) != VBOX_VERSION_MAJOR
         || VBOX_FULL_VERSION_GET_MINOR(pHlp->uVBoxFullVersion) != VBOX_VERSION_MINOR)
         return RTErrInfoSetF(pErrInfo, VERR_VERSION_MISMATCH,
-                             "VirtualBox version mismatch - expected %u.%u got %u.%u",
+                             "VBoxNamePlaceholder version mismatch - expected %u.%u got %u.%u",
                              VBOX_VERSION_MAJOR, VBOX_VERSION_MINOR,
                              VBOX_FULL_VERSION_GET_MAJOR(pHlp->uVBoxFullVersion),
                              VBOX_FULL_VERSION_GET_MINOR(pHlp->uVBoxFullVersion));

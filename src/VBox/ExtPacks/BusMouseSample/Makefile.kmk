@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2010-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # Permission is hereby granted, free of charge, to any person
 # obtaining a copy of this software and associated documentation
@@ -123,7 +124,7 @@ ifndef VBOX_WITH_EXTPACK_OS_ARCHS
  endif
 endif
 
-# Build the file list.  The macro takes 1=darwin.x86, 2=dist/VirtualBox.app/Contents/MacOS, 3=dylib
+# Build the file list.  The macro takes 1=darwin.x86, 2=dist/VBoxNamePlaceholder.app/Contents/MacOS, 3=dylib
 VBOX_BUSMOUSE_FILES_MACRO = \
 	$(PATH_OUT_BASE)/$(1)/$(KBUILD_TYPE)/$(2)/ExtensionPacks/$(VBOX_BUSMOUSE_MANGLED_NAME)/$(1)/VBoxBusMouseMain.$(3)=>$(1)/VBoxBusMouseMain.$(3) \
 	$(PATH_OUT_BASE)/$(1)/$(KBUILD_TYPE)/$(2)/ExtensionPacks/$(VBOX_BUSMOUSE_MANGLED_NAME)/$(1)/VBoxBusMouseMainVM.$(3)=>$(1)/VBoxBusMouseMainVM.$(3) \
@@ -138,10 +139,10 @@ VBOX_BUSMOUSE_FILES := \
 	$(VBOX_PATH_EXTPACK_BUSMOUSE)/ExtPack.xml=>ExtPack.xml
 
 if1of (darwin.amd64, $(VBOX_WITH_EXTPACK_OS_ARCHS))
- VBOX_BUSMOUSE_FILES += $(call VBOX_BUSMOUSE_FILES_MACRO,darwin.amd64,dist/VirtualBox.app/Contents/MacOS,dylib)
+ VBOX_BUSMOUSE_FILES += $(call VBOX_BUSMOUSE_FILES_MACRO,darwin.amd64,dist/VBoxNamePlaceholder.app/Contents/MacOS,dylib)
 endif
 if1of (darwin.x86, $(VBOX_WITH_EXTPACK_OS_ARCHS))
- VBOX_BUSMOUSE_FILES += $(call VBOX_BUSMOUSE_FILES_MACRO,darwin.x86,dist/VirtualBox.app/Contents/MacOS,dylib)
+ VBOX_BUSMOUSE_FILES += $(call VBOX_BUSMOUSE_FILES_MACRO,darwin.x86,dist/VBoxNamePlaceholder.app/Contents/MacOS,dylib)
 endif
 if1of (freebsd.amd64, $(VBOX_WITH_EXTPACK_OS_ARCHS))
  VBOX_BUSMOUSE_FILES += $(call VBOX_BUSMOUSE_FILES_MACRO,freebsd.amd64,bin,so)
