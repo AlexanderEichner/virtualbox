@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -27,7 +28,7 @@
 #
 
 # chkconfig: 345 35 65
-# description: VirtualBox watchdog daemon
+# description: VBoxNamePlaceholder watchdog daemon
 #
 ### BEGIN INIT INFO
 # Provides:       vboxballoonctrl-service
@@ -35,7 +36,7 @@
 # Required-Stop:  vboxdrv
 # Default-Start:  2 3 4 5
 # Default-Stop:   0 1 6
-# Description:    VirtualBox watchdog daemon
+# Description:    VBoxNamePlaceholder watchdog daemon
 ### END INIT INFO
 
 PATH=$PATH:/bin:/sbin:/usr/sbin
@@ -46,14 +47,14 @@ SCRIPTNAME=vboxballoonctrl-service.sh
 if [ -n "$INSTALL_DIR" ]; then
     binary="$INSTALL_DIR/VBoxBalloonCtrl"
 else
-    binary="/usr/lib/virtualbox/VBoxBalloonCtrl"
+    binary="/usr/lib/vboxnameplaceholder/VBoxBalloonCtrl"
 fi
 
 # silently exit if the package was uninstalled but not purged,
 # applies to Debian packages only (but shouldn't hurt elsewhere)
 [ ! -f /etc/debian_release -o -x $binary ] || exit 0
 
-[ -r /etc/default/virtualbox ] && . /etc/default/virtualbox
+[ -r /etc/default/vboxnameplaceholder ] && . /etc/default/vboxnameplaceholder
 
 PIDFILE="/var/run/${SCRIPTNAME}"
 
@@ -119,10 +120,10 @@ start() {
     if ! test -f $PIDFILE; then
         [ -z "$VBOXWATCHDOG_USER" -a -z "$VBOXBALLOONCTRL_USER" ] && exit 0
         [ -z "$VBOXWATCHDOG_USER" ] && VBOXWATCHDOG_USER="$VBOXBALLOONCTRL_USER"
-        begin_msg "Starting VirtualBox watchdog service" console;
+        begin_msg "Starting VBoxNamePlaceholder watchdog service" console;
         check_single_user $VBOXWATCHDOG_USER
         vboxdrvrunning || {
-            fail_msg "VirtualBox kernel module not loaded!"
+            fail_msg "VBoxNamePlaceholder kernel module not loaded!"
             exit 0
         }
         # Handle legacy parameters, do not add any further ones unless absolutely necessary.
@@ -153,10 +154,10 @@ start() {
         if [ -n "$PID" ]; then
             echo "$PID" > $PIDFILE
             RETVAL=0
-            succ_msg "VirtualBox watchdog service started"
+            succ_msg "VBoxNamePlaceholder watchdog service started"
         else
             RETVAL=1
-            fail_msg "VirtualBox watchdog service failed to start"
+            fail_msg "VBoxNamePlaceholder watchdog service failed to start"
         fi
     fi
     return $RETVAL
@@ -164,14 +165,14 @@ start() {
 
 stop() {
     if test -f $PIDFILE; then
-        begin_msg "Stopping VirtualBox watchdog service" console;
+        begin_msg "Stopping VBoxNamePlaceholder watchdog service" console;
         killproc $binary
         RETVAL=$?
         if ! pidof $binary > /dev/null 2>&1; then
             rm -f $PIDFILE
-            succ_msg "VirtualBox watchdog service stopped"
+            succ_msg "VBoxNamePlaceholder watchdog service stopped"
         else
-            fail_msg "VirtualBox watchdog service failed to stop"
+            fail_msg "VBoxNamePlaceholder watchdog service failed to stop"
         fi
     fi
     return $RETVAL

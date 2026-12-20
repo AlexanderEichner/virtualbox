@@ -7,6 +7,7 @@
 
 #
 # Copyright (C) 2015-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -97,11 +98,11 @@ if [ -x /usr/bin/chcon ]; then
     chcon -t texrel_shlib_t "${MY_PATH}"/*VBox* > /dev/null 2>&1
     chcon -t texrel_shlib_t "${MY_PATH}"/VBoxAuth.so \
         > /dev/null 2>&1
-    chcon -t texrel_shlib_t "${MY_PATH}"/VirtualBox.so \
+    chcon -t texrel_shlib_t "${MY_PATH}"/VBoxNamePlaceholder.so \
         > /dev/null 2>&1
     chcon -t texrel_shlib_t "${MY_PATH}"/components/VBox*.so \
         > /dev/null 2>&1
-    chcon -t java_exec_t    "${MY_PATH}"/VirtualBox > /dev/null 2>&1
+    chcon -t java_exec_t    "${MY_PATH}"/VBoxNamePlaceholder > /dev/null 2>&1
     chcon -t java_exec_t    "${MY_PATH}"/VBoxSDL > /dev/null 2>&1
     chcon -t java_exec_t    "${MY_PATH}"/VBoxHeadless \
         > /dev/null 2>&1
@@ -114,7 +115,7 @@ if [ -x /usr/bin/chcon ]; then
     chcon -t java_exec_t    "${MY_PATH}"/vboxwebsrv > /dev/null 2>&1
     chcon -t bin_t          "${MY_PATH}"/src/vboxhost/build_in_tmp \
          > /dev/null 2>&1
-    chcon -t bin_t          /usr/share/virtualbox/src/vboxhost/build_in_tmp \
+    chcon -t bin_t          /usr/share/vboxnameplaceholder/src/vboxhost/build_in_tmp \
          > /dev/null 2>&1
 fi
 
@@ -123,7 +124,7 @@ test -n "${START}" &&
     if ! "${MY_PATH}/vboxdrv.sh" setup; then
         "${MY_PATH}/check_module_dependencies.sh" >&2
         echo >&2
-        echo "There were problems setting up VirtualBox.  To re-start the set-up process, run" >&2
+        echo "There were problems setting up VBoxNamePlaceholder.  To re-start the set-up process, run" >&2
         echo "  /sbin/vboxconfig" >&2
         echo "as root.  If your system is using EFI Secure Boot you may need to sign the" >&2
         echo "kernel modules (vboxdrv, vboxnetflt, vboxnetadp, vboxpci) before you can load" >&2

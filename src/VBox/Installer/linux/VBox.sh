@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -51,13 +52,13 @@ MY_DIR="${TARGET%/[!/]*}"
 #     done
 # )
 
-if test -f /usr/lib/virtualbox/VirtualBox &&
-    test -x /usr/lib/virtualbox/VirtualBox; then
-    INSTALL_DIR=/usr/lib/virtualbox
-elif test -f "${MY_DIR}/VirtualBox" && test -x "${MY_DIR}/VirtualBox"; then
+if test -f /usr/lib/vboxnameplaceholder/VBoxNamePlaceholder &&
+    test -x /usr/lib/vboxnameplaceholder/VBoxNamePlaceholder; then
+    INSTALL_DIR=/usr/lib/vboxnameplaceholder
+elif test -f "${MY_DIR}/VBoxNamePlaceholder" && test -x "${MY_DIR}/VBoxNamePlaceholder"; then
     INSTALL_DIR="${MY_DIR}"
 else
-    echo "Could not find VirtualBox installation. Please reinstall."
+    echo "Could not find VBoxNamePlaceholder installation. Please reinstall."
     exit 1
 fi
 
@@ -100,7 +101,7 @@ fi
 VBOX_EFFECTIVE_USER="$(whoami)"
 if [ -z "$VBOX_EFFECTIVE_USER" ]; then
     cat << EOF
-WARNING: Unable to detect effective user name. VirtualBox might run incorrectly.
+WARNING: Unable to detect effective user name. VBoxNamePlaceholder might run incorrectly.
 EOF
 fi
 
@@ -135,11 +136,11 @@ fi
 
 APP=`basename $0`
 case "$APP" in
-    VirtualBox|virtualbox)
-        exec "$INSTALL_DIR/VirtualBox" "$@"
+    VBoxNamePlaceholder|vboxnameplaceholder)
+        exec "$INSTALL_DIR/VBoxNamePlaceholder" "$@"
         ;;
-    VirtualBoxVM|virtualboxvm)
-        exec "$INSTALL_DIR/VirtualBoxVM" "$@"
+    VBoxNamePlaceholderVM|vboxnameplaceholdervm)
+        exec "$INSTALL_DIR/VBoxNamePlaceholderVM" "$@"
         ;;
     VBoxManage|vboxmanage)
         exec "$INSTALL_DIR/VBoxManage" "$@"

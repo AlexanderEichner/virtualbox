@@ -135,8 +135,8 @@ check_running()
         done
         # Still running?
         if pidof VBoxSVC > /dev/null 2>&1; then
-            echo 1>&2 "A copy of VirtualBox is currently running.  Please close it and try again."
-            abort "Please note that it can take up to ten seconds for VirtualBox to finish running."
+            echo 1>&2 "A copy of VBoxNamePlaceholder is currently running.  Please close it and try again."
+            abort "Please note that it can take up to ten seconds for VBoxNamePlaceholder to finish running."
         fi
     fi
 }

@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2007-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -91,13 +92,13 @@ module_loaded() {
 }
 
 # This routine makes sure that there is no previous installation of
-# VirtualBox other than one installed using this install script or a
-# compatible method.  We do this by checking for any of the VirtualBox
+# VBoxNamePlaceholder other than one installed using this install script or a
+# compatible method.  We do this by checking for any of the VBoxNamePlaceholder
 # applications in /usr/bin.  If these exist and are not symlinks into
 # the installation directory, then we assume that they are from an
 # incompatible previous installation.
 
-## Helper routine: test for a particular VirtualBox binary and see if it
+## Helper routine: test for a particular VBoxNamePlaceholder binary and see if it
 ## is a link into a previous installation directory
 ##
 ## Arguments: 1) the binary to search for and
@@ -116,12 +117,12 @@ check_binary() {
 ##
 ## Argument: the directory where the previous installation should be
 ##           located.  If this is empty, then we will assume that any
-##           installation of VirtualBox found is incompatible with this one.
+##           installation of VBoxNamePlaceholder found is incompatible with this one.
 ## Returns: false if an incompatible installation was found, true otherwise
 check_previous() {
     install_dir=$1
     # These should all be symlinks into the installation folder
-    check_binary "/usr/bin/VirtualBox" "$install_dir" &&
+    check_binary "/usr/bin/VBoxNamePlaceholder" "$install_dir" &&
     check_binary "/usr/bin/VBoxManage" "$install_dir" &&
     check_binary "/usr/bin/VBoxSDL" "$install_dir" &&
     check_binary "/usr/bin/VBoxVRDP" "$install_dir" &&
@@ -140,7 +141,7 @@ check_previous() {
 # Main script                                                                #
 ##############################################################################
 
-info "VirtualBox Version $VERSION r$SVNREV ($BUILD) installer"
+info "VBoxNamePlaceholder Version $VERSION r$SVNREV ($BUILD) installer"
 
 
 # Make sure that we were invoked as root...
@@ -149,7 +150,7 @@ check_root
 # Set up logging before anything else
 create_log $LOG
 
-log "VirtualBox $VERSION r$SVNREV installer, built $BUILD."
+log "VBoxNamePlaceholder $VERSION r$SVNREV installer, built $BUILD."
 log ""
 log "Testing system setup..."
 
@@ -222,10 +223,10 @@ if [ "$ACTION" = "install" ]; then
     if ! check_previous $INSTALL_DIR && test -z "$FORCE_UPGRADE"
     then
         info
-        info "You appear to have a version of VirtualBox on your system which was installed"
+        info "You appear to have a version of VBoxNamePlaceholder on your system which was installed"
         info "from a different source or using a different type of installer (or a damaged"
-        info "installation of VirtualBox).  We strongly recommend that you remove it before"
-        info "installing this version of VirtualBox."
+        info "installation of VBoxNamePlaceholder).  We strongly recommend that you remove it before"
+        info "installing this version of VBoxNamePlaceholder."
         info
         info "Do you wish to continue anyway? [yes or no]"
         read reply dummy
@@ -246,8 +247,8 @@ if [ "$ACTION" = "install" ]; then
 
     if [ -n "$PREV_INSTALLATION" ]; then
         [ -n "$INSTALL_REV" ] && INSTALL_REV=" r$INSTALL_REV"
-        info "Removing previous installation of VirtualBox $INSTALL_VER$INSTALL_REV from $PREV_INSTALLATION"
-        log "Removing previous installation of VirtualBox $INSTALL_VER$INSTALL_REV from $PREV_INSTALLATION"
+        info "Removing previous installation of VBoxNamePlaceholder $INSTALL_VER$INSTALL_REV from $PREV_INSTALLATION"
+        log "Removing previous installation of VBoxNamePlaceholder $INSTALL_VER$INSTALL_REV from $PREV_INSTALLATION"
         log ""
 
         VBOX_NO_UNINSTALL_MESSAGE=1
@@ -258,31 +259,31 @@ if [ "$ACTION" = "install" ]; then
     mkdir -p -m 755 $CONFIG_DIR
     touch $CONFIG_DIR/$CONFIG
 
-    info "Installing VirtualBox to $INSTALLATION_DIR"
-    log "Installing VirtualBox to $INSTALLATION_DIR"
+    info "Installing VBoxNamePlaceholder to $INSTALLATION_DIR"
+    log "Installing VBoxNamePlaceholder to $INSTALLATION_DIR"
     log ""
 
     # Verify the archive
     mkdir -p -m 755 $INSTALLATION_DIR
-    bzip2 -d -c VirtualBox.tar.bz2 > VirtualBox.tar
-    if ! tar -tf VirtualBox.tar > $CONFIG_DIR/$CONFIG_FILES; then
+    bzip2 -d -c VBoxNamePlaceholder.tar.bz2 > VBoxNamePlaceholder.tar
+    if ! tar -tf VBoxNamePlaceholder.tar > $CONFIG_DIR/$CONFIG_FILES; then
         rmdir $INSTALLATION_DIR 2> /dev/null
         rm -f $CONFIG_DIR/$CONFIG 2> /dev/null
         rm -f $CONFIG_DIR/$CONFIG_FILES 2> /dev/null
-        log 'Error running "bzip2 -d -c VirtualBox.tar.bz2" or "tar -tf VirtualBox.tar".'
-        abort "Error installing VirtualBox.  Installation aborted"
+        log 'Error running "bzip2 -d -c VBoxNamePlaceholder.tar.bz2" or "tar -tf VBoxNamePlaceholder.tar".'
+        abort "Error installing VBoxNamePlaceholder.  Installation aborted"
     fi
 
     # Create installation directory and install
-    if ! tar -xf VirtualBox.tar -C $INSTALLATION_DIR; then
+    if ! tar -xf VBoxNamePlaceholder.tar -C $INSTALLATION_DIR; then
         cwd=`pwd`
         cd $INSTALLATION_DIR
         rm -f `cat $CONFIG_DIR/$CONFIG_FILES` 2> /dev/null
         cd $pwd
         rmdir $INSTALLATION_DIR 2> /dev/null
         rm -f $CONFIG_DIR/$CONFIG 2> /dev/null
-        log 'Error running "tar -xf VirtualBox.tar -C '"$INSTALLATION_DIR"'".'
-        abort "Error installing VirtualBox.  Installation aborted"
+        log 'Error running "tar -xf VBoxNamePlaceholder.tar -C '"$INSTALLATION_DIR"'".'
+        abort "Error installing VBoxNamePlaceholder.  Installation aborted"
     fi
 
     cp uninstall.sh $INSTALLATION_DIR
@@ -292,8 +293,8 @@ if [ "$ACTION" = "install" ]; then
     #                 create symlinks for working around unsupported $ORIGIN/.. in VBoxC.so (setuid),
     #                 and finally make sure the directory is only writable by the user (paranoid).
     if [ -n "$HARDENED" ]; then
-        # Note! Update vboxdrv.sh if the VirtualBoxVM entry changes (bugref:10642).
-        test -e $INSTALLATION_DIR/VirtualBoxVM   && chmod 4511 $INSTALLATION_DIR/VirtualBoxVM
+        # Note! Update vboxdrv.sh if the VBoxNamePlaceholderVM entry changes (bugref:10642).
+        test -e $INSTALLATION_DIR/VBoxNamePlaceholderVM   && chmod 4511 $INSTALLATION_DIR/VBoxNamePlaceholderVM
         test -e $INSTALLATION_DIR/VBoxSDL        && chmod 4511 $INSTALLATION_DIR/VBoxSDL
         test -e $INSTALLATION_DIR/VBoxHeadless   && chmod 4511 $INSTALLATION_DIR/VBoxHeadless
         test -e $INSTALLATION_DIR/VBoxNetDHCP    && chmod 4511 $INSTALLATION_DIR/VBoxNetDHCP
@@ -318,9 +319,9 @@ if [ "$ACTION" = "install" ]; then
 
     # Write the configuration.  Needs to be done before the vboxdrv service is
     # started.
-    echo "# VirtualBox installation directory" > $CONFIG_DIR/$CONFIG
+    echo "# VBoxNamePlaceholder installation directory" > $CONFIG_DIR/$CONFIG
     echo "INSTALL_DIR='$INSTALLATION_DIR'" >> $CONFIG_DIR/$CONFIG
-    echo "# VirtualBox version" >> $CONFIG_DIR/$CONFIG
+    echo "# VBoxNamePlaceholder version" >> $CONFIG_DIR/$CONFIG
     echo "INSTALL_VER='$VERSION'" >> $CONFIG_DIR/$CONFIG
     echo "INSTALL_REV='$SVNREV'" >> $CONFIG_DIR/$CONFIG
     echo "# Build type and user name for logging purposes" >> $CONFIG_DIR/$CONFIG
@@ -331,8 +332,8 @@ if [ "$ACTION" = "install" ]; then
     groupadd -r -f $GROUPNAME 2> /dev/null
 
     # Create symlinks to start binaries
-    ln -sf $INSTALLATION_DIR/VBox.sh /usr/bin/VirtualBox
-    ln -sf $INSTALLATION_DIR/VBox.sh /usr/bin/VirtualBoxVM
+    ln -sf $INSTALLATION_DIR/VBox.sh /usr/bin/VBoxNamePlaceholder
+    ln -sf $INSTALLATION_DIR/VBox.sh /usr/bin/VBoxNamePlaceholderVM
     ln -sf $INSTALLATION_DIR/VBox.sh /usr/bin/VBoxManage
     ln -sf $INSTALLATION_DIR/VBox.sh /usr/bin/VBoxSDL
     ln -sf $INSTALLATION_DIR/VBox.sh /usr/bin/VBoxVRDP
@@ -360,20 +361,20 @@ if [ "$ACTION" = "install" ]; then
     fi
     # Unity and Nautilus seem to look here for their icons
     if [ -d /usr/share/pixmaps/ ]; then
-        ln -sf $INSTALLATION_DIR/icons/128x128/virtualbox.png /usr/share/pixmaps/virtualbox.png
+        ln -sf $INSTALLATION_DIR/icons/128x128/vboxnameplaceholder.png /usr/share/pixmaps/vboxnameplaceholder.png
     fi
     if [ -d /usr/share/applications/ ]; then
-        ln -sf $INSTALLATION_DIR/virtualbox.desktop /usr/share/applications/virtualbox.desktop
-        ln -sf $INSTALLATION_DIR/virtualboxvm.desktop /usr/share/applications/virtualboxvm.desktop
+        ln -sf $INSTALLATION_DIR/vboxnameplaceholder.desktop /usr/share/applications/vboxnameplaceholder.desktop
+        ln -sf $INSTALLATION_DIR/vboxnameplaceholdervm.desktop /usr/share/applications/vboxnameplaceholdervm.desktop
     fi
     if [ -d /usr/share/mime/packages/ ]; then
-        ln -sf $INSTALLATION_DIR/virtualbox.xml /usr/share/mime/packages/virtualbox.xml
+        ln -sf $INSTALLATION_DIR/vboxnameplaceholder.xml /usr/share/mime/packages/vboxnameplaceholder.xml
     fi
     ln -sf $INSTALLATION_DIR/src/vboxhost /usr/src/vboxhost-_VERSION_
 
     # Convenience symlinks. The creation fails if the FS is not case sensitive
-    ln -sf VirtualBox /usr/bin/virtualbox > /dev/null 2>&1
-    ln -sf VirtualBoxVM /usr/bin/virtualboxvm > /dev/null 2>&1
+    ln -sf VBoxNamePlaceholder /usr/bin/vboxnameplaceholder > /dev/null 2>&1
+    ln -sf VBoxNamePlaceholderVM /usr/bin/vboxnameplaceholdervm > /dev/null 2>&1
     ln -sf VBoxManage /usr/bin/vboxmanage > /dev/null 2>&1
     ln -sf VBoxSDL /usr/bin/vboxsdl > /dev/null 2>&1
     ln -sf VBoxHeadless /usr/bin/vboxheadless > /dev/null 2>&1
@@ -395,7 +396,7 @@ if [ "$ACTION" = "install" ]; then
             cd $i
             if [ -d /usr/share/icons/hicolor/$i ]; then
                 for j in *; do
-                    if expr "$j" : "virtualbox\..*" > /dev/null; then
+                    if expr "$j" : "vboxnameplaceholder\..*" > /dev/null; then
                         dst=apps
                     else
                         dst=mimetypes
@@ -437,14 +438,14 @@ if [ "$ACTION" = "install" ]; then
     "${INSTALLATION_DIR}/postinst-common.sh" ${START_SERVICES} >> "${LOG}"
 
     info ""
-    info "VirtualBox has been installed successfully."
+    info "VBoxNamePlaceholder has been installed successfully."
     info ""
-    info "You will find useful information about using VirtualBox in the user manual"
+    info "You will find useful information about using VBoxNamePlaceholder in the user manual"
     info "  $INSTALLATION_DIR/UserManual.pdf"
     info "and in the user FAQ"
-    info "  http://www.virtualbox.org/wiki/User_FAQ"
+    info "  https://www.urlcreate.todo/User_FAQ"
     info ""
-    info "We hope that you enjoy using VirtualBox."
+    info "We hope that you enjoy using VBoxNamePlaceholder."
     info ""
 
     # And do a final test as to whether the kernel modules were properly created

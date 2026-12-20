@@ -33,10 +33,10 @@ VBOX_WITH_VALIDATIONKIT    :=
 VBOX_WITH_ORIGIN           :=
 
 KBUILD_MSG_STYLE           := brief
-VBOX_PATH_APP_PRIVATE_ARCH := /usr/lib/virtualbox
+VBOX_PATH_APP_PRIVATE_ARCH := /usr/lib/vboxnameplaceholder
 VBOX_PATH_SHARED_LIBS      := $(VBOX_PATH_APP_PRIVATE_ARCH)
 VBOX_WITH_RUNPATH          := $(VBOX_PATH_APP_PRIVATE_ARCH)
-VBOX_PATH_APP_PRIVATE      := /usr/share/virtualbox
+VBOX_PATH_APP_PRIVATE      := /usr/share/vboxnameplaceholder
 VBOX_PATH_APP_DOCS          = $(VBOX_PATH_PACKAGE_DOCS)
 VBOX_WITH_VBOX_IMG         := 1
 

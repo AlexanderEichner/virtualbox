@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2012-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -27,7 +28,7 @@
 #
 
 # chkconfig: 345 35 65
-# description: VirtualBox autostart service
+# description: VBoxNamePlaceholder autostart service
 #
 ### BEGIN INIT INFO
 # Provides:       vboxautostart-service
@@ -35,7 +36,7 @@
 # Required-Stop:  vboxdrv
 # Default-Start:  2 3 4 5
 # Default-Stop:   0 1 6
-# Description:    VirtualBox autostart service
+# Description:    VBoxNamePlaceholder autostart service
 ### END INIT INFO
 
 PATH=$PATH:/bin:/sbin:/usr/sbin
@@ -47,14 +48,14 @@ SCRIPTNAME=vboxautostart-service.sh
 if [ -n "$INSTALL_DIR" ]; then
     binary="$INSTALL_DIR/VBoxAutostart"
 else
-    binary="/usr/lib/virtualbox/VBoxAutostart"
+    binary="/usr/lib/vboxnameplaceholder/VBoxAutostart"
 fi
 
 # silently exit if the package was uninstalled but not purged,
 # applies to Debian packages only (but shouldn't hurt elsewhere)
 [ ! -f /etc/debian_release -o -x $binary ] || exit 0
 
-[ -r /etc/default/virtualbox ] && . /etc/default/virtualbox
+[ -r /etc/default/vboxnameplaceholder ] && . /etc/default/vboxnameplaceholder
 
 # Preamble for Gentoo
 if [ "`which $0`" = "/sbin/rc" ]; then
@@ -126,9 +127,9 @@ valid_db_entry() {
 start() {
     [ -z "$VBOXAUTOSTART_DB" ] && exit 0
     [ -z "$VBOXAUTOSTART_CONFIG" ] && exit 0
-    begin_msg "Starting VirtualBox VMs configured for autostart" console;
+    begin_msg "Starting VBoxNamePlaceholder VMs configured for autostart" console;
     vboxdrvrunning || {
-        fail_msg "VirtualBox kernel module not loaded!"
+        fail_msg "VBoxNamePlaceholder kernel module not loaded!"
         exit 0
     }
     PARAMS="--background --start --config $VBOXAUTOSTART_CONFIG"

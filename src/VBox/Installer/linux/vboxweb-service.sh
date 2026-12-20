@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -27,7 +28,7 @@
 #
 
 # chkconfig: 345 35 65
-# description: VirtualBox web service API
+# description: VBoxNamePlaceholder web service API
 #
 ### BEGIN INIT INFO
 # Provides:       vboxweb-service
@@ -35,7 +36,7 @@
 # Required-Stop:  vboxdrv
 # Default-Start:  2 3 4 5
 # Default-Stop:   0 1 6
-# Description:    VirtualBox web service API
+# Description:    VBoxNamePlaceholder web service API
 # X-Required-Target-Start: network-online
 ### END INIT INFO
 
@@ -48,15 +49,15 @@ if [ -n "$INSTALL_DIR" ]; then
     binary="$INSTALL_DIR/vboxwebsrv"
     vboxmanage="$INSTALL_DIR/VBoxManage"
 else
-    binary="/usr/lib/virtualbox/vboxwebsrv"
-    vboxmanage="/usr/lib/virtualbox/VBoxManage"
+    binary="/usr/lib/vboxnameplaceholder/vboxwebsrv"
+    vboxmanage="/usr/lib/vboxnameplaceholder/VBoxManage"
 fi
 
 # silently exit if the package was uninstalled but not purged,
 # applies to Debian packages only (but shouldn't hurt elsewhere)
 [ ! -f /etc/debian_release -o -x $binary ] || exit 0
 
-[ -r /etc/default/virtualbox ] && . /etc/default/virtualbox
+[ -r /etc/default/vboxnameplaceholder ] && . /etc/default/vboxnameplaceholder
 
 PIDFILE="/var/run/${SCRIPTNAME}"
 
@@ -121,10 +122,10 @@ check_single_user() {
 start() {
     if ! test -f $PIDFILE; then
         [ -z "$VBOXWEB_USER" ] && exit 0
-        begin_msg "Starting VirtualBox web service" console;
+        begin_msg "Starting VBoxNamePlaceholder web service" console;
         check_single_user $VBOXWEB_USER
         vboxdrvrunning || {
-            fail_msg "VirtualBox kernel module not loaded!"
+            fail_msg "VBoxNamePlaceholder kernel module not loaded!"
             exit 0
         }
         PARAMS="--background"
@@ -167,10 +168,10 @@ start() {
         if [ -n "$PID" ]; then
             echo "$PID" > $PIDFILE
             RETVAL=0
-            succ_msg "VirtualBox web service started"
+            succ_msg "VBoxNamePlaceholder web service started"
         else
             RETVAL=1
-            fail_msg "VirtualBox web service failed to start"
+            fail_msg "VBoxNamePlaceholder web service failed to start"
         fi
     fi
     return $RETVAL
@@ -178,7 +179,7 @@ start() {
 
 stop() {
     if test -f $PIDFILE; then
-        begin_msg "Stopping VirtualBox web service" console;
+        begin_msg "Stopping VBoxNamePlaceholder web service" console;
         killproc $binary
         RETVAL=$?
 
@@ -190,9 +191,9 @@ stop() {
 
         if ! pidof $binary > /dev/null 2>&1; then
             rm -f $PIDFILE
-            succ_msg "VirtualBox web service stopped"
+            succ_msg "VBoxNamePlaceholder web service stopped"
         else
-            fail_msg "VirtualBox web service failed to stop"
+            fail_msg "VBoxNamePlaceholder web service failed to stop"
         fi
     fi
     return $RETVAL

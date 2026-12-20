@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -55,7 +56,7 @@
 #
 # Wine will not be required if STAGEDISO is set.
 
-verpkg   := VirtualBox-7.2
+verpkg   := VBoxNamePlaceholder-7.2
 vboxroot := $(shell while ! test -r configure && ! test "$$PWD" = "/"; do cd ..; done; pwd)
 instlin  := $(vboxroot)/src/VBox/Installer/linux
 pkgdir   := $(if $(PKGDIR),$(PKGDIR),$(shell cd $(vboxroot)/..; pwd))
@@ -143,7 +144,7 @@ svnver   := $(if $(NOSUBVER),,$(if $(svn_revision),-$(svn_revision),$(shell if \
 		svn info $(vboxroot)|sed -e "s/^Revision: \(.*\)/-\1/;t;d"; else \
 		date +"-%Y%m%d"; fi)))
 rpmver   := $(ver)$(subst -,_,$(svnver))$(VERSUFFIX)$(if $(HEADLESS),_headless,)$(if $(DEBUG),_dbg,)
-archdir  := $(bldbase)/VirtualBox-$(ver)
+archdir  := $(bldbase)/VBoxNamePlaceholder-$(ver)
 rpmname  := $(verpkg)-$(rpmver)_$(rpmrel)
 endif
 
@@ -232,11 +233,11 @@ clean:
 	rm -rf $(stagedir)
 	rm -rf $(builddir)
 	rm -rf $(bldbase)/wine.*
-	rm -rf $(bldbase)/VirtualBox-*
-	rm -f $(bldbase)/VirtualBox.tar $(bldbase)/VirtualBox.tar.bz2
+	rm -rf $(bldbase)/VBoxNamePlaceholder-*
+	rm -f $(bldbase)/VBoxNamePlaceholder.tar $(bldbase)/VBoxNamePlaceholder.tar.bz2
 	rm -f $(bldbase)/build-stamp $(bldbase)/configure-stamp
 	rm -f $(bldbase)/AutoConfig.kmk $(bldbase)/configure.log $(bldbase)/env.sh
-	rm -f $(bldbase)/VirtualBox.spec
+	rm -f $(bldbase)/VBoxNamePlaceholder.spec
 	if [ -d $(bldbase) ]; then rmdir $(bldbase); fi
 
 ifeq ($(VBOX_VERSION_MAJOR),)
@@ -245,8 +246,8 @@ binary: build $(verfile)
 
 else
 binary: build
-	rm -rf $(bldbase)/VirtualBox-*
-	tar -xf $(builddir)/bin/VirtualBox.tar -C $(bldbase)
+	rm -rf $(bldbase)/VBoxNamePlaceholder-*
+	tar -xf $(builddir)/bin/VBoxNamePlaceholder.tar -C $(bldbase)
 	sed \
 	    -e 's|%VER%|$(ver)|g' \
 	    -e 's|%NAME%|$(verpkg)|g' \
@@ -266,14 +267,14 @@ binary: build
 	    -e 's|%LIBVULKAN%|$(if $(findstring el,$(rpmrel)),vulkan-loader,%LIBVULKAN%)|g' \
 	    -e 's|%LIBVULKAN%|$(if $(findstring fedora,$(rpmrel)),vulkan-loader,%LIBVULKAN%)|g' \
 	    -e 's|%LIBVULKAN%|$(if $(filter openSUSE153,$(rpmrel)),libvulkan1,)|g' \
-	    $(instlin)/rpm/VirtualBox.tmpl.spec > $(archdir)/VirtualBox.spec
-	mv $(bldbase)/VirtualBox-$(ver) $(bldbase)/$(rpmname)
+	    $(instlin)/rpm/VBoxNamePlaceholder.tmpl.spec > $(archdir)/VBoxNamePlaceholder.spec
+	mv $(bldbase)/VBoxNamePlaceholder-$(ver) $(bldbase)/$(rpmname)
 	cp $(vboxroot)/tools/linux.$(chrarch)/bin/chrpath $(bldbase)/$(rpmname) || true
-	tar -cf $(bldbase)/VirtualBox.tar -C $(bldbase) $(rpmname)
-	rm -f $(stagedir)/RPMS/*/VirtualBox*rpm
+	tar -cf $(bldbase)/VBoxNamePlaceholder.tar -C $(bldbase) $(rpmname)
+	rm -f $(stagedir)/RPMS/*/VBoxNamePlaceholder*rpm
 	rm -f $(stagedir)/SPECS/*
 	mkdir -p $(stagedir)/BUILD $(stagedir)/RPMS/i386 $(stagedir)/RPMS/x86_64 $(stagedir)/SOURCES $(stagedir)/SPECS $(stagedir)/SRPMS
-	(cd $(bldbase); rpmbuild --define '_topdir $(stagedir)' -tb --clean VirtualBox.tar)
+	(cd $(bldbase); rpmbuild --define '_topdir $(stagedir)' -tb --clean VBoxNamePlaceholder.tar)
 	mv $(stagedir)/RPMS/*/$(verpkg)-debug* $(pkgdir) || true
 	file=`find $(stagedir)/RPMS -name $(verpkg)*rpm -print`; \
 	    mv $$file $(pkgdir)

@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2009-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -35,8 +36,8 @@ if [ -z "$ro_LOG_FILE" ]; then
 fi
 
 if [ -z "VBOX_NO_UNINSTALL_MESSAGE" ]; then
-    info "Uninstalling VirtualBox"
-    log "Uninstalling VirtualBox"
+    info "Uninstalling VBoxNamePlaceholder"
+    log "Uninstalling VBoxNamePlaceholder"
     log ""
 fi
 
@@ -55,8 +56,8 @@ fi
 
 # Remove previous installation
 if [ "$PREV_INSTALLATION" = "" ]; then
-    log "Unable to find a VirtualBox installation, giving up."
-    abort "Couldn't find a VirtualBox installation to uninstall."
+    log "Unable to find a VBoxNamePlaceholder installation, giving up."
+    abort "Couldn't find a VBoxNamePlaceholder installation to uninstall."
 fi
 
 # Do pre-removal common to all installer types, currently service script
@@ -74,8 +75,8 @@ fi
 
 # Remove symlinks
 rm -f \
-  /usr/bin/VirtualBox \
-  /usr/bin/VirtualBoxVM \
+  /usr/bin/VBoxNamePlaceholder \
+  /usr/bin/VBoxNamePlaceholderVM \
   /usr/bin/VBoxManage \
   /usr/bin/VBoxSDL \
   /usr/bin/VBoxVRDP \
@@ -93,15 +94,15 @@ rm -f \
   /usr/bin/VBoxAddIF \
   /usr/bin/VBoxDeleteIf \
   /usr/bin/VBoxTunctl \
-  /usr/bin/virtualbox \
-  /usr/bin/virtualboxvm \
+  /usr/bin/vboxnameplaceholder \
+  /usr/bin/vboxnameplaceholdervm \
   /usr/share/pixmaps/VBox.png \
-  /usr/share/pixmaps/virtualbox.png \
-  /usr/share/applications/virtualbox.desktop \
-  /usr/share/applications/virtualboxvm.desktop \
-  /usr/share/mime/packages/virtualbox.xml \
+  /usr/share/pixmaps/vboxnameplaceholder.png \
+  /usr/share/applications/vboxnameplaceholder.desktop \
+  /usr/share/applications/vboxnameplaceholdervm.desktop \
+  /usr/share/mime/packages/vboxnameplaceholder.xml \
   /usr/bin/rdesktop-vrdp \
-  /usr/bin/virtualbox \
+  /usr/bin/vboxnameplaceholder \
   /usr/bin/vboxmanage \
   /usr/bin/vboxsdl \
   /usr/bin/vboxheadless \
@@ -162,6 +163,6 @@ update-mime-database /usr/share/mime >/dev/null 2>&1
 
 if [ -z "$VBOX_NO_UNINSTALL_MESSAGE" ]; then
     [ -n "$INSTALL_REV" ] && INSTALL_REV=" r$INSTALL_REV"
-    info "VirtualBox $INSTALL_VER$INSTALL_REV has been removed successfully."
-    log "Successfully $INSTALL_VER$INSTALL_REV removed VirtualBox."
+    info "VBoxNamePlaceholder $INSTALL_VER$INSTALL_REV has been removed successfully."
+    log "Successfully $INSTALL_VER$INSTALL_REV removed VBoxNamePlaceholder."
 fi

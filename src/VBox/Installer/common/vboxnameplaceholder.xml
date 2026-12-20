@@ -1,58 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
-   <mime-type type="application/x-virtualbox-vbox">
-      <comment>VirtualBox Machine Definition</comment>
-      <comment xml:lang="en">VirtualBox Machine Definition</comment>
+   <mime-type type="application/x-vboxnameplaceholder-vbox">
+      <comment>VBoxNamePlaceholder Machine Definition</comment>
+      <comment xml:lang="en">VBoxNamePlaceholder Machine Definition</comment>
       <glob pattern="*.vbox"/>
-      <icon name="virtualbox-vbox"/>
+      <icon name="vboxnameplaceholder-vbox"/>
    </mime-type>
 
-   <mime-type type="application/x-virtualbox-vbox-extpack">
-      <comment>VirtualBox Extension Pack</comment>
-      <comment xml:lang="en">VirtualBox Extension Pack</comment>
+   <mime-type type="application/x-vboxnameplaceholder-vbox-extpack">
+      <comment>VBoxNamePlaceholder Extension Pack</comment>
+      <comment xml:lang="en">VBoxNamePlaceholder Extension Pack</comment>
       <glob pattern="*.vbox-extpack"/>
-      <icon name="virtualbox-vbox-extpack"/>
+      <icon name="vboxnameplaceholder-vbox-extpack"/>
    </mime-type>
 
-   <mime-type type="application/x-virtualbox-ovf">
+   <mime-type type="application/x-vboxnameplaceholder-ovf">
       <comment>Open Virtualization Format</comment>
       <comment xml:lang="en">Open Virtualization Format</comment>
       <glob pattern="*.ovf"/>
-      <icon name="virtualbox-ovf"/>
+      <icon name="vboxnameplaceholder-ovf"/>
    </mime-type>
 
-   <mime-type type="application/x-virtualbox-ova">
+   <mime-type type="application/x-vboxnameplaceholder-ova">
       <comment>Open Virtualization Format Archive</comment>
       <comment xml:lang="en">Open Virtualization Format Archive</comment>
       <glob pattern="*.ova"/>
-      <icon name="virtualbox-ova"/>
+      <icon name="vboxnameplaceholder-ova"/>
    </mime-type>
 
-   <mime-type type="application/x-virtualbox-vdi">
+   <mime-type type="application/x-vboxnameplaceholder-vdi">
       <comment>Virtual Disk Image</comment>
       <comment xml:lang="en">Virtual Disk Image</comment>
       <glob pattern="*.vdi"/>
-      <icon name="virtualbox-vdi"/>
+      <icon name="vboxnameplaceholder-vdi"/>
    </mime-type>
 
-   <mime-type type="application/x-virtualbox-vmdk">
+   <mime-type type="application/x-vboxnameplaceholder-vmdk">
       <comment>Virtual Machine Disk Format</comment>
       <comment xml:lang="en">Virtual Machine Disk Format</comment>
       <glob pattern="*.vmdk"/>
-      <icon name="virtualbox-vmdk"/>
+      <icon name="vboxnameplaceholder-vmdk"/>
    </mime-type>
 
-   <mime-type type="application/x-virtualbox-vhd">
+   <mime-type type="application/x-vboxnameplaceholder-vhd">
       <comment>Virtual Hard Disk</comment>
       <comment xml:lang="en">Virtual Hard Disk</comment>
       <glob pattern="*.vhd"/>
-      <icon name="virtualbox-vhd"/>
+      <icon name="vboxnameplaceholder-vhd"/>
    </mime-type>
 
-   <mime-type type="application/x-virtualbox-hdd">
+   <mime-type type="application/x-vboxnameplaceholder-hdd">
       <comment>Virtual Hard Disk</comment>
       <comment xml:lang="en">Virtual Hard Disk</comment>
       <glob pattern="*.hdd"/>
-      <icon name="virtualbox-hdd"/>
+      <icon name="vboxnameplaceholder-hdd"/>
    </mime-type>
 </mime-info>

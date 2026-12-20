@@ -1,7 +1,7 @@
-Source: virtualbox-7.2
+Source: vboxnameplaceholder-7.2
 Section: contrib/misc
 Priority: optional
-Maintainer: Oracle Corporation <info@virtualbox.org>
+Maintainer: VBoxNamePlaceHolderTeam <info@urlcreate.todo>
 Standards-Version: 3.2.1
 Build-Depends: debhelper (>= 5), libz-dev, libssl-dev,
   libsdl1.2-dev, uuid-dev, libxcursor-dev,
@@ -14,7 +14,7 @@ Build-Depends: debhelper (>= 5), libz-dev, libssl-dev,
   libvulkan-dev
 XS-Python-Version: >= 2.4
 
-Package: virtualbox-7.2
+Package: vboxnameplaceholder-7.2
 Architecture: i386 amd64
 Pre-Depends: debconf (>= 1.1) | debconf-2.0
 Depends: debconf (>= 0.5) | debconf-2.0, psmisc, adduser, libvulkan1,
@@ -23,33 +23,33 @@ Depends: debconf (>= 0.5) | debconf-2.0, psmisc, adduser, libvulkan1,
 # Do not add python dependencies to the package, because otherwise the user
 # will always get a complete python install (and currently it is often a
 # python2 install which some users really don't want). Leave the decision
-# to users who actually want the VirtualBox API binding for Python.
+# to users who actually want the VBoxNamePlaceholder API binding for Python.
 #  ${python:Depends}
 Recommends: ${alsa}, ${pulse}, ${sdlttf}, kmod | kldutils | module-init-tools,
   linux-headers-generic | linux-headers-generic-pae | linux-headers-686-pae | linux-headers-amd64 | linux-headers-2.6-686 | linux-headers-2.6-amd64 | linux-headers,
   linux-image, gcc, make | build-essential | dpkg-dev, binutils,
   pdf-viewer, libgl1
-Provides: virtualbox
-Replaces: virtualbox
-Conflicts: virtualbox, virtualbox-dkms, virtualbox-ose, virtualbox-qt, virtualbox-guest-additions-iso
-Description: Oracle VirtualBox
- VirtualBox is a powerful PC virtualization solution allowing you to run a
+Provides: vboxnameplaceholder
+Replaces: vboxnameplaceholder
+Conflicts: vboxnameplaceholder, vboxnameplaceholder-dkms, vboxnameplaceholder-ose, vboxnameplaceholder-qt, vboxnameplaceholder-guest-additions-iso
+Description: VBoxNamePlaceholder
+ VBoxNamePlaceholder is a powerful PC virtualization solution allowing you to run a
  wide range of PC operating systems on your Linux system. This includes
- Windows, Linux, FreeBSD, DOS, OpenBSD and others. VirtualBox comes with a broad
+ Windows, Linux, FreeBSD, DOS, OpenBSD and others. VBoxNamePlaceholder comes with a broad
  feature set and excellent performance, making it the premier virtualization
  software solution on the market.
 XB-Python-Version: ${python:Versions}
 
-Package: virtualbox-7.2-dbg
+Package: vboxnameplaceholder-7.2-dbg
 Architecture: i386 amd64
-Depends: virtualbox-7.2 (= ${binary:Version})
-Provides: virtualbox-dbg
-Replaces: virtualbox-dbg
-Conflicts: virtualbox-dbg, virtualbox-ose-dbg, virtualbox-qt-dbg
-Description: Oracle VirtualBox debugging symbols
- VirtualBox is a powerful PC virtualization solution allowing you to run a
+Depends: vboxnameplaceholder-7.2 (= ${binary:Version})
+Provides: vboxnameplaceholder-dbg
+Replaces: vboxnameplaceholder-dbg
+Conflicts: vboxnameplaceholder-dbg, vboxnameplaceholder-ose-dbg, vboxnameplaceholder-qt-dbg
+Description: VBoxNamePlaceholder debugging symbols
+ VBoxNamePlaceholder is a powerful PC virtualization solution allowing you to run a
  wide range of PC operating systems on your Linux system. This includes
- Windows, Linux, FreeBSD, DOS, OpenBSD and others. VirtualBox comes with a broad
+ Windows, Linux, FreeBSD, DOS, OpenBSD and others. VBoxNamePlaceholder comes with a broad
  feature set and excellent performance, making it the premier virtualization
  software solution on the market.
  .

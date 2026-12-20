@@ -4,6 +4,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -25,7 +26,7 @@
 #
 
 # chkconfig: 345 20 80
-# description: VirtualBox Linux kernel module
+# description: VBoxNamePlaceholder Linux kernel module
 #
 ### BEGIN INIT INFO
 # Provides:       vboxdrv
@@ -33,7 +34,7 @@
 # Required-Stop:
 # Default-Start:  2 3 4 5
 # Default-Stop:   0 1 6
-# Short-Description: VirtualBox Linux kernel module
+# Short-Description: VBoxNamePlaceholder Linux kernel module
 ### END INIT INFO
 
 ## @todo This file duplicates a lot of script with vboxadd.sh.  When making
@@ -71,12 +72,12 @@ export VBOX_KBUILD_TYPE
 export USERNAME
 export USER=$USERNAME
 
-if test -n "${INSTALL_DIR}" && test -x "${INSTALL_DIR}/VirtualBox"; then
+if test -n "${INSTALL_DIR}" && test -x "${INSTALL_DIR}/VBoxNamePlaceholder"; then
     MODULE_SRC="${INSTALL_DIR}/src/vboxhost"
-elif test -x /usr/lib/virtualbox/VirtualBox; then
-    INSTALL_DIR=/usr/lib/virtualbox
-    MODULE_SRC="/usr/share/virtualbox/src/vboxhost"
-elif test -x "${SCRIPT_DIR}/VirtualBox"; then
+elif test -x /usr/lib/vboxnameplaceholder/VBoxNamePlaceholder; then
+    INSTALL_DIR=/usr/lib/vboxnameplaceholder
+    MODULE_SRC="/usr/share/vboxnameplaceholder/src/vboxhost"
+elif test -x "${SCRIPT_DIR}/VBoxNamePlaceholder"; then
     # Executing from the build directory
     INSTALL_DIR="${SCRIPT_DIR}"
     MODULE_SRC="${INSTALL_DIR}/src"
@@ -88,9 +89,9 @@ fi
 VBOXMANAGE="${INSTALL_DIR}/VBoxManage"
 BUILDINTMP="${MODULE_SRC}/build_in_tmp"
 
-# If the VirtualBoxVM file has the set-uid bit set or if it doesn't exist, setup vboxdrv
+# If the VBoxNamePlaceholderVM file has the set-uid bit set or if it doesn't exist, setup vboxdrv
 # in hardened mode.  Otherwise, do the developer mode using vboxusers for access control.
-if test -u "${INSTALL_DIR}/VirtualBoxVM" || test '!' -e "${INSTALL_DIR}/VirtualBoxVM"; then
+if test -u "${INSTALL_DIR}/VBoxNamePlaceholderVM" || test '!' -e "${INSTALL_DIR}/VBoxNamePlaceholderVM"; then
     GROUP=root
     DEVICE_MODE=0600
 else
@@ -152,7 +153,7 @@ if type update-secureboot-policy >/dev/null 2>&1; then
         HAVE_UPDATE_SECUREBOOT_POLICY_TOOL=true
 fi
 
-[ -r /etc/default/virtualbox ] && . /etc/default/virtualbox
+[ -r /etc/default/vboxnameplaceholder ] && . /etc/default/vboxnameplaceholder
 
 # Preamble for Gentoo
 if [ "`which $0`" = "/sbin/rc" ]; then
@@ -201,11 +202,11 @@ module_build_log()
         >> "${LOG}"
 }
 
-# Detect VirtualBox version info or report error.
+# Detect VBoxNamePlaceholder version info or report error.
 VBOX_VERSION="`"$VBOXMANAGE" -v | cut -d r -f1`"
-[ -n "$VBOX_VERSION" ] || failure 'Cannot detect VirtualBox version number'
+[ -n "$VBOX_VERSION" ] || failure 'Cannot detect VBoxNamePlaceholder version number'
 VBOX_REVISION="r`"$VBOXMANAGE" -v | cut -d r -f2`"
-[ "$VBOX_REVISION" != "r" ] || failure 'Cannot detect VirtualBox revision number'
+[ "$VBOX_REVISION" != "r" ] || failure 'Cannot detect VBoxNamePlaceholder revision number'
 
 ## Output the vboxdrv part of our udev rule.  This is redirected to the right file.
 udev_write_vboxdrv() {
@@ -234,7 +235,7 @@ udev_write_usb() {
 generate_udev_rule() {
     VBOXDRV_GRP="$1"      # The group owning the vboxdrv device
     VBOXDRV_MODE="$2"     # The access mode for the vboxdrv device
-    INSTALLATION_DIR="$3" # The directory VirtualBox is installed in
+    INSTALLATION_DIR="$3" # The directory VBoxNamePlaceholder is installed in
     USB_GROUP="$4"        # The group that has permission to access USB devices
     NO_INSTALL="$5"       # Set this to "1" to remove but not re-install rules
 
@@ -246,11 +247,11 @@ generate_udev_rule() {
 }
 
 ## Install udev rule (disable with INSTALL_NO_UDEV=1 in
-## /etc/default/virtualbox).
+## /etc/default/vboxnameplaceholder).
 install_udev() {
     VBOXDRV_GRP="$1"      # The group owning the vboxdrv device
     VBOXDRV_MODE="$2"     # The access mode for the vboxdrv device
-    INSTALLATION_DIR="$3" # The directory VirtualBox is installed in
+    INSTALLATION_DIR="$3" # The directory VBoxNamePlaceholder is installed in
     USB_GROUP="$4"        # The group that has permission to access USB devices
     NO_INSTALL="$5"       # Set this to "1" to remove but not re-install rules
 
@@ -284,13 +285,13 @@ sysfs_usb_devices="/sys/bus/usb/devices/*"
 setup_usb() {
     VBOXDRV_GRP="$1"      # The group that should own /dev/vboxdrv
     VBOXDRV_MODE="$2"     # The mode to be used for /dev/vboxdrv
-    INSTALLATION_DIR="$3" # The directory VirtualBox is installed in
+    INSTALLATION_DIR="$3" # The directory VBoxNamePlaceholder is installed in
     USB_GROUP="$4"        # The group that should own the /dev/vboxusb device
                           # nodes unless INSTALL_NO_GROUP=1 in
-                          # /etc/default/virtualbox.  Optional.
+                          # /etc/default/vboxnameplaceholder.  Optional.
     usb_createnode="$INSTALLATION_DIR/VBoxCreateUSBNode.sh"
     # install udev rule (disable with INSTALL_NO_UDEV=1 in
-    # /etc/default/virtualbox)
+    # /etc/default/vboxnameplaceholder)
     if [ "$INSTALL_NO_GROUP" != "1" ]; then
         usb_group=$USB_GROUP
         vboxdrv_group=$VBOXDRV_GRP
@@ -476,7 +477,7 @@ module_signed()
 }
 
 # Returns "1" if externally built module is available in the system and its
-# version and revision number do match to current VirtualBox installation.
+# version and revision number do match to current VBoxNamePlaceholder installation.
 # Or empty string otherwise.
 module_available()
 {
@@ -486,7 +487,7 @@ module_available()
     [ "$VBOX_VERSION" = "$(module_version "$mod")" ] || return
     [ "$VBOX_REVISION" = "$(module_revision "$mod")" ] || return
 
-    # Check if module belongs to VirtualBox installation.
+    # Check if module belongs to VBoxNamePlaceholder installation.
     #
     # We have a convention that only modules from /lib/modules/*/misc
     # belong to us. Modules from other locations are treated as
@@ -525,15 +526,15 @@ setup_complete()
 
 start()
 {
-    begin_msg "Starting VirtualBox services" console
+    begin_msg "Starting VBoxNamePlaceholder services" console
     if [ -d /proc/xen ]; then
-        failure "Running VirtualBox in a Xen environment is not supported"
+        failure "Running VBoxNamePlaceholder in a Xen environment is not supported"
     fi
     if test "$(kernel_requires_module_signature)" = "1" && test -z "$DEB_KEY_ENROLLED"; then
         if test -n "$HAVE_DEB_KEY"; then
             begin_msg "You must re-start your system to finish Debian secure boot set-up." console
         else
-            begin_msg "You must sign these kernel modules before using VirtualBox:
+            begin_msg "You must sign these kernel modules before using VBoxNamePlaceholder:
   $MODULE_LIST
 See the documentation for your Linux distribution." console
         fi
@@ -565,7 +566,7 @@ See the documentation for your Linux distribution." console
         fi
         if [ -z "$MAJOR" ]; then
             rmmod vboxdrv 2>/dev/null
-            failure "Cannot locate the VirtualBox device"
+            failure "Cannot locate the VBoxNamePlaceholder device"
         fi
         if ! mknod -m 0660 $DEVICE c $MAJOR $MINOR 2>/dev/null; then
             rmmod vboxdrv 2>/dev/null
@@ -597,12 +598,12 @@ See the documentation for your Linux distribution." console
     fi
     # Remove any kernel modules left over from previously installed kernels.
     cleanup only_old
-    succ_msg "VirtualBox services started"
+    succ_msg "VBoxNamePlaceholder services started"
 }
 
 stop()
 {
-    begin_msg "Stopping VirtualBox services" console
+    begin_msg "Stopping VBoxNamePlaceholder services" console
 
     if running vboxpci; then
         if ! rmmod vboxpci 2>/dev/null; then
@@ -627,10 +628,10 @@ stop()
             failure "Cannot unlink $DEVICE"
         fi
     fi
-    succ_msg "VirtualBox services stopped"
+    succ_msg "VBoxNamePlaceholder services stopped"
 }
 
-# enter the following variables in /etc/default/virtualbox:
+# enter the following variables in /etc/default/vboxnameplaceholder:
 #   SHUTDOWN_USERS="foo bar"
 #     check for running VMs of user foo and user bar
 #   SHUTDOWN=poweroff
@@ -709,8 +710,8 @@ cleanup()
 # setup_script
 setup()
 {
-    begin_msg "Building VirtualBox kernel modules" console
-    log "Building the main VirtualBox module."
+    begin_msg "Building VBoxNamePlaceholder kernel modules" console
+    log "Building the main VBoxNamePlaceholder module."
 
     # Detect if kernel was built with clang.
     unset LLVM
@@ -765,11 +766,11 @@ setup()
     rm -f /etc/vbox/module_not_compiled
     depmod -a
     sync
-    succ_msg "VirtualBox kernel modules built"
+    succ_msg "VBoxNamePlaceholder kernel modules built"
 
     # Sign kernel modules if kernel configuration requires it.
     if test "$(kernel_requires_module_signature)" = "1"; then
-        begin_msg "Signing VirtualBox kernel modules" console
+        begin_msg "Signing VBoxNamePlaceholder kernel modules" console
 
         # Generate new signing key if needed.
         [ -n "$HAVE_UPDATE_SECUREBOOT_POLICY_TOOL" ] && SHIM_NOTRIGGER=y update-secureboot-policy --new-key
@@ -843,7 +844,7 @@ dmnstatus()
         if running vboxpci; then
             str="$str, vboxpci"
         fi
-        echo "VirtualBox kernel modules ($str) are loaded."
+        echo "VBoxNamePlaceholder kernel modules ($str) are loaded."
         for i in $SHUTDOWN_USERS; do
             # don't create the ipcd directory with wrong permissions!
             if [ -d /tmp/.vbox-$i-ipc ]; then
@@ -858,7 +859,7 @@ dmnstatus()
             fi
         done
     else
-        echo "VirtualBox kernel module is not loaded."
+        echo "VBoxNamePlaceholder kernel module is not loaded."
     fi
 }
 

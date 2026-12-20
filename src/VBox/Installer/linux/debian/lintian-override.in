@@ -1,29 +1,29 @@
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxRT.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxDD.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxDD2.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxDDU.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxKeyboard.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxSettings.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxVMM.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxVMMArm.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxXPCOM.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxXPCOMC.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxSharedFolders.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxSharedClipboard.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxGuestPropSvc.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxGuestControlSvc.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxHostChannel.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxDragAndDropSvc.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxNetDHCP.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxNetNAT.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxAuth.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/components/VBoxSVCM.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/components/VBoxC.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxHeadless.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxPython.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxSDL.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VirtualBox.so
-%VERPKG%: shlib-with-non-pic-code usr/lib/virtualbox/VBoxDbg.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxRT.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxDD.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxDD2.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxDDU.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxKeyboard.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxSettings.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxVMM.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxVMMArm.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxXPCOM.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxXPCOMC.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxSharedFolders.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxSharedClipboard.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxGuestPropSvc.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxGuestControlSvc.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxHostChannel.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxDragAndDropSvc.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxNetDHCP.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxNetNAT.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxAuth.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/components/VBoxSVCM.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/components/VBoxC.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxHeadless.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxPython.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxSDL.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxNamePlaceholder.so
+%VERPKG%: shlib-with-non-pic-code usr/lib/vboxnameplaceholder/VBoxDbg.so
 %VERPKG%: binary-without-manpage usr/bin/VBox
 %VERPKG%: binary-without-manpage usr/bin/VBoxAudioTest
 %VERPKG%: binary-without-manpage usr/bin/VBoxBalloonCtrl
@@ -31,8 +31,8 @@
 %VERPKG%: binary-without-manpage usr/bin/VBoxHeadless
 %VERPKG%: binary-without-manpage usr/bin/VBoxManage
 %VERPKG%: binary-without-manpage usr/bin/VBoxSDL
-%VERPKG%: binary-without-manpage usr/bin/VirtualBox
-%VERPKG%: binary-without-manpage usr/bin/VirtualBoxVM
+%VERPKG%: binary-without-manpage usr/bin/VBoxNamePlaceholder
+%VERPKG%: binary-without-manpage usr/bin/VBoxNamePlaceholderVM
 %VERPKG%: binary-without-manpage usr/bin/vboxaudiotest
 %VERPKG%: binary-without-manpage usr/bin/vboxballoonctrl
 %VERPKG%: binary-without-manpage usr/bin/vboxdtrace
@@ -40,64 +40,64 @@
 %VERPKG%: binary-without-manpage usr/bin/vboxmanage
 %VERPKG%: binary-without-manpage usr/bin/vboxsdl
 %VERPKG%: binary-without-manpage usr/bin/vboxwebsrv
-%VERPKG%: binary-without-manpage usr/bin/virtualbox
-%VERPKG%: binary-without-manpage usr/bin/virtualboxvm
-%VERPKG%: unstripped-binary-or-object usr/lib/virtualbox/VBoxDDRC.rc
-%VERPKG%: unstripped-binary-or-object usr/lib/virtualbox/VBoxDDR0.r0
-%VERPKG%: unstripped-binary-or-object usr/lib/virtualbox/VMMRC.rc
-%VERPKG%: unstripped-binary-or-object usr/lib/virtualbox/VMMR0.r0
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxRT.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxDD.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxDD2.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxDDU.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxKeyboard.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxSettings.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxVMM.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxVMMArm.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxXPCOM.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxSharedFolders.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxSharedClipboard.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxGuestPropSvc.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxGuestControlSvc.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxHostChannel.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxDragAndDropSvc.so
-%VERPKG%: no-shlibs-control-file usr/lib/virtualbox/VBoxAuth.so
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxAudioTest /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxDD.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxDD2.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxDDU.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxDbg.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxDTrace /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxGuestPropSvc.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxGuestControlSvc.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxHostChannel.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxHeadless /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxHeadless.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxKeyboard.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxManage /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxPython.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxRT.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxSDL /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxSDL.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxSVC /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxSettings.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxSharedClipboard.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxSharedFolders.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxDragAndDropSvc.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxVMM.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxVMMArm.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxXPCOM.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxXPCOMIPCD /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxAuth.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VirtualBox /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VirtualBoxVM /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VirtualBox.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxExtPackHelperApp /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/components/VBoxC.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/components/VBoxSVCM.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/components/VBoxXPCOMIPCC.so /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/VBoxBalloonCtrl /usr/lib/virtualbox
-%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/virtualbox/vboxwebsrv /usr/lib/virtualbox
+%VERPKG%: binary-without-manpage usr/bin/vboxnameplaceholder
+%VERPKG%: binary-without-manpage usr/bin/vboxnameplaceholdervm
+%VERPKG%: unstripped-binary-or-object usr/lib/vboxnameplaceholder/VBoxDDRC.rc
+%VERPKG%: unstripped-binary-or-object usr/lib/vboxnameplaceholder/VBoxDDR0.r0
+%VERPKG%: unstripped-binary-or-object usr/lib/vboxnameplaceholder/VMMRC.rc
+%VERPKG%: unstripped-binary-or-object usr/lib/vboxnameplaceholder/VMMR0.r0
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxRT.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxDD.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxDD2.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxDDU.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxKeyboard.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxSettings.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxVMM.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxVMMArm.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxXPCOM.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxSharedFolders.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxSharedClipboard.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxGuestPropSvc.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxGuestControlSvc.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxHostChannel.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxDragAndDropSvc.so
+%VERPKG%: no-shlibs-control-file usr/lib/vboxnameplaceholder/VBoxAuth.so
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxAudioTest /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxDD.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxDD2.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxDDU.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxDbg.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxDTrace /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxGuestPropSvc.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxGuestControlSvc.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxHostChannel.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxHeadless /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxHeadless.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxKeyboard.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxManage /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxPython.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxRT.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxSDL /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxSDL.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxSVC /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxSettings.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxSharedClipboard.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxSharedFolders.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxDragAndDropSvc.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxVMM.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxVMMArm.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxXPCOM.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxXPCOMIPCD /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxAuth.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxNamePlaceholder /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxNamePlaceholderVM /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxNamePlaceholder.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxExtPackHelperApp /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/components/VBoxC.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/components/VBoxSVCM.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/components/VBoxXPCOMIPCC.so /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/VBoxBalloonCtrl /usr/lib/vboxnameplaceholder
+%VERPKG%: binary-or-shlib-defines-rpath ./usr/lib/vboxnameplaceholder/vboxwebsrv /usr/lib/vboxnameplaceholder
 %VERPKG%: postrm-contains-additional-updaterc.d-calls /etc/init.d/vboxnet
-%VERPKG%: package-contains-empty-directory usr/lib/virtualbox/ExtensionPacks/
+%VERPKG%: package-contains-empty-directory usr/lib/vboxnameplaceholder/ExtensionPacks/
 

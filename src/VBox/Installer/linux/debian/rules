@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -62,8 +63,8 @@
 #
 # Wine will not be required if STAGEDISO is set.
 
-package  := virtualbox
-verpkg   := virtualbox-7.2
+package  := vboxnameplaceholder
+verpkg   := vboxnameplaceholder-7.2
 vboxroot := $(shell while ! test -r configure && ! test "$$PWD" = "/"; do cd ..; done; pwd)
 debroot  := $(vboxroot)/src/VBox/Installer/linux
 instlin  := $(vboxroot)/src/VBox/Installer/linux
@@ -120,7 +121,7 @@ svnver   := $(if $(NOSUBVER),,$(if $(svn_revision),-$(svn_revision),$(shell if \
 		svn info $(vboxroot)|sed -e "s/^Revision: \(.*\)/-\1/;t;d"; else \
 		date +"-%Y%m%d"; fi)))
 debver   := $(subst _ALPHA,~alpha,$(subst _BETA,~beta,$(subst _RC,~rc,$(subst _OSE,~ose,$(ver)))))$(svnver)$(VERSUFFIX)$(if $(HEADLESS),~headless,)$(if $(DEBUG),~dbg,)
-archdir  := $(prefix)/opt/VirtualBox-$(ver)
+archdir  := $(prefix)/opt/VBoxNamePlaceholder-$(ver)
  endif
 
 
@@ -212,9 +213,9 @@ clean:
 	rm -rf $(builddir)
 	rm -rf $(moddir)
 	rm -rf $(bldbase)/wine.*
-	rm -rf $(bldbase)/VirtualBox-*
-	rm -f $(bldbase)/VirtualBox.tar $(bldbase)/VirtualBox.tar.bz2
-	rm -f $(bldbase)/virtualbox-*.substvars $(bldbase)/virtualbox*.debhelper
+	rm -rf $(bldbase)/VBoxNamePlaceholder-*
+	rm -f $(bldbase)/VBoxNamePlaceholder.tar $(bldbase)/VBoxNamePlaceholder.tar.bz2
+	rm -f $(bldbase)/vboxnameplaceholder-*.substvars $(bldbase)/vboxnameplaceholder*.debhelper
 	rm -f $(bldbase)/$(verpkg).mime $(bldbase)/$(verpkg).sharedmimeinfo
 	rm -f $(bldbase)/modules-stamp $(bldbase)/build-stamp $(bldbase)/configure-stamp
 	rm -f $(bldbase)/AutoConfig.kmk $(bldbase)/configure.log $(bldbase)/env.sh
@@ -232,24 +233,24 @@ binary: build $(if $(NOMODS),,$(bldbase)/modules-stamp)
 	dh_testroot
 	dh_prep
 	dh_installdirs
-	tar -xC $(prefix)/opt -f $(builddir)/bin/VirtualBox.tar
+	tar -xC $(prefix)/opt -f $(builddir)/bin/VBoxNamePlaceholder.tar
 	install -d -g 0 -o 0 $(prefix)/usr/share/applications
 	install -d -g 0 -o 0 $(prefix)/usr/lib
 	install -d -g 0 -o 0 $(prefix)/usr/bin
 	install -d -g 0 -o 0 $(prefix)/usr/share/$(package)
 	mv $(archdir)/UnattendedTemplates $(prefix)/usr/share/$(package)/
 	install -d -g 0 -o 0 $(prefix)/usr/share/doc/$(verpkg)
-	$(if $(NOQT),,mv $(archdir)/virtualbox.desktop \
-	   $(prefix)/usr/share/applications/virtualbox.desktop)
-	$(if $(NOQT),,mv $(archdir)/virtualboxvm.desktop \
-	   $(prefix)/usr/share/applications/virtualboxvm.desktop)
+	$(if $(NOQT),,mv $(archdir)/vboxnameplaceholder.desktop \
+	   $(prefix)/usr/share/applications/vboxnameplaceholder.desktop)
+	$(if $(NOQT),,mv $(archdir)/vboxnameplaceholdervm.desktop \
+	   $(prefix)/usr/share/applications/vboxnameplaceholdervm.desktop)
 	install -d -g 0 -o 0 $(prefix)/usr/share/pixmaps
 	$(if $(NOQT),,install -d -g 0 -o 0 $(prefix)/usr/share/icons/hicolor)
-	$(if $(NOQT),,cp $(archdir)/icons/128x128/virtualbox.png \
-	   $(prefix)/usr/share/pixmaps/virtualbox.png)
+	$(if $(NOQT),,cp $(archdir)/icons/128x128/vboxnameplaceholder.png \
+	   $(prefix)/usr/share/pixmaps/vboxnameplaceholder.png)
 	$(if $(NOQT),,mv $(archdir)/nls $(prefix)/usr/share/$(package))
 	$(if $(NOQT),,cd $(archdir)/icons; for i in *; do \
-	    for j in $$i/virtualbox.*; do \
+	    for j in $$i/vboxnameplaceholder.*; do \
 	        if [ -f $$j ]; then \
 	            if [ ! -d $(prefix)/usr/share/icons/hicolor/$$i/apps ]; then \
 	                install -d -g 0 -o 0 $(prefix)/usr/share/icons/hicolor/$$i/apps; \
@@ -262,7 +263,7 @@ binary: build $(if $(NOMODS),,$(bldbase)/modules-stamp)
 	    rmdir $$i; \
 	done)
 	$(if $(NOQT),,rmdir $(archdir)/icons)
-	$(if $(NOQT),,mv $(archdir)/virtualbox.xml $(bldbase)/$(verpkg).sharedmimeinfo)
+	$(if $(NOQT),,mv $(archdir)/vboxnameplaceholder.xml $(bldbase)/$(verpkg).sharedmimeinfo)
 	install -d -g 0 -o 0 $(prefix)/usr/share/lintian/overrides
 	sed \
 	    -e 's|%VERPKG%|$(verpkg)|g' \
@@ -315,10 +316,10 @@ binary: build $(if $(NOMODS),,$(bldbase)/modules-stamp)
 	fi
 	rmdir $(prefix)/opt
 	dh_link \
-	    $(if $(NOQT),,usr/bin/VBox          usr/bin/VirtualBox) \
-	    $(if $(NOQT),,usr/bin/VBox          usr/bin/virtualbox) \
-	    $(if $(NOQT),,usr/bin/VBox          usr/bin/VirtualBoxVM) \
-	    $(if $(NOQT),,usr/bin/VBox          usr/bin/virtualboxvm) \
+	    $(if $(NOQT),,usr/bin/VBox          usr/bin/VBoxNamePlaceholder) \
+	    $(if $(NOQT),,usr/bin/VBox          usr/bin/vboxnameplaceholder) \
+	    $(if $(NOQT),,usr/bin/VBox          usr/bin/VBoxNamePlaceholderVM) \
+	    $(if $(NOQT),,usr/bin/VBox          usr/bin/vboxnameplaceholdervm) \
 	    usr/bin/VBox                        usr/bin/VBoxManage \
 	    usr/bin/VBox                        usr/bin/vboxmanage \
 	    $(if $(NOSDL),,usr/bin/VBox         usr/bin/VBoxSDL) \
@@ -332,9 +333,9 @@ binary: build $(if $(NOMODS),,$(bldbase)/modules-stamp)
 	    usr/bin/VBox                        usr/bin/VBoxAutostart \
 	    usr/bin/VBox                        usr/bin/vboxautostart \
 	    $(if $(NOWEBSVC),,usr/bin/VBox      usr/bin/vboxwebsrv) \
-	    $(if $(NOVBOXIMG),,usr/lib/virtualbox/vbox-img usr/bin/vbox-img) \
-	    $(if $(NOVBOXIMGMOUNT),,usr/lib/virtualbox/vboximg-mount usr/bin/vboximg-mount) \
-	    usr/share/virtualbox/src/vboxhost   usr/src/vboxhost-$(ver)
+	    $(if $(NOVBOXIMG),,usr/lib/vboxnameplaceholder/vbox-img usr/bin/vbox-img) \
+	    $(if $(NOVBOXIMGMOUNT),,usr/lib/vboxnameplaceholder/vboximg-mount usr/bin/vboximg-mount) \
+	    usr/share/vboxnameplaceholder/src/vboxhost   usr/src/vboxhost-$(ver)
 	$(if $(NOMODS),,dh_installmodules)
 	rm -f $(bldbase)/changelog
 	sed -e 's|%VER%|$(debver)|g' \
@@ -367,7 +368,7 @@ binary: build $(if $(NOMODS),,$(bldbase)/modules-stamp)
 	# Python is deliberately not listed as a dependency (see also comment in the "control" file.
 	# It is expected that dh_gencontrol shows a warning "substitution variable ${python:Versions}
 	# used, but is not defined" because of this.
-	LD_LIBRARY_PATH=$(prefix)/usr/lib/virtualbox dh_shlibdeps --exclude=VBoxPython
+	LD_LIBRARY_PATH=$(prefix)/usr/lib/vboxnameplaceholder dh_shlibdeps --exclude=VBoxPython
 	dh_gencontrol -- \
 	  -Valsa=$(if $(HEADLESS),,libasound2) \
 	  -Vpulse=$(if $(HEADLESS),,libpulse0) \
