@@ -40,15 +40,15 @@
         <translation>Inkompatible Qt-Bibliothek</translation>
     </message>
     <message>
-        <source>VirtualBox - Error In %1</source>
-        <translation>VirtualBox - Fehler in %1</translation>
+        <source>VBoxNamePlaceholder - Error In %1</source>
+        <translation>VBoxNamePlaceholder - Fehler in %1</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;b&gt;%1 (rc=%2)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;</source>
         <translation>&lt;html&gt;&lt;b&gt;%1 (rc=%2)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <source>Please try reinstalling VirtualBox.</source>
+        <source>Please try reinstalling VBoxNamePlaceholder.</source>
         <translation>Eine Neuinstallation behebt möglicherweise das Problem.</translation>
     </message>
     <message>
@@ -56,8 +56,8 @@
         <translation>Stellen Sie sicher, dass das Kernmodul erfolgreich geladen wurde.</translation>
     </message>
     <message>
-        <source>VirtualBox - Runtime Error</source>
-        <translation>VirtualBox - Fehler in der Laufzeitumgebung</translation>
+        <source>VBoxNamePlaceholder - Runtime Error</source>
+        <translation>VBoxNamePlaceholder - Fehler in der Laufzeitumgebung</translation>
     </message>
     <message>
         <source>&lt;b&gt;Cannot access the kernel driver!&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;</source>
@@ -72,24 +72,24 @@
         <translation>Auf den Kerntreiber kann nicht zugegriffen werden</translation>
     </message>
     <message>
-        <source>The VirtualBox kernel modules do not match this version of VirtualBox. The installation of VirtualBox was apparently not successful. Please try completely uninstalling and reinstalling VirtualBox.</source>
-        <translation>Die VirtualBox-Kernmodule passen nicht zu dieser Version von VirtualBox. Es wird empfohlen, VirtualBox komplett neu zu installieren.</translation>
+        <source>The VBoxNamePlaceholder kernel modules do not match this version of VBoxNamePlaceholder. The installation of VBoxNamePlaceholder was apparently not successful. Please try completely uninstalling and reinstalling VBoxNamePlaceholder.</source>
+        <translation>Die VBoxNamePlaceholder-Kernmodule passen nicht zu dieser Version von VBoxNamePlaceholder. Es wird empfohlen, VBoxNamePlaceholder komplett neu zu installieren.</translation>
     </message>
     <message>
         <source>This error means that the kernel driver was either not able to allocate enough memory or that some mapping operation failed.</source>
         <translation>Diese Fehlermeldung bedeutet, dass der Kerntreiber entweder nicht ausreichend Speicher anfordern konnte oder dass eine Mapping-Operation fehlgeschlagen ist.</translation>
     </message>
     <message>
-        <source>The VirtualBox Linux kernel driver is either not loaded or not set up correctly. Please try setting it up again by executing&lt;br/&gt;&lt;br/&gt;  &lt;font color=blue&gt;&apos;/sbin/vboxconfig&apos;&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;as root.&lt;br/&gt;&lt;br/&gt;If your system has EFI Secure Boot enabled you may also need to sign the kernel modules (vboxdrv, vboxnetflt, vboxnetadp, vboxpci) before you can load them. Please see your Linux system&apos;s documentation for more information.</source>
-        <translation>Der VirtualBox Kerntreiber für Linux (vboxdrv) ist entweder nicht geladen oder auf das Gerät /dev/vboxdrv konnte nicht zugegriffen werden. Richten Sie das Kernmodul neu ein, indem Sie &lt;br/&gt;&lt;br/&gt;  &lt;font color=blue&gt;&apos;/sbin/vboxconfig&apos;&lt;/font&gt;&lt;br/&gt;&lt;br/&gt; mit Root-Rechten ausführen. Falls auf dem System EFI Secure Boot aktiviert ist, müssen die Kerntreiber (vboxdrv, vboxnetflt, vboxnetadp, vboxpci) signiert werden bevor diese geladen werden können. Bitte schauen Sie dazu in der Linux-Dokumentation für mehr Informationen nach.</translation>
+        <source>The VBoxNamePlaceholder Linux kernel driver is either not loaded or not set up correctly. Please try setting it up again by executing&lt;br/&gt;&lt;br/&gt;  &lt;font color=blue&gt;&apos;/sbin/vboxconfig&apos;&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;as root.&lt;br/&gt;&lt;br/&gt;If your system has EFI Secure Boot enabled you may also need to sign the kernel modules (vboxdrv, vboxnetflt, vboxnetadp, vboxpci) before you can load them. Please see your Linux system&apos;s documentation for more information.</source>
+        <translation>Der VBoxNamePlaceholder Kerntreiber für Linux (vboxdrv) ist entweder nicht geladen oder auf das Gerät /dev/vboxdrv konnte nicht zugegriffen werden. Richten Sie das Kernmodul neu ein, indem Sie &lt;br/&gt;&lt;br/&gt;  &lt;font color=blue&gt;&apos;/sbin/vboxconfig&apos;&lt;/font&gt;&lt;br/&gt;&lt;br/&gt; mit Root-Rechten ausführen. Falls auf dem System EFI Secure Boot aktiviert ist, müssen die Kerntreiber (vboxdrv, vboxnetflt, vboxnetadp, vboxpci) signiert werden bevor diese geladen werden können. Bitte schauen Sie dazu in der Linux-Dokumentation für mehr Informationen nach.</translation>
     </message>
     <message>
-        <source>The VirtualBox kernel modules do not match this version of VirtualBox. The installation of VirtualBox was apparently not successful. Executing&lt;br/&gt;&lt;br/&gt;  &lt;font color=blue&gt;&apos;/sbin/vboxconfig&apos;&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;may correct this. Make sure that you are not mixing builds of VirtualBox from different sources.</source>
-        <translation>Die VirtualBox-Kernmodule passen nicht zu dieser Version von VirtualBox. Die Installation von VirtualBox war möglicherweise nicht vollständig. Durch Ausführen von &lt;br/&gt;&lt;br/&gt;  &lt;font color=blue&gt;&apos;/sbin/vboxconfig&apos;&lt;/font&gt;&lt;br/&gt;&lt;br&gt;sollte dieses Problem behoben werden. Bitte stellen Sie sicher, dass Sie keine verschiedenen Versionen von VirtualBox mischen.</translation>
+        <source>The VBoxNamePlaceholder kernel modules do not match this version of VBoxNamePlaceholder. The installation of VBoxNamePlaceholder was apparently not successful. Executing&lt;br/&gt;&lt;br/&gt;  &lt;font color=blue&gt;&apos;/sbin/vboxconfig&apos;&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;may correct this. Make sure that you are not mixing builds of VBoxNamePlaceholder from different sources.</source>
+        <translation>Die VBoxNamePlaceholder-Kernmodule passen nicht zu dieser Version von VBoxNamePlaceholder. Die Installation von VBoxNamePlaceholder war möglicherweise nicht vollständig. Durch Ausführen von &lt;br/&gt;&lt;br/&gt;  &lt;font color=blue&gt;&apos;/sbin/vboxconfig&apos;&lt;/font&gt;&lt;br/&gt;&lt;br&gt;sollte dieses Problem behoben werden. Bitte stellen Sie sicher, dass Sie keine verschiedenen Versionen von VBoxNamePlaceholder mischen.</translation>
     </message>
     <message>
-        <source>This VirtualBox application was built for a different CPU architecture (&lt;b&gt;%1&lt;/b&gt;) than the host (&lt;b&gt;%2&lt;/b&gt;). Please reinstall.</source>
-        <translation>Diese VirtualBox-Anwendung wurde für eine andere CPU-Architektur als (&lt;b&gt;%1&lt;/b&gt;) die des Hosts (&lt;b&gt;%2&lt;/b&gt;) erstellt. Bitte neu installieren.</translation>
+        <source>This VBoxNamePlaceholder application was built for a different CPU architecture (&lt;b&gt;%1&lt;/b&gt;) than the host (&lt;b&gt;%2&lt;/b&gt;). Please reinstall.</source>
+        <translation>Diese VBoxNamePlaceholder-Anwendung wurde für eine andere CPU-Architektur als (&lt;b&gt;%1&lt;/b&gt;) die des Hosts (&lt;b&gt;%2&lt;/b&gt;) erstellt. Bitte neu installieren.</translation>
     </message>
     <message>
         <source>Mismatching CPU Architecture</source>
@@ -366,20 +366,20 @@
         <translation>Zeigt den Inhalt der Hilft</translation>
     </message>
     <message>
-        <source>Open the browser and go to the VirtualBox product web site</source>
-        <translation>Öffnet den Browser mit der Produktwebseite von VirtualBox</translation>
+        <source>Open the browser and go to the VBoxNamePlaceholder product web site</source>
+        <translation>Öffnet den Browser mit der Produktwebseite von VBoxNamePlaceholder</translation>
     </message>
     <message>
         <source>Go back to showing all suppressed warnings and messages</source>
         <translation>Alle unterdrückten Warnungen werden beim nächsten Mal erneut angezeigt</translation>
     </message>
     <message>
-        <source>Check for a new VirtualBox version</source>
-        <translation>Überprüft, ob eine neue Version von VirtualBox verfügbar ist</translation>
+        <source>Check for a new VBoxNamePlaceholder version</source>
+        <translation>Überprüft, ob eine neue Version von VBoxNamePlaceholder verfügbar ist</translation>
     </message>
     <message>
-        <source>&amp;About VirtualBox...</source>
-        <translation>&amp;Über VirtualBox...</translation>
+        <source>&amp;About VBoxNamePlaceholder...</source>
+        <translation>&amp;Über VBoxNamePlaceholder...</translation>
     </message>
     <message>
         <source>Take Sn&amp;apshot...</source>
@@ -404,16 +404,16 @@
         <translation>Appliance &amp;importieren ...</translation>
     </message>
     <message>
-        <source>Import an appliance into VirtualBox</source>
-        <translation>Importiert eine Appliance in VirtualBox</translation>
+        <source>Import an appliance into VBoxNamePlaceholder</source>
+        <translation>Importiert eine Appliance in VBoxNamePlaceholder</translation>
     </message>
     <message>
         <source>&amp;Export Appliance...</source>
         <translation>Appliance &amp;exportieren ...</translation>
     </message>
     <message>
-        <source>Export one or more VirtualBox virtual machines as an appliance</source>
-        <translation>Exportiert eine Appliance aus VirtualBox</translation>
+        <source>Export one or more VBoxNamePlaceholder virtual machines as an appliance</source>
+        <translation>Exportiert eine Appliance aus VBoxNamePlaceholder</translation>
     </message>
     <message>
         <source>Close application</source>
@@ -456,8 +456,8 @@
         <translation>Zeige &amp;Log...</translation>
     </message>
     <message>
-        <source>&amp;VirtualBox Web Site...</source>
-        <translation>&amp;VirtualBox-Webseite...</translation>
+        <source>&amp;VBoxNamePlaceholder Web Site...</source>
+        <translation>&amp;VBoxNamePlaceholder-Webseite...</translation>
     </message>
     <message>
         <source>&amp;Reset All Warnings</source>
@@ -512,8 +512,8 @@
         <translation>&amp;Gasterweiterungen einlegen...</translation>
     </message>
     <message>
-        <source>&amp;VirtualBox</source>
-        <translation>&amp;VirtualBox</translation>
+        <source>&amp;VBoxNamePlaceholder</source>
+        <translation>&amp;VBoxNamePlaceholder</translation>
     </message>
     <message>
         <source>&amp;Menu Bar</source>
@@ -845,40 +845,40 @@
         <translation>Im &amp;Finder zeigen</translation>
     </message>
     <message>
-        <source>Show the VirtualBox Machine Definition files in Finder</source>
-        <translation>Zeigt die VirtualBox-VM-Definitionen im Finder</translation>
+        <source>Show the VBoxNamePlaceholder Machine Definition files in Finder</source>
+        <translation>Zeigt die VBoxNamePlaceholder-VM-Definitionen im Finder</translation>
     </message>
     <message>
         <source>S&amp;how in Explorer</source>
         <translation>Im &amp;Explorer zeigen</translation>
     </message>
     <message>
-        <source>Show the VirtualBox Machine Definition files in Explorer</source>
-        <translation>Zeigt die VirtualBox-VM-Definitionen im Explorer</translation>
+        <source>Show the VBoxNamePlaceholder Machine Definition files in Explorer</source>
+        <translation>Zeigt die VBoxNamePlaceholder-VM-Definitionen im Explorer</translation>
     </message>
     <message>
         <source>S&amp;how in File Manager</source>
         <translation>Im &amp;Dateimanager zeigen</translation>
     </message>
     <message>
-        <source>Show the VirtualBox Machine Definition files in the File Manager</source>
-        <translation>Zeigt die VirtualBox-VM-Definitionen im Dateimanager</translation>
+        <source>Show the VBoxNamePlaceholder Machine Definition files in the File Manager</source>
+        <translation>Zeigt die VBoxNamePlaceholder-VM-Definitionen im Dateimanager</translation>
     </message>
     <message>
         <source>Cr&amp;eate Alias on Desktop</source>
         <translation>&amp;Alias auf dem Desktop erzeugen</translation>
     </message>
     <message>
-        <source>Create alias files to the VirtualBox Machine Definition files on your desktop</source>
-        <translation>Erzeugt Aliases für die VirtualBox-VM-Definitionen auf Ihrem Desktop</translation>
+        <source>Create alias files to the VBoxNamePlaceholder Machine Definition files on your desktop</source>
+        <translation>Erzeugt Aliases für die VBoxNamePlaceholder-VM-Definitionen auf Ihrem Desktop</translation>
     </message>
     <message>
         <source>Cr&amp;eate Shortcut on Desktop</source>
         <translation>&amp;Desktop-Verknüpfung erzeugen</translation>
     </message>
     <message>
-        <source>Create shortcut files to the VirtualBox Machine Definition files on your desktop</source>
-        <translation>Erzeugt eine Verknüfung auf die VirtualBox-VM auf Ihrem Destkop</translation>
+        <source>Create shortcut files to the VBoxNamePlaceholder Machine Definition files on your desktop</source>
+        <translation>Erzeugt eine Verknüfung auf die VBoxNamePlaceholder-VM auf Ihrem Destkop</translation>
     </message>
     <message>
         <source>Sort group of first selected virtual machine alphabetically</source>
@@ -897,20 +897,20 @@
         <translation>Dock-Icon-Overlay ausschalten</translation>
     </message>
     <message>
-        <source>&amp;VirtualBox Bug Tracker...</source>
-        <translation>&amp;VirtualBox-Bugtracker...</translation>
+        <source>&amp;VBoxNamePlaceholder Bug Tracker...</source>
+        <translation>&amp;VBoxNamePlaceholder-Bugtracker...</translation>
     </message>
     <message>
-        <source>Open the browser and go to the VirtualBox product bug tracker</source>
-        <translation>Öffnet den Webbrowser mit dem Bugtracker von VirtualBox</translation>
+        <source>Open the browser and go to the VBoxNamePlaceholder product bug tracker</source>
+        <translation>Öffnet den Webbrowser mit dem Bugtracker von VBoxNamePlaceholder</translation>
     </message>
     <message>
-        <source>&amp;VirtualBox Forums...</source>
-        <translation>&amp;VirtualBox-Foren...</translation>
+        <source>&amp;VBoxNamePlaceholder Forums...</source>
+        <translation>&amp;VBoxNamePlaceholder-Foren...</translation>
     </message>
     <message>
-        <source>Open the browser and go to the VirtualBox product forums</source>
-        <translation>Öffnet den Webbrowser mit den VirtualBox-Foren</translation>
+        <source>Open the browser and go to the VBoxNamePlaceholder product forums</source>
+        <translation>Öffnet den Webbrowser mit den VBoxNamePlaceholder-Foren</translation>
     </message>
     <message>
         <source>&amp;Oracle Web Site...</source>
@@ -2028,8 +2028,8 @@
         <translation>Dateiübertragungen der Zwischenablage aktivieren</translation>
     </message>
     <message>
-        <source>Open the browser and go to the VirtualBox user guide</source>
-        <translation>Öffnet den Webbrowser mit dem VirtualBox-Benutzerhandbuch</translation>
+        <source>Open the browser and go to the VBoxNamePlaceholder user guide</source>
+        <translation>Öffnet den Webbrowser mit dem VBoxNamePlaceholder-Benutzerhandbuch</translation>
     </message>
     <message>
         <source>&amp;Preferences</source>
@@ -2391,9 +2391,9 @@
         <translation>Interface</translation>
     </message>
     <message>
-        <source>VirtualBox - Preferences</source>
+        <source>VBoxNamePlaceholder - Preferences</source>
         <comment>global preferences dialog name</comment>
-        <translation>VirtualBox - Einstellungen</translation>
+        <translation>VBoxNamePlaceholder - Einstellungen</translation>
     </message>
 </context>
 <context>
@@ -2659,8 +2659,8 @@
         <translation>Audio-&amp;Controller</translation>
     </message>
     <message>
-        <source>Virtual sound card type. Depending on this value, VirtualBox will provide different audio hardware to the virtual machine.</source>
-        <translation>Typ der virtuellen Soundkarte. Abhängig von diesem Wert stellt VirtualBox der virtuellen Maschine unterschiedliche Audio-Hardware zur Verfügung.</translation>
+        <source>Virtual sound card type. Depending on this value, VBoxNamePlaceholder will provide different audio hardware to the virtual machine.</source>
+        <translation>Typ der virtuellen Soundkarte. Abhängig von diesem Wert stellt VBoxNamePlaceholder der virtuellen Maschine unterschiedliche Audio-Hardware zur Verfügung.</translation>
     </message>
 </context>
 <context>
@@ -5234,26 +5234,26 @@
         <translation>Wählen Sie einen Zielordner für %1</translation>
     </message>
     <message>
-        <source>VirtualBox Extension Pack</source>
-        <translation>VirtualBox Erweiterungspaket</translation>
+        <source>VBoxNamePlaceholder Extension Pack</source>
+        <translation>VBoxNamePlaceholder Erweiterungspaket</translation>
     </message>
 </context>
 <context>
     <name>UIDownloaderGuestAdditions</name>
     <message>
-        <source>VirtualBox Guest Additions</source>
-        <translation>VirtualBox Gasterweiterungen</translation>
+        <source>VBoxNamePlaceholder Guest Additions</source>
+        <translation>VBoxNamePlaceholder Gasterweiterungen</translation>
     </message>
     <message>
         <source>Select folder to save Guest Additions image to</source>
-        <translation>Wählen Sie den Ordner aus, in dem die VirtualBox-Gasterweiterungen gespeichert werden sollen</translation>
+        <translation>Wählen Sie den Ordner aus, in dem die VBoxNamePlaceholder-Gasterweiterungen gespeichert werden sollen</translation>
     </message>
 </context>
 <context>
     <name>UIDownloaderUserManual</name>
     <message>
-        <source>VirtualBox User Guide</source>
-        <translation>VirtualBox Benutzerhandbuch</translation>
+        <source>VBoxNamePlaceholder User Guide</source>
+        <translation>VBoxNamePlaceholder Benutzerhandbuch</translation>
     </message>
     <message>
         <source>Select folder to save User Guide to</source>
@@ -6282,12 +6282,12 @@
 <context>
     <name>UIHomePane</name>
     <message>
-        <source>&lt;h3&gt;Get started with VirtualBox&lt;/h3&gt;&lt;p&gt;&lt;a href=#configure#&gt;Configure VirtualBox Manager to work with your computer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=#create#&gt;Create a new virtual machine (VM)&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=#open#&gt;Open a saved VirtualBox VM&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=#import#&gt;Import a VM from open virtualization or cloud formats&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Refer to the &lt;a href=https://docs.oracle.com/en/virtualization/virtualbox/index.html&gt;VirtualBox documentation&lt;/a&gt; or press %1 for help.&lt;/p&gt;&lt;p&gt;Visit &lt;a href=https://www.virtualbox.org&gt;virtualbox.org&lt;/a&gt; to download test builds, access the source code, and more.&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;Erste Schritte mit VirtualBox&lt;/h3&gt;&lt;p&gt;&lt;a href=#configure#&gt;Konfigurieren Sie den VirtualBox Manager für die Verwendung mit Ihrem Computer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=#create#&gt;Erstellen einer neuen virtuelle Maschine (VM)&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=#open#&gt;Eine gespeicherte VirtualBox-VM öffnen.&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=#import#&gt;Eine VM aus offenen Virtualisierungs- oder Cloud-Formaten öffnen&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Weitere Informationen finden Sie in der &lt;a href=https://docs.oracle.com/en/virtualization/virtualbox/index.html&gt;VirtualBox-Dokumentation&lt;/a&gt; oder %1 drücken, um Hilfe zu erhalten.&lt;/p&gt;&lt;p&gt;&lt;a href=https://www.virtualbox.org&gt;virtualbox.org&lt;/a&gt; besuchen, um Testversionen herunterzuladen, auf den Quellcode zuzugreifen und vieles mehr.&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;Get started with VBoxNamePlaceholder&lt;/h3&gt;&lt;p&gt;&lt;a href=#configure#&gt;Configure VBoxNamePlaceholder Manager to work with your computer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=#create#&gt;Create a new virtual machine (VM)&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=#open#&gt;Open a saved VBoxNamePlaceholder VM&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=#import#&gt;Import a VM from open virtualization or cloud formats&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Refer to the &lt;a href=https://www.urlcreate.todo/manual/index.html&gt;VBoxNamePlaceholder documentation&lt;/a&gt; or press %1 for help.&lt;/p&gt;&lt;p&gt;Visit &lt;a href=https://www.urlcreate.todo&gt;urlcreate.todo&lt;/a&gt; to download test builds, access the source code, and more.&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;Erste Schritte mit VBoxNamePlaceholder&lt;/h3&gt;&lt;p&gt;&lt;a href=#configure#&gt;Konfigurieren Sie den VBoxNamePlaceholder Manager für die Verwendung mit Ihrem Computer&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=#create#&gt;Erstellen einer neuen virtuelle Maschine (VM)&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=#open#&gt;Eine gespeicherte VBoxNamePlaceholder-VM öffnen.&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=#import#&gt;Eine VM aus offenen Virtualisierungs- oder Cloud-Formaten öffnen&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Weitere Informationen finden Sie in der &lt;a href=https://www.urlcreate.todo/manual/index.html&gt;VBoxNamePlaceholder-Dokumentation&lt;/a&gt; oder %1 drücken, um Hilfe zu erhalten.&lt;/p&gt;&lt;p&gt;&lt;a href=https://www.urlcreate.todo&gt;urlcreate.todo&lt;/a&gt; besuchen, um Testversionen herunterzuladen, auf den Quellcode zuzugreifen und vieles mehr.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;h3&gt;Please choose Experience Mode!&lt;/h3&gt;By default, the VirtualBox GUI is hiding some options, tools and wizards. &lt;p&gt;The &lt;b&gt;Basic Mode&lt;/b&gt; is intended for those users who are not interested in advanced functionality and prefer a simpler, cleaner interface.&lt;/p&gt;&lt;p&gt;The &lt;b&gt;Expert Mode&lt;/b&gt; is intended for experienced users who wish to utilize all VirtualBox functionality.&lt;/p&gt;&lt;p&gt;You can choose whether you are a beginner or experienced user by selecting required option at the right. This choice can always be changed in Global Preferences or Machine Settings windows.&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;Bitte wählen Sie den Erfahrungsmodus!&lt;/h3&gt;Standardmäßig verbirgt die VirtualBox-Benutzeroberfläche einige Optionen, Tools und Assistenten. &lt;p&gt;Der &lt;b&gt;Basismodus&lt;/b&gt; ist für Benutzer gedacht, die nicht an erweiterten Funktionen interessiert sind und eine einfachere, übersichtlichere Benutzeroberfläche bevorzugen.&lt;/p&gt;&lt;p&gt;Der &lt;b&gt;Expertenmodus&lt;/b&gt; ist für erfahrene Benutzer gedacht, die alle VirtualBox-Funktionen nutzen möchten.&lt;/p&gt;&lt;p&gt;Sie können wählen, ob Sie Anfänger oder erfahrener Benutzer sind, indem Sie die gewünschte Option rechts auswählen. Diese Auswahl kann jederzeit in den Fenstern &quot;Globale Einstellungen&quot; oder &quot;Maschineneinstellungen&quot; geändert werden.&lt;/p&gt;</translation>
+        <source>&lt;h3&gt;Please choose Experience Mode!&lt;/h3&gt;By default, the VBoxNamePlaceholder GUI is hiding some options, tools and wizards. &lt;p&gt;The &lt;b&gt;Basic Mode&lt;/b&gt; is intended for those users who are not interested in advanced functionality and prefer a simpler, cleaner interface.&lt;/p&gt;&lt;p&gt;The &lt;b&gt;Expert Mode&lt;/b&gt; is intended for experienced users who wish to utilize all VBoxNamePlaceholder functionality.&lt;/p&gt;&lt;p&gt;You can choose whether you are a beginner or experienced user by selecting required option at the right. This choice can always be changed in Global Preferences or Machine Settings windows.&lt;/p&gt;</source>
+        <translation>&lt;h3&gt;Bitte wählen Sie den Erfahrungsmodus!&lt;/h3&gt;Standardmäßig verbirgt die VBoxNamePlaceholder-Benutzeroberfläche einige Optionen, Tools und Assistenten. &lt;p&gt;Der &lt;b&gt;Basismodus&lt;/b&gt; ist für Benutzer gedacht, die nicht an erweiterten Funktionen interessiert sind und eine einfachere, übersichtlichere Benutzeroberfläche bevorzugen.&lt;/p&gt;&lt;p&gt;Der &lt;b&gt;Expertenmodus&lt;/b&gt; ist für erfahrene Benutzer gedacht, die alle VBoxNamePlaceholder-Funktionen nutzen möchten.&lt;/p&gt;&lt;p&gt;Sie können wählen, ob Sie Anfänger oder erfahrener Benutzer sind, indem Sie die gewünschte Option rechts auswählen. Diese Auswahl kann jederzeit in den Fenstern &quot;Globale Einstellungen&quot; oder &quot;Maschineneinstellungen&quot; geändert werden.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Basic Mode</source>
@@ -6878,8 +6878,8 @@
         <translation>Bildschirm %1</translation>
     </message>
     <message>
-        <source>Remote Display is currently enabled for this virtual machine. However, this requires the &lt;i&gt;%1&lt;/i&gt; to be installed. Please install the Extension Pack from the VirtualBox download site as otherwise your VM will be started with Remote Display disabled.</source>
-        <translation>Die Fernsteuerung wurde für diese virtuelle Maschine aktiviert. Dafür ist allerdings die Installation des &lt;i&gt;%1&lt;/i&gt; notwendig. Bitte installieren Sie dieses Erweiterungspaket von der VirtualBox-Webseite oder ihre VM wird ohne Fernsteuerung gestartet.</translation>
+        <source>Remote Display is currently enabled for this virtual machine. However, this requires the &lt;i&gt;%1&lt;/i&gt; to be installed. Please install the Extension Pack from the VBoxNamePlaceholder download site as otherwise your VM will be started with Remote Display disabled.</source>
+        <translation>Die Fernsteuerung wurde für diese virtuelle Maschine aktiviert. Dafür ist allerdings die Installation des &lt;i&gt;%1&lt;/i&gt; notwendig. Bitte installieren Sie dieses Erweiterungspaket von der VBoxNamePlaceholder-Webseite oder ihre VM wird ohne Fernsteuerung gestartet.</translation>
     </message>
     <message>
         <source>The virtual machine is set up to use hardware graphics acceleration and the operating system hint is set to Windows Vista or later. For best performance you should set the machine&apos;s video memory to at least &lt;b&gt;%1&lt;/b&gt;.</source>
@@ -6925,8 +6925,8 @@
         <translation>Festplatten&amp;verschlüsselung</translation>
     </message>
     <message>
-        <source>You are trying to enable disk encryption for this virtual machine. However, this requires the &lt;i&gt;%1&lt;/i&gt; to be installed. Please install the Extension Pack from the VirtualBox download site.</source>
-        <translation>Sie möchten die Festplatten dieser virtuelle Maschine verschlüsseln. Diese Funktion benötigt die Installation des &lt;i&gt;%1&lt;/i&gt;. Bitte installieren Sie dieses Erweiterungspaket von der VirtualBox-Webseite.</translation>
+        <source>You are trying to enable disk encryption for this virtual machine. However, this requires the &lt;i&gt;%1&lt;/i&gt; to be installed. Please install the Extension Pack from the VBoxNamePlaceholder download site.</source>
+        <translation>Sie möchten die Festplatten dieser virtuelle Maschine verschlüsseln. Diese Funktion benötigt die Installation des &lt;i&gt;%1&lt;/i&gt;. Bitte installieren Sie dieses Erweiterungspaket von der VBoxNamePlaceholder-Webseite.</translation>
     </message>
     <message>
         <source>Disk encryption cipher type not specified.</source>
@@ -7745,29 +7745,29 @@
 <context>
     <name>UIMessageCenter</name>
     <message>
-        <source>VirtualBox - Information</source>
+        <source>VBoxNamePlaceholder - Information</source>
         <comment>msg box title</comment>
-        <translation>VirtualBox - Information</translation>
+        <translation>VBoxNamePlaceholder - Information</translation>
     </message>
     <message>
-        <source>VirtualBox - Question</source>
+        <source>VBoxNamePlaceholder - Question</source>
         <comment>msg box title</comment>
-        <translation>VirtualBox - Frage</translation>
+        <translation>VBoxNamePlaceholder - Frage</translation>
     </message>
     <message>
-        <source>VirtualBox - Warning</source>
+        <source>VBoxNamePlaceholder - Warning</source>
         <comment>msg box title</comment>
-        <translation>VirtualBox - Warnung</translation>
+        <translation>VBoxNamePlaceholder - Warnung</translation>
     </message>
     <message>
-        <source>VirtualBox - Error</source>
+        <source>VBoxNamePlaceholder - Error</source>
         <comment>msg box title</comment>
-        <translation>VirtualBox - Fehler</translation>
+        <translation>VBoxNamePlaceholder - Fehler</translation>
     </message>
     <message>
-        <source>VirtualBox - Critical Error</source>
+        <source>VBoxNamePlaceholder - Critical Error</source>
         <comment>msg box title</comment>
-        <translation>VirtualBox - Kritischer Fehler</translation>
+        <translation>VBoxNamePlaceholder - Kritischer Fehler</translation>
     </message>
     <message>
         <source>Do not show this message again</source>
@@ -7779,19 +7779,19 @@
         <translation>Die folgenden Dateien sind bereits vorhanden: &lt;br/&gt;&lt;br/&gt;%1&lt;br/&gt;&lt;br/&gt;Sind Sie sicher, dass Sie diese überschreiben wollen? Dadurch geht der bisherige Inhalt verloren.</translation>
     </message>
     <message>
-        <source>You are running a prerelease version of VirtualBox. This version is not suitable for production use.</source>
-        <translation>Sie führen eine Vorabversion von VirtualBox aus. Diese Version ist nicht für den produktiven Einsatz geeignet.</translation>
+        <source>You are running a prerelease version of VBoxNamePlaceholder. This version is not suitable for production use.</source>
+        <translation>Sie führen eine Vorabversion von VBoxNamePlaceholder aus. Diese Version ist nicht für den produktiven Einsatz geeignet.</translation>
     </message>
     <message>
         <source>Failed to open &lt;tt&gt;%1&lt;/tt&gt;. Make sure your desktop environment can properly handle URLs of this type.</source>
         <translation>&lt;tt&gt;%1&lt;/tt&gt; konnte nicht geöffnet werden. Stellen Sie sicher, dass Ihre Benutzeroberfläche URLs anzeigen kann.</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Failed to initialize COM or to find the VirtualBox COM server. Most likely, the VirtualBox server is not running or failed to start.&lt;/p&gt;&lt;p&gt;The application will now terminate.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Die COM-Schnittstelle konnte nicht initialisiert werden oder der COM-Server wurde nicht gefunden. Möglicherweise ist der VirtualBox-Server nicht gestartet.&lt;/p&gt;&lt;p&gt;Die Anwendung wird nun geschlossen.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Failed to initialize COM or to find the VBoxNamePlaceholder COM server. Most likely, the VBoxNamePlaceholder server is not running or failed to start.&lt;/p&gt;&lt;p&gt;The application will now terminate.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Die COM-Schnittstelle konnte nicht initialisiert werden oder der COM-Server wurde nicht gefunden. Möglicherweise ist der VBoxNamePlaceholder-Server nicht gestartet.&lt;/p&gt;&lt;p&gt;Die Anwendung wird nun geschlossen.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>Failed to set global VirtualBox properties.</source>
+        <source>Failed to set global VBoxNamePlaceholder properties.</source>
         <translation>Die globalen Eigenschaften konnten nicht definiert werden.</translation>
     </message>
     <message>
@@ -7906,8 +7906,8 @@
         <translation>&lt;p&gt;Der nahtlose Modus konnte nicht aktiviert werden, weil dem Gast zu wenig Grafikspeicher zugewiesen wurde.&lt;/p&gt;&lt;p&gt;Sie sollten der VM mindestens &lt;b&gt;%1&lt;/b&gt; Grafikspeicher zur Verfügung stellen.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>You are already running the most recent version of VirtualBox.</source>
-        <translation>Sie haben bereits die neueste Version von VirtualBox installiert.</translation>
+        <source>You are already running the most recent version of VBoxNamePlaceholder.</source>
+        <translation>Sie haben bereits die neueste Version von VBoxNamePlaceholder installiert.</translation>
     </message>
     <message>
         <source>&lt;p&gt;The Virtual Machine reports that the guest OS supports &lt;b&gt;mouse pointer integration&lt;/b&gt;. This means that you do not need to &lt;i&gt;capture&lt;/i&gt; the mouse pointer to be able to use it in your guest OS -- all mouse actions you perform when the mouse pointer is over the Virtual Machine&apos;s display are directly sent to the guest OS. If the mouse is currently captured, it will be automatically uncaptured.&lt;/p&gt;&lt;p&gt;The mouse icon on the status bar will look like&amp;nbsp;&lt;img src=:/mouse_seamless_16px.png/&gt;&amp;nbsp;to inform you that mouse pointer integration is supported by the guest OS and is currently turned on.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note&lt;/b&gt;: Some applications may behave incorrectly in mouse pointer integration mode. You can always disable it for the current session (and enable it again) by selecting the corresponding action from the menu bar.&lt;/p&gt;</source>
@@ -7950,8 +7950,8 @@
         <translation>Sie haben anscheinend das USBFS-Dateisystem unter /sys/bus/usb/drivers eingebunden. Es wird dringend empfohlen, dies zu korrigieren, weil anderenfalls USB-Geräte nicht ordnungsgemäß funktionieren.</translation>
     </message>
     <message>
-        <source>You are running an EXPERIMENTAL build of VirtualBox. This version is not suitable for production use.</source>
-        <translation>Sie verwenden eine EXPERIMENTELLE Version von VirtualBox. Diese Version ist nicht für den produktiven Einsatz gedacht.</translation>
+        <source>You are running an EXPERIMENTAL build of VBoxNamePlaceholder. This version is not suitable for production use.</source>
+        <translation>Sie verwenden eine EXPERIMENTELLE Version von VBoxNamePlaceholder. Diese Version ist nicht für den produktiven Einsatz gedacht.</translation>
     </message>
     <message>
         <source>Restore</source>
@@ -8014,7 +8014,7 @@
         <translation>Das Erweiterungspaket &lt;b&gt;%1&lt;/b&gt; konnte nicht geöffnet werden.</translation>
     </message>
     <message>
-        <source>&lt;p&gt;You are about to remove the VirtualBox extension pack &lt;b&gt;%1&lt;/b&gt;.&lt;/p&gt;&lt;p&gt;Are you sure you want to proceed?&lt;/p&gt;</source>
+        <source>&lt;p&gt;You are about to remove the VBoxNamePlaceholder extension pack &lt;b&gt;%1&lt;/b&gt;.&lt;/p&gt;&lt;p&gt;Are you sure you want to proceed?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Sie sind dabei, das Erweiterungspaket &lt;b&gt;%1&lt;/b&gt; zu entfernen.&lt;/p&gt;&lt;p&gt;Möchten Sie das Paket wirklich löschen?&lt;/p&gt;</translation>
     </message>
     <message>
@@ -8030,8 +8030,8 @@
         <translation>&lt;p&gt;Die virtuelle Maschine wird nun in den &lt;b&gt;skalierten&lt;/b&gt; Anzeigemodus geschaltet. Durch Betätigen von &lt;b&gt;%1&lt;/b&gt; können Sie jederzeit in den normalen Fenstermodus zurückkehren. Als &lt;i&gt;Host-Taste&lt;/i&gt; ist derzeit &lt;b&gt;%2&lt;/b&gt; eingestellt.&lt;/p&gt;&lt;p&gt;Das Hauptmenü wird im nahtlosen Modus nicht angezeigt. Sie können es aber durch Betätigen von &lt;b&gt;Host+Pos1&lt;/b&gt; aufrufen.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>Extension packs complement the functionality of VirtualBox and can contain system level software that could be potentially harmful to your system. Please review the description below and only proceed if you have obtained the extension pack from a trusted source.</source>
-        <translation>Erweiterungspakete ergänzen die Funktionalität von VirtualBox und können Systemprogramme enthalten, die Ihr System potentiell gefärden. Bitte kontrollieren Sie die Beschreibung sorgfältig und fahren Sie nur fort, falls Sie das Erweiterungspaket von einer vertrauenswürdigen Quelle erhalten haben.</translation>
+        <source>Extension packs complement the functionality of VBoxNamePlaceholder and can contain system level software that could be potentially harmful to your system. Please review the description below and only proceed if you have obtained the extension pack from a trusted source.</source>
+        <translation>Erweiterungspakete ergänzen die Funktionalität von VBoxNamePlaceholder und können Systemprogramme enthalten, die Ihr System potentiell gefärden. Bitte kontrollieren Sie die Beschreibung sorgfältig und fahren Sie nur fort, falls Sie das Erweiterungspaket von einer vertrauenswürdigen Quelle erhalten haben.</translation>
     </message>
     <message>
         <source>&amp;Upgrade</source>
@@ -8103,7 +8103,7 @@
         <translation>&lt;p&gt;Das &lt;b&gt;&lt;/nobr&gt;%1&lt;/nobr&gt;&lt;/b&gt; wurde erfolgreich von &lt;nobr&gt;&lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;&lt;/nobr&gt; heruntergeladen, kann aber nicht lokal unter &lt;nobr&gt;&lt;b&gt;%3&lt;/b&gt;&lt;/nobr&gt; gespeichert werden. Bitte wählen Sie ein anderes Verzeichnis.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Failed to initialize COM because the VirtualBox global configuration directory &lt;b&gt;&lt;nobr&gt;%1&lt;/nobr&gt;&lt;/b&gt; is not accessible. Please check the permissions of this directory and of its parent directory.&lt;/p&gt;&lt;p&gt;The application will now terminate.&lt;/p&gt;</source>
+        <source>&lt;p&gt;Failed to initialize COM because the VBoxNamePlaceholder global configuration directory &lt;b&gt;&lt;nobr&gt;%1&lt;/nobr&gt;&lt;/b&gt; is not accessible. Please check the permissions of this directory and of its parent directory.&lt;/p&gt;&lt;p&gt;The application will now terminate.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Das COM-Subsystem konnte nicht gestartet werden, weil auf das Verzeichnis &lt;b&gt;&lt;nobr&gt;%1&lt;/nobr&gt;&lt;/b&gt; nicht zugegriffen werden kann. Bitte überprüfen Sie die Zugriffsrechte für dieses Verzeichnis und das Verzeichnis darüber.&lt;/p&gt;&lt;p&gt;Die Anwendung wird nun geschlossen.&lt;/p&gt;</translation>
     </message>
     <message>
@@ -8144,15 +8144,15 @@
         <translation>Netzwerkeinstellungen ändern</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Cannot start the VirtualBox Manager due to local restrictions.&lt;/p&gt;&lt;p&gt;The application will now terminate.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Der VirtualBox-Manager kann aufgrund einer Einstellung nicht gestartet werden.&lt;/p&gt;&lt;p&gt;Die Anwendung wird nun beended.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Cannot start the VBoxNamePlaceholder Manager due to local restrictions.&lt;/p&gt;&lt;p&gt;The application will now terminate.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Der VBoxNamePlaceholder-Manager kann aufgrund einer Einstellung nicht gestartet werden.&lt;/p&gt;&lt;p&gt;Die Anwendung wird nun beended.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Could not find a language file for the language &lt;b&gt;%1&lt;/b&gt; in the directory &lt;b&gt;&lt;nobr&gt;%2&lt;/nobr&gt;&lt;/b&gt;.&lt;/p&gt;&lt;p&gt;The language will be temporarily reset to the system default language. Please go to the &lt;b&gt;Preferences&lt;/b&gt; window which you can open from the &lt;b&gt;File&lt;/b&gt; menu of the VirtualBox Manager window, and select one of the existing languages on the &lt;b&gt;Language&lt;/b&gt; page.&lt;/p&gt;</source>
+        <source>&lt;p&gt;Could not find a language file for the language &lt;b&gt;%1&lt;/b&gt; in the directory &lt;b&gt;&lt;nobr&gt;%2&lt;/nobr&gt;&lt;/b&gt;.&lt;/p&gt;&lt;p&gt;The language will be temporarily reset to the system default language. Please go to the &lt;b&gt;Preferences&lt;/b&gt; window which you can open from the &lt;b&gt;File&lt;/b&gt; menu of the VBoxNamePlaceholder Manager window, and select one of the existing languages on the &lt;b&gt;Language&lt;/b&gt; page.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Eine Datei für die Sprache &lt;b&gt;%1&lt;/b&gt; konnte im Verzeichnis &lt;b&gt;&lt;nobr&gt;%2&lt;/nobr&gt;&lt;/b&gt; nicht gefunden werden.&lt;/p&gt;&lt;/p&gt;Die Sprache wird vorübergehend auf die voreingestellte Sprache zurückgesetzt. Bitte stellen Sie in den &lt;b&gt;Globalen Einstellungen&lt;/b&gt; auf der Seite &lt;b&gt;Sprache&lt;/b&gt; eine andere Sprache ein.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Could not load the language file &lt;b&gt;&lt;nobr&gt;%1&lt;/nobr&gt;&lt;/b&gt;. &lt;p&gt;The language will be temporarily reset to English (built-in). Please go to the &lt;b&gt;Preferences&lt;/b&gt; window which you can open from the &lt;b&gt;File&lt;/b&gt; menu of the VirtualBox Manager window, and select one of the existing languages on the &lt;b&gt;Language&lt;/b&gt; page.&lt;/p&gt;</source>
+        <source>&lt;p&gt;Could not load the language file &lt;b&gt;&lt;nobr&gt;%1&lt;/nobr&gt;&lt;/b&gt;. &lt;p&gt;The language will be temporarily reset to English (built-in). Please go to the &lt;b&gt;Preferences&lt;/b&gt; window which you can open from the &lt;b&gt;File&lt;/b&gt; menu of the VBoxNamePlaceholder Manager window, and select one of the existing languages on the &lt;b&gt;Language&lt;/b&gt; page.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Die Sprachdatei &lt;b&gt;&lt;nobr&gt;%1&lt;/nobr&gt;&lt;b&gt; konnte nicht geladen werden.&lt;/p&gt;&lt;p&gt;Die Sprache wird auf die eingebaute Sprache (Englisch) zurückgesetzt. Bitte wählen Sie in den &lt;b&gt;globalen Einstellungen&lt;/b&gt; im Manager für virtuelle Maschinen eine andere Sprache.&lt;/p&gt;</translation>
     </message>
     <message>
@@ -8220,20 +8220,20 @@
         <translation>Die RDP-Fernsteuerung konnte für die virtuelle Maschine &lt;b&gt;%1&lt;/b&gt; nicht deaktiviert werden.</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Could not find the &lt;b&gt;VirtualBox Guest Additions&lt;/b&gt; disk image file.&lt;/p&gt;&lt;p&gt;Do you wish to download this disk image file from the Internet?&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Die Datei mit den &lt;b&gt;VirtualBox-Gasterweiterungen&lt;/b&gt; konnte nicht gefunden werden.&lt;/p&gt;&lt;p&gt;Möchten Sie dieses Abbild aus dem Internet herunterladen?&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Could not find the &lt;b&gt;VBoxNamePlaceholder Guest Additions&lt;/b&gt; disk image file.&lt;/p&gt;&lt;p&gt;Do you wish to download this disk image file from the Internet?&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Die Datei mit den &lt;b&gt;VBoxNamePlaceholder-Gasterweiterungen&lt;/b&gt; konnte nicht gefunden werden.&lt;/p&gt;&lt;p&gt;Möchten Sie dieses Abbild aus dem Internet herunterladen?&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Download</source>
         <translation>Herunterladen</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Are you sure you want to download the &lt;b&gt;VirtualBox Guest Additions&lt;/b&gt; disk image file from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; (size %2 bytes)?&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Sind Sie sicher, dass Sie die VirtualBox Gasterweiterungen von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; (Größe %2 Byte) herunterladen wollen?&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Are you sure you want to download the &lt;b&gt;VBoxNamePlaceholder Guest Additions&lt;/b&gt; disk image file from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; (size %2 bytes)?&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Sind Sie sicher, dass Sie die VBoxNamePlaceholder Gasterweiterungen von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; (Größe %2 Byte) herunterladen wollen?&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;The &lt;b&gt;VirtualBox Guest Additions&lt;/b&gt; disk image file has been successfully downloaded from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; but can&apos;t be saved locally as &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Please choose another location for that file.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Das CD-Abbild mit den &lt;b&gt;VirtualBox-Gasterweiterungen&lt;/b&gt; wurde erfolgreich von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; heruntergeladen, konnte aber nicht unter &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;&lt;/nobr&gt;gespeichert werden.&lt;/p&gt;&lt;p&gt;Bitte wählen Sie einen anderen Ordner für diese Datei.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;The &lt;b&gt;VBoxNamePlaceholder Guest Additions&lt;/b&gt; disk image file has been successfully downloaded from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; but can&apos;t be saved locally as &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Please choose another location for that file.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Das CD-Abbild mit den &lt;b&gt;VBoxNamePlaceholder-Gasterweiterungen&lt;/b&gt; wurde erfolgreich von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; heruntergeladen, konnte aber nicht unter &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;&lt;/nobr&gt;gespeichert werden.&lt;/p&gt;&lt;p&gt;Bitte wählen Sie einen anderen Ordner für diese Datei.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Close</source>
@@ -8260,8 +8260,8 @@
         <translation>Die Webcam &lt;b&gt;%1&lt;/b&gt; konnte nicht von der virtuellen Maschine &lt;b&gt;%2&lt;/b&gt; getrennt werden.</translation>
     </message>
     <message>
-        <source>&lt;p&gt;The VirtualBox Guest Additions do not appear to be available on this virtual machine, and shared folders cannot be used without them. To use shared folders inside the virtual machine, please install the Guest Additions if they are not installed, or re-install them if they are not working correctly, by selecting &lt;b&gt;Insert Guest Additions CD image&lt;/b&gt; from the &lt;b&gt;Devices&lt;/b&gt; menu. If they are installed but the machine is not yet fully started then shared folders will be available once it is.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Die VirtualBox-Gasterweiterungen sind anscheinend für diese VM nicht verfügbar, sind aber Vorrausetzung für Gemeinsame Ordner. Um diesen Dienst zu nutzen müssen Sie daher die Gasterweiterungen installieren oder diese, falls sie nicht richtig funktionieren, neu installieren. Dies können Sie durch Auswahl von &lt;b&gt;Gasterweiterungen einlegen...&lt;/b&gt; im Menü &lt;b&gt;Geräte&lt;/b&gt; erreichen. Beachten Sie, dass Gemeinsame Ordner erst benutzt werden können, wenn der Gast vollständig gebootet wurde.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;The VBoxNamePlaceholder Guest Additions do not appear to be available on this virtual machine, and shared folders cannot be used without them. To use shared folders inside the virtual machine, please install the Guest Additions if they are not installed, or re-install them if they are not working correctly, by selecting &lt;b&gt;Insert Guest Additions CD image&lt;/b&gt; from the &lt;b&gt;Devices&lt;/b&gt; menu. If they are installed but the machine is not yet fully started then shared folders will be available once it is.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Die VBoxNamePlaceholder-Gasterweiterungen sind anscheinend für diese VM nicht verfügbar, sind aber Vorrausetzung für Gemeinsame Ordner. Um diesen Dienst zu nutzen müssen Sie daher die Gasterweiterungen installieren oder diese, falls sie nicht richtig funktionieren, neu installieren. Dies können Sie durch Auswahl von &lt;b&gt;Gasterweiterungen einlegen...&lt;/b&gt; im Menü &lt;b&gt;Geräte&lt;/b&gt; erreichen. Beachten Sie, dass Gemeinsame Ordner erst benutzt werden können, wenn der Gast vollständig gebootet wurde.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;The virtual screen is currently set to a &lt;b&gt;%1&amp;nbsp;bit&lt;/b&gt; color mode. For better performance please change this to &lt;b&gt;%2&amp;nbsp;bit&lt;/b&gt;. This can usually be done from the &lt;b&gt;Display&lt;/b&gt; section of the guest operating system&apos;s Control Panel or System Settings.&lt;/p&gt;</source>
@@ -8276,11 +8276,11 @@
         <translation>Die Regeln für die Port-Weiterleitung enthalten momentan Fehler. Die Host-Ports und IP-Adressen müssen eindeutig sein.</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Failed to create the VirtualBoxClient COM object.&lt;/p&gt;&lt;p&gt;The application will now terminate.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Das COM-Objekt für VirtualBox konnte nicht erzeugt werden.&lt;/p&gt;&lt;p&gt;Die Anwendung wird nun beendet.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Failed to create the VBoxNamePlaceholderClient COM object.&lt;/p&gt;&lt;p&gt;The application will now terminate.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Das COM-Objekt für VBoxNamePlaceholder konnte nicht erzeugt werden.&lt;/p&gt;&lt;p&gt;Die Anwendung wird nun beendet.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>Failed to set the global VirtualBox extra data for key &lt;i&gt;%1&lt;/i&gt; to value &lt;i&gt;{%2}&lt;/i&gt;.</source>
+        <source>Failed to set the global VBoxNamePlaceholder extra data for key &lt;i&gt;%1&lt;/i&gt; to value &lt;i&gt;{%2}&lt;/i&gt;.</source>
         <translation>Der globale Extradata-Schlüssel &lt;i&gt;%1&lt;/i&gt; konnte nicht auf den Wert &lt;i&gt;{%2}&lt;/i&gt; gesetzt werden.</translation>
     </message>
     <message>
@@ -8316,16 +8316,16 @@
         <translation>Falsches Passwort und/oder Anmeldung nicht möglich.</translation>
     </message>
     <message>
-        <source>&lt;p&gt;A critical error has occurred while running the virtual machine and the machine execution has been stopped.&lt;/p&gt;&lt;p&gt;For help, please see the Community section on &lt;a href=https://www.virtualbox.org&gt;https://www.virtualbox.org&lt;/a&gt; or your support contract. Please provide the contents of the log file &lt;tt&gt;VBox.log&lt;/tt&gt; and the image file &lt;tt&gt;VBox.png&lt;/tt&gt;, which you can find in the &lt;nobr&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/nobr&gt; directory, as well as a description of what you were doing when this error happened. Note that you can also access the above files by selecting &lt;b&gt;Show Log&lt;/b&gt; from the &lt;b&gt;Machine&lt;/b&gt; menu of the main VirtualBox window.&lt;/p&gt;&lt;p&gt;Press &lt;b&gt;OK&lt;/b&gt; if you want to power off the machine or press &lt;b&gt;Ignore&lt;/b&gt; if you want to leave it as is for debugging. Please note that debugging requires special knowledge and tools, so it is recommended to press &lt;b&gt;OK&lt;/b&gt; now.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Ein schwerwiegender Fehler ist aufgetreten, und die Ausführung der virtuellen Maschine wurde unterbrochen.&lt;/p&gt;&lt;p&gt;Zusätzliche Informationen zu diesem Fehler suchen Sie bitte in der Community-Sektion auf &lt;a href=https://www.virtualbox.org&gt;https://www.virtualbox.org&lt;/a&gt; bzw. handeln Sie gemäß Ihres Supportvertrages. Bitte geben Sie die Logdatei &lt;tt&gt;VBox.log&lt;/tt&gt;, den Screenshot &lt;tt&gt;VBox.png&lt;/tt&gt;, den Sie im Verzeichnis &lt;nobr&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/nobr&gt; finden können, sowie eine Beschreibung der Maßnahmen, die zu diesem Fehler führten, weiter. Sie können diese Dateien auch durch Auswahl von &lt;b&gt;Zeige Log...&lt;/b&gt; im Menü &lt;b&gt;Maschine&lt;/b&gt; des Hauptfensters finden.&lt;/p&gt;&lt;p&gt;Wählen Sie &lt;b&gt;OK&lt;/b&gt;, wenn Sie die virtuelle Maschine beenden wollen. Wählen Sie &lt;b&gt;Ignorieren&lt;/b&gt;, wenn Sie diese für Debugging offen lassen wollen. Zum Debuggen sind spezielle Kenntnisse und Tools notwendig, so dass die empfohlene Aktion hier &lt;b&gt;OK&lt;/b&gt; ist.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;A critical error has occurred while running the virtual machine and the machine execution has been stopped.&lt;/p&gt;&lt;p&gt;For help, please see the Community section on &lt;a href=https://www.urlcreate.todo&gt;https://www.urlcreate.todo&lt;/a&gt; or your support contract. Please provide the contents of the log file &lt;tt&gt;VBox.log&lt;/tt&gt; and the image file &lt;tt&gt;VBox.png&lt;/tt&gt;, which you can find in the &lt;nobr&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/nobr&gt; directory, as well as a description of what you were doing when this error happened. Note that you can also access the above files by selecting &lt;b&gt;Show Log&lt;/b&gt; from the &lt;b&gt;Machine&lt;/b&gt; menu of the main VBoxNamePlaceholder window.&lt;/p&gt;&lt;p&gt;Press &lt;b&gt;OK&lt;/b&gt; if you want to power off the machine or press &lt;b&gt;Ignore&lt;/b&gt; if you want to leave it as is for debugging. Please note that debugging requires special knowledge and tools, so it is recommended to press &lt;b&gt;OK&lt;/b&gt; now.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Ein schwerwiegender Fehler ist aufgetreten, und die Ausführung der virtuellen Maschine wurde unterbrochen.&lt;/p&gt;&lt;p&gt;Zusätzliche Informationen zu diesem Fehler suchen Sie bitte in der Community-Sektion auf &lt;a href=https://www.urlcreate.todo&gt;https://www.urlcreate.todo&lt;/a&gt; bzw. handeln Sie gemäß Ihres Supportvertrages. Bitte geben Sie die Logdatei &lt;tt&gt;VBox.log&lt;/tt&gt;, den Screenshot &lt;tt&gt;VBox.png&lt;/tt&gt;, den Sie im Verzeichnis &lt;nobr&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/nobr&gt; finden können, sowie eine Beschreibung der Maßnahmen, die zu diesem Fehler führten, weiter. Sie können diese Dateien auch durch Auswahl von &lt;b&gt;Zeige Log...&lt;/b&gt; im Menü &lt;b&gt;Maschine&lt;/b&gt; des Hauptfensters finden.&lt;/p&gt;&lt;p&gt;Wählen Sie &lt;b&gt;OK&lt;/b&gt;, wenn Sie die virtuelle Maschine beenden wollen. Wählen Sie &lt;b&gt;Ignorieren&lt;/b&gt;, wenn Sie diese für Debugging offen lassen wollen. Zum Debuggen sind spezielle Kenntnisse und Tools notwendig, so dass die empfohlene Aktion hier &lt;b&gt;OK&lt;/b&gt; ist.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;A critical error has occurred while running the virtual machine and the machine execution should be stopped.&lt;/p&gt;&lt;p&gt;For help, please see the Community section on &lt;a href=https://www.virtualbox.org&gt;https://www.virtualbox.org&lt;/a&gt; or your support contract. Please provide the contents of the log file &lt;tt&gt;VBox.log&lt;/tt&gt;, which you can find in the virtual machine log directory, as well as a description of what you were doing when this error happened. Note that you can also access the above file by selecting &lt;b&gt;Show Log&lt;/b&gt; from the &lt;b&gt;Machine&lt;/b&gt; menu of the main VirtualBox window.&lt;/p&gt;&lt;p&gt;Press &lt;b&gt;OK&lt;/b&gt; to power off the machine.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Ein schwerwiegender Fehler ist aufgetreten, und die Ausführung der virtuellen Maschine wurde unterbrochen.&lt;/p&gt;&lt;p&gt;Zusätzliche Informationen zu diesem Fehler suchen Sie bitte in der Community-Sektion auf &lt;a href=https://www.virtualbox.org&gt;https://www.virtualbox.org&lt;/a&gt; bzw. handeln Sie gemäß Ihres Supportvertrages. Bitte geben Sie die Logdatei &lt;tt&gt;VBox.log&lt;/tt&gt; sowie eine Beschreibung der Maßnahmen, die zu diesem Fehler führten, weiter. Sie können diese Dateien auch durch Auswahl von &lt;b&gt;Zeige Log...&lt;/b&gt; im Menü &lt;b&gt;Maschine&lt;/b&gt; des Hauptfensters finden.&lt;/p&gt;&lt;p&gt;Wählen Sie &lt;b&gt;OK&lt;/b&gt;, um die virtuelle Maschine zu beenden.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;A critical error has occurred while running the virtual machine and the machine execution should be stopped.&lt;/p&gt;&lt;p&gt;For help, please see the Community section on &lt;a href=https://www.urlcreate.todo&gt;https://www.urlcreate.todo&lt;/a&gt; or your support contract. Please provide the contents of the log file &lt;tt&gt;VBox.log&lt;/tt&gt;, which you can find in the virtual machine log directory, as well as a description of what you were doing when this error happened. Note that you can also access the above file by selecting &lt;b&gt;Show Log&lt;/b&gt; from the &lt;b&gt;Machine&lt;/b&gt; menu of the main VBoxNamePlaceholder window.&lt;/p&gt;&lt;p&gt;Press &lt;b&gt;OK&lt;/b&gt; to power off the machine.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Ein schwerwiegender Fehler ist aufgetreten, und die Ausführung der virtuellen Maschine wurde unterbrochen.&lt;/p&gt;&lt;p&gt;Zusätzliche Informationen zu diesem Fehler suchen Sie bitte in der Community-Sektion auf &lt;a href=https://www.urlcreate.todo&gt;https://www.urlcreate.todo&lt;/a&gt; bzw. handeln Sie gemäß Ihres Supportvertrages. Bitte geben Sie die Logdatei &lt;tt&gt;VBox.log&lt;/tt&gt; sowie eine Beschreibung der Maßnahmen, die zu diesem Fehler führten, weiter. Sie können diese Dateien auch durch Auswahl von &lt;b&gt;Zeige Log...&lt;/b&gt; im Menü &lt;b&gt;Maschine&lt;/b&gt; des Hauptfensters finden.&lt;/p&gt;&lt;p&gt;Wählen Sie &lt;b&gt;OK&lt;/b&gt;, um die virtuelle Maschine zu beenden.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;A new version of VirtualBox has been released! Version &lt;b&gt;%1&lt;/b&gt; is available at &lt;a href=&quot;https://www.virtualbox.org/&quot;&gt;virtualbox.org&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;You can download this version using the link:&lt;/p&gt;&lt;p&gt;&lt;a href=%2&gt;%3&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Eine neue Version von VirtualBox ist verfügbar! Version &lt;b&gt;%1&lt;/b&gt; ist auf &lt;a href=&quot;https://www.virtualbox.org/&quot;&gt;virtualbox.org&lt;/a&gt; verfügbar.&lt;/p&gt;&lt;p&gt;Sie können diese Version von der folgenden Adresse herunterladen:&lt;/p&gt;&lt;p&gt;&lt;a href=%2&gt;%3&lt;/a&gt;&lt;/p&gt;</translation>
+        <source>&lt;p&gt;A new version of VBoxNamePlaceholder has been released! Version &lt;b&gt;%1&lt;/b&gt; is available at &lt;a href=&quot;https://www.urlcreate.todo/&quot;&gt;urlcreate.todo&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;You can download this version using the link:&lt;/p&gt;&lt;p&gt;&lt;a href=%2&gt;%3&lt;/a&gt;&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Eine neue Version von VBoxNamePlaceholder ist verfügbar! Version &lt;b&gt;%1&lt;/b&gt; ist auf &lt;a href=&quot;https://www.urlcreate.todo/&quot;&gt;urlcreate.todo&lt;/a&gt; verfügbar.&lt;/p&gt;&lt;p&gt;Sie können diese Version von der folgenden Adresse herunterladen:&lt;/p&gt;&lt;p&gt;&lt;a href=%2&gt;%3&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Drag and drop operation from guest to host failed.</source>
@@ -8344,7 +8344,7 @@
         <translation>&lt;p&gt;Eine oder mehrere Abbilder sind momentan nicht zugreifbar. Virtuelle Maschinen, die diese Medien benutzen, können so lange nicht benutzt werden, bis die Medien wieder zugreifbar werden.&lt;/p&gt;&lt;p&gt;Wählen Sie &lt;b&gt;Überprüfen&lt;/b&gt; um den Manager für virtuelle Medien zu öffnen oder wählen Sie &lt;b&gt;Ignorieren&lt;/b&gt;, um dieses Problem zu ignorieren.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Deleting the snapshot will cause the state information saved in it to be lost, and storage data spread over several image files that VirtualBox has created together with the snapshot will be merged into one file. This can be a lengthy process, and the information in the snapshot cannot be recovered.&lt;/p&gt;&lt;/p&gt;Are you sure you want to delete the selected snapshot &lt;b&gt;%1&lt;/b&gt;?&lt;/p&gt;</source>
+        <source>&lt;p&gt;Deleting the snapshot will cause the state information saved in it to be lost, and storage data spread over several image files that VBoxNamePlaceholder has created together with the snapshot will be merged into one file. This can be a lengthy process, and the information in the snapshot cannot be recovered.&lt;/p&gt;&lt;/p&gt;Are you sure you want to delete the selected snapshot &lt;b&gt;%1&lt;/b&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Wenn ein Sicherungspunkt gelöscht wird, dann werden die Zustandsinformationen des Sicherungspunktes verworfen und Dateien, die Differenzinformationen enthalten, zusammengefasst. Dieser Vorgang kann einige Zeit in Anspruch nehmen, und die Information aus dem Sicherungspunkt kann danach nicht mehr wiederhergestellt werden.&lt;/p&gt;&lt;p&gt;Möchten Sie den Sicherungspunkt &lt;b&gt;%1&lt;/b&gt; wirklich löschen?&lt;/p&gt;</translation>
     </message>
     <message>
@@ -8392,8 +8392,8 @@
         <translation>Die Regeln für die Port-Weiterleitung enthalten momentan Fehler. Keine der Gast-Adressen darf leer sein.</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Failed to acquire the VirtualBox COM object.&lt;/p&gt;&lt;p&gt;The application will now terminate.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Das COM-Objekt für VirtualBox konnte nicht erzeugt werden.&lt;/p&gt;&lt;p&gt;Die Anwendung wird nun beendet.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Failed to acquire the VBoxNamePlaceholder COM object.&lt;/p&gt;&lt;p&gt;The application will now terminate.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Das COM-Objekt für VBoxNamePlaceholder konnte nicht erzeugt werden.&lt;/p&gt;&lt;p&gt;Die Anwendung wird nun beendet.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;The reason for this error are most likely wrong permissions of the IPC daemon socket due to an installation problem. Please check the permissions of &lt;font color=blue&gt;&apos;/tmp&apos;&lt;/font&gt; and &lt;font color=blue&gt;&apos;/tmp/.vbox-*-ipc/&apos;&lt;/font&gt;&lt;/p&gt;</source>
@@ -8424,8 +8424,8 @@
         <translation>Die DHCP-Server-Parameter konnten nicht ermittelt werden.</translation>
     </message>
     <message>
-        <source>&lt;p&gt;The &lt;b&gt;VirtualBox Guest Additions&lt;/b&gt; disk image file has been successfully downloaded from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; and saved locally as &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;, &lt;/nobr&gt;but the SHA-256 checksum verification failed.&lt;/p&gt;&lt;p&gt;Please do the download, installation and verification manually.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Das Medium mit den &lt;b&gt;VirtualBox-Gasterweiterungen&lt;/b&gt; wurde erfolgreich von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; heruntergeladen und lokal unter &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;&lt;/nobr&gt; gespeichert. Allerdings schlug die Überprüfung des SHA256-Hashes fehl.&lt;/p&gt;&lt;p&gt;Bitte laden Sie dieses Medium manuell herunter und überprüfen Sie den SHA256-Hash.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;The &lt;b&gt;VBoxNamePlaceholder Guest Additions&lt;/b&gt; disk image file has been successfully downloaded from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; and saved locally as &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;, &lt;/nobr&gt;but the SHA-256 checksum verification failed.&lt;/p&gt;&lt;p&gt;Please do the download, installation and verification manually.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Das Medium mit den &lt;b&gt;VBoxNamePlaceholder-Gasterweiterungen&lt;/b&gt; wurde erfolgreich von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; heruntergeladen und lokal unter &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;&lt;/nobr&gt; gespeichert. Allerdings schlug die Überprüfung des SHA256-Hashes fehl.&lt;/p&gt;&lt;p&gt;Bitte laden Sie dieses Medium manuell herunter und überprüfen Sie den SHA256-Hash.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;The &lt;b&gt;&lt;nobr&gt;%1&lt;/nobr&gt;&lt;/b&gt; has been successfully downloaded from &lt;nobr&gt;&lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;&lt;/nobr&gt; and saved locally as &lt;nobr&gt;&lt;b&gt;%3&lt;/b&gt;, &lt;/nobr&gt;but the SHA-256 checksum verification failed.&lt;/p&gt;&lt;p&gt;Please do the download, installation and verification manually.&lt;/p&gt;</source>
@@ -8445,8 +8445,8 @@
         <translation>Möchten Sie die Dateien &lt;nobr&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/nobr&gt; löschen?</translation>
     </message>
     <message>
-        <source>&lt;p&gt;You are about to install a VirtualBox extension pack. Extension packs complement the functionality of VirtualBox and can contain system level software that could be potentially harmful to your system. Please review the description below and only proceed if you have obtained the extension pack from a trusted source.&lt;/p&gt;&lt;p&gt;&lt;table cellpadding=0 cellspacing=5&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Name:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Version:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Description:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%3&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Sie sind dabei, ein Erweiterungspaket für VirtualBox zu installieren. Erweiterungspakete ergänzen die Funktionalität von VirtualBox und können Systemprogramme enthalten, die Ihr System potentiell gefärden könnten. Bitte kontrollieren Sie die Beschreibung sorgfältig und fahren Sie nur fort, falls Sie das Erweiterungspaket von einer vertrauenswürdigen Quelle erhalten haben.&lt;/p&gt;&lt;p&gt;&lt;table cellpadding=0 cellspacing=5&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Name:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Version:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Beschreibung:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%3&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/p&gt;</translation>
+        <source>&lt;p&gt;You are about to install a VBoxNamePlaceholder extension pack. Extension packs complement the functionality of VBoxNamePlaceholder and can contain system level software that could be potentially harmful to your system. Please review the description below and only proceed if you have obtained the extension pack from a trusted source.&lt;/p&gt;&lt;p&gt;&lt;table cellpadding=0 cellspacing=5&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Name:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Version:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Description:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%3&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Sie sind dabei, ein Erweiterungspaket für VBoxNamePlaceholder zu installieren. Erweiterungspakete ergänzen die Funktionalität von VBoxNamePlaceholder und können Systemprogramme enthalten, die Ihr System potentiell gefärden könnten. Bitte kontrollieren Sie die Beschreibung sorgfältig und fahren Sie nur fort, falls Sie das Erweiterungspaket von einer vertrauenswürdigen Quelle erhalten haben.&lt;/p&gt;&lt;p&gt;&lt;table cellpadding=0 cellspacing=5&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Name:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Version:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Beschreibung:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%3&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;An older version of the extension pack is already installed, would you like to upgrade? &lt;p&gt;%1&lt;/p&gt;&lt;p&gt;&lt;table cellpadding=0 cellspacing=5&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Name:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;New Version:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Current Version:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Description:&amp;nbsp;&amp;nbsp;&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%5&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/p&gt;</source>
@@ -8493,8 +8493,8 @@
         <translation>&lt;p&gt;Die Änderungen die Sie vornehmen möchten erfordern, dass diese Festplatte von der Maschine abgelöst wird.&lt;/p&gt;&lt;p&gt;Sind Sie sicher, dass Sie die Festplatte &lt;nobr&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/nobr&gt; ablösen wollen?&lt;/p&gt;&lt;p&gt;Diese wird dann von den folgenden Maschinen abgelöst: &lt;b&gt;%2&lt;/b&gt;.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;b&gt;%1&lt;/b&gt; is an option for the VirtualBox VM runner (VirtualBoxVM) application, not the VirtualBox Manager.</source>
-        <translation>&lt;b&gt;%1&lt;/b&gt; ist eine Option für die VirtualBox VM-Ausführungs-Anwendung (VirtualBoxVM), nicht den VirtualBox Manager.</translation>
+        <source>&lt;b&gt;%1&lt;/b&gt; is an option for the VBoxNamePlaceholder VM runner (VBoxNamePlaceholderVM) application, not the VBoxNamePlaceholder Manager.</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; ist eine Option für die VBoxNamePlaceholder VM-Ausführungs-Anwendung (VBoxNamePlaceholderVM), nicht den VBoxNamePlaceholder Manager.</translation>
     </message>
     <message>
         <source>&lt;p&gt;You must specify a machine to start, using the command line.&lt;/p&gt;&lt;p&gt;%1&lt;/p&gt;</source>
@@ -8502,8 +8502,8 @@
         <translation>&lt;p&gt;Eine Maschine auf der Kommandozeile angeben um diese zu starten.&lt;/p&gt;&lt;p&gt;%1&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;tr&gt;&lt;td&gt;Usage: VirtualBoxVM --startvm &amp;lt;name|UUID&amp;gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Starts the VirtualBox virtual machine with the given name or unique identifier (UUID).&lt;/td&gt;&lt;/tr&gt;</source>
-        <translation>&lt;tr&gt;&lt;td&gt;Verwendung: VirtualBoxVM --startvm &amp;lt;name|UUID&amp;gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Startet die VirtualBox VM mit dem angegebenen Namen oder Unique Identifier (UUID).&lt;/td&gt;&lt;/tr&gt;</translation>
+        <source>&lt;tr&gt;&lt;td&gt;Usage: VBoxNamePlaceholderVM --startvm &amp;lt;name|UUID&amp;gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Starts the VBoxNamePlaceholder virtual machine with the given name or unique identifier (UUID).&lt;/td&gt;&lt;/tr&gt;</source>
+        <translation>&lt;tr&gt;&lt;td&gt;Verwendung: VBoxNamePlaceholderVM --startvm &amp;lt;name|UUID&amp;gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Startet die VBoxNamePlaceholder VM mit dem angegebenen Namen oder Unique Identifier (UUID).&lt;/td&gt;&lt;/tr&gt;</translation>
     </message>
     <message>
         <source>Failed to acquire cloud provider manager parameter.</source>
@@ -8538,8 +8538,8 @@
         <translation>&lt;p&gt;Das Cloud-Profil &lt;nobr&gt;&lt;b&gt;%1&lt;/b&gt; entfernen?&lt;/nobr&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Do you want to import cloud profiles from external files?&lt;/p&gt;&lt;p&gt;VirtualBox cloud profiles will be overwritten and their data will be lost.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Cloud-Profile von externen Dateien importieren?&lt;/p&gt;&lt;p&gt;Die Cloud-Profile von VirtualBox werden dann überschrieben und dazugehörige Daten werden gelöscht.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Do you want to import cloud profiles from external files?&lt;/p&gt;&lt;p&gt;VBoxNamePlaceholder cloud profiles will be overwritten and their data will be lost.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Cloud-Profile von externen Dateien importieren?&lt;/p&gt;&lt;p&gt;Die Cloud-Profile von VBoxNamePlaceholder werden dann überschrieben und dazugehörige Daten werden gelöscht.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Import</source>
@@ -8893,12 +8893,12 @@
         <translation>Falsche Farbtiefe ...</translation>
     </message>
     <message>
-        <source>VirtualBox failure ...</source>
-        <translation>VirtualBox-Fehler ...</translation>
+        <source>VBoxNamePlaceholder failure ...</source>
+        <translation>VBoxNamePlaceholder-Fehler ...</translation>
     </message>
     <message>
-        <source>Failed to acquire VirtualBox parameter.</source>
-        <translation>Fehler beim Abrufen von VirtualBox-Parametern.</translation>
+        <source>Failed to acquire VBoxNamePlaceholder parameter.</source>
+        <translation>Fehler beim Abrufen von VBoxNamePlaceholder-Parametern.</translation>
     </message>
     <message>
         <source>Appliance failure ...</source>
@@ -9431,36 +9431,36 @@
         <translation>&lt;p&gt;Um eine VISO-Datei zu öffnen, müssen Sie den aktuellen Inhalt verwerfen.&lt;/p&gt;&lt;p&gt;Sind Sie sicher, dass Sie fortfahren möchten?&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;The &lt;b&gt;VirtualBox Guest Additions&lt;/b&gt; disk image file has been successfully downloaded from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; and saved locally as &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Do you wish to continue with Guest Additions installation?&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Die &lt;b&gt;VirtualBox Guest Additions&lt;/b&gt; wurde erfolgreich von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; heruntergeladen und lokal als &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt; gespeichert.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Möchten Sie mit der Installation der Guest Additions fortfahren?&lt;/p&gt;</translation>
+        <source>&lt;p&gt;The &lt;b&gt;VBoxNamePlaceholder Guest Additions&lt;/b&gt; disk image file has been successfully downloaded from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; and saved locally as &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Do you wish to continue with Guest Additions installation?&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Die &lt;b&gt;VBoxNamePlaceholder Guest Additions&lt;/b&gt; wurde erfolgreich von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; heruntergeladen und lokal als &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt; gespeichert.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Möchten Sie mit der Installation der Guest Additions fortfahren?&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Could not find the &lt;b&gt;VirtualBox User Guide&lt;/b&gt; &lt;nobr&gt;&lt;b&gt;%1&lt;/b&gt;.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Do you wish to download this file from the Internet?&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Das &lt;b&gt;VirtualBox-Benutzerhandbuch&lt;/b&gt; &lt;nobr&gt;&lt;b&gt;%1&lt;/b&gt; konnte nicht gefunden werden.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Möchten Sie dieses nun aus dem Internet herunterladen?&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Could not find the &lt;b&gt;VBoxNamePlaceholder User Guide&lt;/b&gt; &lt;nobr&gt;&lt;b&gt;%1&lt;/b&gt;.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Do you wish to download this file from the Internet?&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Das &lt;b&gt;VBoxNamePlaceholder-Benutzerhandbuch&lt;/b&gt; &lt;nobr&gt;&lt;b&gt;%1&lt;/b&gt; konnte nicht gefunden werden.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Möchten Sie dieses nun aus dem Internet herunterladen?&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Are you sure you want to download the &lt;b&gt;VirtualBox User Guide&lt;/b&gt; from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; (size %2 bytes)?&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Möchten Sie wirklich das &lt;b&gt;VirtualBox-Benutzerhandbuch&lt;/b&gt; von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; (Größe %2 Bytes) herunterladen?&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Are you sure you want to download the &lt;b&gt;VBoxNamePlaceholder User Guide&lt;/b&gt; from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; (size %2 bytes)?&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Möchten Sie wirklich das &lt;b&gt;VBoxNamePlaceholder-Benutzerhandbuch&lt;/b&gt; von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; (Größe %2 Bytes) herunterladen?&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;The VirtualBox User Guide has been successfully downloaded from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; but can&apos;t be saved locally as &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Please choose another location for that file.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Das VirtualBox-Benutzerhandbuch wurde erfolgreich von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; heruntergeladen, kann aber nicht lokal als &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt; gespeichert werden.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Bitte wählen Sie einen anderen Speicherort für die Datei.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;The VBoxNamePlaceholder User Guide has been successfully downloaded from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; but can&apos;t be saved locally as &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Please choose another location for that file.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Das VBoxNamePlaceholder-Benutzerhandbuch wurde erfolgreich von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; heruntergeladen, kann aber nicht lokal als &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt; gespeichert werden.&lt;/nobr&gt;&lt;/p&gt;&lt;p&gt;Bitte wählen Sie einen anderen Speicherort für die Datei.&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>VirtualBox is not currently allowed to access USB devices.  You can change this by adding your user to the &apos;vboxusers&apos; group.  Please see the user guide for a more detailed explanation</source>
-        <translation>VirtualBox kann nicht auf USB-Geräte zugreifen. Dieses Problem kann dadurch gelöst werden, indem der aktuelle Nutzer Mitglied der Gruppe &apos;vboxusers&apos; wird. In der Dokumentation finden Sie weitere Erläuterungen</translation>
+        <source>VBoxNamePlaceholder is not currently allowed to access USB devices.  You can change this by adding your user to the &apos;vboxusers&apos; group.  Please see the user guide for a more detailed explanation</source>
+        <translation>VBoxNamePlaceholder kann nicht auf USB-Geräte zugreifen. Dieses Problem kann dadurch gelöst werden, indem der aktuelle Nutzer Mitglied der Gruppe &apos;vboxusers&apos; wird. In der Dokumentation finden Sie weitere Erläuterungen</translation>
     </message>
     <message>
-        <source>VirtualBox is not currently allowed to access USB devices.  You can change this by allowing your user to access the &apos;usbfs&apos; folder and files.  Please see the user guide for a more detailed explanation</source>
-        <translation>VirtualBox kann nicht auf USB-Geräte zugreifen. Dieses Problem wird gelöst, wenn der aktuelle Nutzer auf die Dateien und Order des USB-Dateisystems (usbfs) zugreifen kann. In der Dokumentation finden Sie eine genauere Erklärung</translation>
+        <source>VBoxNamePlaceholder is not currently allowed to access USB devices.  You can change this by allowing your user to access the &apos;usbfs&apos; folder and files.  Please see the user guide for a more detailed explanation</source>
+        <translation>VBoxNamePlaceholder kann nicht auf USB-Geräte zugreifen. Dieses Problem wird gelöst, wenn der aktuelle Nutzer auf die Dateien und Order des USB-Dateisystems (usbfs) zugreifen kann. In der Dokumentation finden Sie eine genauere Erklärung</translation>
     </message>
     <message>
         <source>User guide downloaded ...</source>
         <translation>Benutzerhandbuch heruntergeladen ...</translation>
     </message>
     <message>
-        <source>&lt;p&gt;The VirtualBox User Guide has been successfully downloaded from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; and saved locally as &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;.&lt;/nobr&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Das VirtualBox-Benutzerhandbuch wurde erfolgreich von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; heruntergeladen und lokal unter &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;&lt;/nobr&gt; gespeichert.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;The VBoxNamePlaceholder User Guide has been successfully downloaded from &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; and saved locally as &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;.&lt;/nobr&gt;&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Das VBoxNamePlaceholder-Benutzerhandbuch wurde erfolgreich von &lt;nobr&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;&lt;/nobr&gt; heruntergeladen und lokal unter &lt;nobr&gt;&lt;b&gt;%2&lt;/b&gt;&lt;/nobr&gt; gespeichert.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Platform failure ...</source>
@@ -10002,8 +10002,8 @@
         <translation>Adapter-&amp;Typ</translation>
     </message>
     <message>
-        <source>Virtual network adapter type. Depending on this value, VirtualBox will provide different network hardware to the virtual machine.</source>
-        <translation>Typ des virtuellen Netzwerkadapters. Abhängig von diesem Wert stellt VirtualBox der virtuellen Maschine unterschiedliche Netzwerkhardware zur Verfügung.</translation>
+        <source>Virtual network adapter type. Depending on this value, VBoxNamePlaceholder will provide different network hardware to the virtual machine.</source>
+        <translation>Typ des virtuellen Netzwerkadapters. Abhängig von diesem Wert stellt VBoxNamePlaceholder der virtuellen Maschine unterschiedliche Netzwerkhardware zur Verfügung.</translation>
     </message>
     <message>
         <source>&amp;Promiscuous Mode</source>
@@ -11062,16 +11062,16 @@
         <translation>&amp;Manuelle Proxy-Konfiguration</translation>
     </message>
     <message>
-        <source>VirtualBox will try to auto-detect host proxy settings for tasks like downloading Guest Additions from the network or checking for updates</source>
-        <translation>VirtualBox versucht, die Proxy-Einstellungen des Hosts für Aufgaben wie das Herunterladen von Guest Additions aus dem Netzwerk oder die Suche nach Updates automatisch zu erkennen</translation>
+        <source>VBoxNamePlaceholder will try to auto-detect host proxy settings for tasks like downloading Guest Additions from the network or checking for updates</source>
+        <translation>VBoxNamePlaceholder versucht, die Proxy-Einstellungen des Hosts für Aufgaben wie das Herunterladen von Guest Additions aus dem Netzwerk oder die Suche nach Updates automatisch zu erkennen</translation>
     </message>
     <message>
-        <source>VirtualBox will use direct Internet connection for tasks like downloading Guest Additions from the network or checking for updates</source>
-        <translation>VirtualBox verwendet eine direkte Internetverbindung für Aufgaben wie das Herunterladen von Guest Additions aus dem Netzwerk oder die Suche nach Updates</translation>
+        <source>VBoxNamePlaceholder will use direct Internet connection for tasks like downloading Guest Additions from the network or checking for updates</source>
+        <translation>VBoxNamePlaceholder verwendet eine direkte Internetverbindung für Aufgaben wie das Herunterladen von Guest Additions aus dem Netzwerk oder die Suche nach Updates</translation>
     </message>
     <message>
-        <source>VirtualBox will use the proxy settings supplied for tasks like downloading Guest Additions from the network or checking for updates</source>
-        <translation>VirtualBox verwendet die angegebenen Proxy-Einstellungen für Aufgaben wie das Herunterladen von Guest Additions aus dem Netzwerk oder die Suche nach Updates</translation>
+        <source>VBoxNamePlaceholder will use the proxy settings supplied for tasks like downloading Guest Additions from the network or checking for updates</source>
+        <translation>VBoxNamePlaceholder verwendet die angegebenen Proxy-Einstellungen für Aufgaben wie das Herunterladen von Guest Additions aus dem Netzwerk oder die Suche nach Updates</translation>
     </message>
     <message>
         <source>&amp;URL</source>
@@ -11124,8 +11124,8 @@
         <translation>&lt;i&gt;Ungefährt %1 MB pro Videominute&lt;/i&gt;</translation>
     </message>
     <message>
-        <source>VirtualBox will record the virtual machine session as a video file</source>
-        <translation>VirtualBox zeichnet die Sitzung der virtuellen Maschine als Videodatei auf</translation>
+        <source>VBoxNamePlaceholder will record the virtual machine session as a video file</source>
+        <translation>VBoxNamePlaceholder zeichnet die Sitzung der virtuellen Maschine als Videodatei auf</translation>
     </message>
     <message>
         <source>Recording &amp;Mode</source>
@@ -11140,8 +11140,8 @@
         <translation>Datei&amp;pfad</translation>
     </message>
     <message>
-        <source>The filename VirtualBox uses to save the recorded content</source>
-        <translation>Der Dateiname, den VirtualBox zum Speichern der aufgezeichneten Inhalte verwendet</translation>
+        <source>The filename VBoxNamePlaceholder uses to save the recorded content</source>
+        <translation>Der Dateiname, den VBoxNamePlaceholder zum Speichern der aufgezeichneten Inhalte verwendet</translation>
     </message>
     <message>
         <source>Frame Si&amp;ze</source>
@@ -11495,8 +11495,8 @@
 <context>
     <name>UIShortcutConfigurationEditor</name>
     <message>
-        <source>&amp;VirtualBox Manager</source>
-        <translation>&amp;VirtualBox-Manager</translation>
+        <source>&amp;VBoxNamePlaceholder Manager</source>
+        <translation>&amp;VBoxNamePlaceholder-Manager</translation>
     </message>
     <message>
         <source>Virtual &amp;Machine</source>
@@ -12449,8 +12449,8 @@
 <context>
     <name>UIToolsView</name>
     <message>
-        <source>Contains a list of VirtualBox tools.</source>
-        <translation>Enthält eine Liste von VirtualBox-Werkzeugen.</translation>
+        <source>Contains a list of VBoxNamePlaceholder tools.</source>
+        <translation>Enthält eine Liste von VBoxNamePlaceholder-Werkzeugen.</translation>
     </message>
 </context>
 <context>
@@ -12923,24 +12923,24 @@
         <translation>Alle stabilen Versionen, &amp;Vorabversionen und Testversionen</translation>
     </message>
     <message>
-        <source>Notify about stable updates to VirtualBox</source>
-        <translation>Über stabile Updates für VirtualBox benachrichtigen</translation>
+        <source>Notify about stable updates to VBoxNamePlaceholder</source>
+        <translation>Über stabile Updates für VBoxNamePlaceholder benachrichtigen</translation>
     </message>
     <message>
-        <source>Notify about all new VirtualBox releases</source>
-        <translation>Über alle neuen VirtualBox-Versionen benachrichtigen</translation>
+        <source>Notify about all new VBoxNamePlaceholder releases</source>
+        <translation>Über alle neuen VBoxNamePlaceholder-Versionen benachrichtigen</translation>
     </message>
     <message>
-        <source>Notify about all new VirtualBox releases and pre-release versions of VirtualBox</source>
-        <translation>Über alle neuen VirtualBox-Versionen und Vorabversionen von VirtualBox benachrichtigen</translation>
+        <source>Notify about all new VBoxNamePlaceholder releases and pre-release versions of VBoxNamePlaceholder</source>
+        <translation>Über alle neuen VBoxNamePlaceholder-Versionen und Vorabversionen von VBoxNamePlaceholder benachrichtigen</translation>
     </message>
     <message>
-        <source>Notify about all new VirtualBox releases, pre-release versions and testing builds of VirtualBox.</source>
-        <translation>Über alle neuen VirtualBox-Versionen, Vorabversionen und Testversionen von VirtualBox benachrichtigen.</translation>
+        <source>Notify about all new VBoxNamePlaceholder releases, pre-release versions and testing builds of VBoxNamePlaceholder.</source>
+        <translation>Über alle neuen VBoxNamePlaceholder-Versionen, Vorabversionen und Testversionen von VBoxNamePlaceholder benachrichtigen.</translation>
     </message>
     <message>
-        <source>Periodically connect to the VirtualBox website and check whether a new VirtualBox version is available</source>
-        <translation>Regelmäßig mit der VirtualBox-Website verbinden und überprüfen, ob eine neue VirtualBox-Version verfügbar ist</translation>
+        <source>Periodically connect to the VBoxNamePlaceholder website and check whether a new VBoxNamePlaceholder version is available</source>
+        <translation>Regelmäßig mit der VBoxNamePlaceholder-Website verbinden und überprüfen, ob eine neue VBoxNamePlaceholder-Version verfügbar ist</translation>
     </message>
     <message>
         <source>&amp;Once per</source>
@@ -13183,8 +13183,8 @@
         <translation>die virtuelle Maschine im Hintergrund &amp;weiterlaufen lassen</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Close the virtual machine windows but keep the virtual machine running.&lt;/p&gt;&lt;p&gt;You can use the VirtualBox Manager to return to running the virtual machine in a window.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Schließt das Fenster der virtuellen Maschine, beendet aber die virtuelle Maschine nicht.&lt;/p&gt;&lt;p&gt;Sie können sich mit Hilfe des VirtualBox-Managers wieder mit der virtuellen Maschine verbinden.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Close the virtual machine windows but keep the virtual machine running.&lt;/p&gt;&lt;p&gt;You can use the VBoxNamePlaceholder Manager to return to running the virtual machine in a window.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Schließt das Fenster der virtuellen Maschine, beendet aber die virtuelle Maschine nicht.&lt;/p&gt;&lt;p&gt;Sie können sich mit Hilfe des VBoxNamePlaceholder-Managers wieder mit der virtuellen Maschine verbinden.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;Sends the ACPI power button press event to the virtual machine.&lt;/p&gt;&lt;p&gt;Normally, the guest operating system running inside the virtual machine will detect this event and perform a clean shutdown procedure. This is a recommended way to turn off the virtual machine because all applications running inside it will get a chance to save their data and state.&lt;/p&gt;&lt;p&gt;If the machine doesn&apos;t respond to this action then the guest operating system may be misconfigured or doesn&apos;t understand ACPI power button events at all. In this case you should select the &lt;b&gt;Power off the machine&lt;/b&gt; action to stop virtual machine execution.&lt;/p&gt;</source>
@@ -13612,8 +13612,8 @@
         <translation>Lesezeichen</translation>
     </message>
     <message>
-        <source>Save VirtualBox Log As</source>
-        <translation>VirtualBox Log-Datei sichern als</translation>
+        <source>Save VBoxNamePlaceholder Log As</source>
+        <translation>VBoxNamePlaceholder Log-Datei sichern als</translation>
     </message>
     <message>
         <source>Go to the next bookmark</source>
@@ -14442,8 +14442,8 @@
         <translation>Appliance-Einstellungen</translation>
     </message>
     <message>
-        <source>These are the virtual machines contained in the appliance and the suggested settings of the imported VirtualBox machines. You can change many of the properties shown by double-clicking on the items and disable others using the check boxes below.</source>
-        <translation>Dies sind die in der Appliance beschriebenen virtuellen Maschinen mit den entsprechenden Abbildungen für den Import in VirtualBox. Sie können Änderungen an vielen dieser Einstellungen mittels Doppelklick bzw. duch Auswahl der entsprechenden Checkbox ändern.</translation>
+        <source>These are the virtual machines contained in the appliance and the suggested settings of the imported VBoxNamePlaceholder machines. You can change many of the properties shown by double-clicking on the items and disable others using the check boxes below.</source>
+        <translation>Dies sind die in der Appliance beschriebenen virtuellen Maschinen mit den entsprechenden Abbildungen für den Import in VBoxNamePlaceholder. Sie können Änderungen an vielen dieser Einstellungen mittels Doppelklick bzw. duch Auswahl der entsprechenden Checkbox ändern.</translation>
     </message>
     <message>
         <source>Import Virtual Appliance</source>
@@ -14578,8 +14578,8 @@
         <translation>Bitte wählen Sie eines der Cloud-Service-Profile aus, von denen Sie sich registriert haben, um virtuelle Maschinen zu importieren. Die entsprechende Maschinenliste wird aktualisiert. Um fortzufahren, wählen Sie unten eine der zu importierenden Maschinen aus.</translation>
     </message>
     <message>
-        <source>Please choose a file to import the virtual appliance from.  VirtualBox currently supports importing appliances saved in the Open Virtualization Format (OVF).  To continue, select the file to import below.</source>
-        <translation>Bitte wählen Sie eine Datei aus, aus der die virtuelle Appliance importiert werden soll. VirtualBox unterstützt derzeit den Import von Appliances, die im Open Virtualization Format (OVF) gespeichert sind. Um fortzufahren, wählen Sie unten die zu importierende Datei aus.</translation>
+        <source>Please choose a file to import the virtual appliance from.  VBoxNamePlaceholder currently supports importing appliances saved in the Open Virtualization Format (OVF).  To continue, select the file to import below.</source>
+        <translation>Bitte wählen Sie eine Datei aus, aus der die virtuelle Appliance importiert werden soll. VBoxNamePlaceholder unterstützt derzeit den Import von Appliances, die im Open Virtualization Format (OVF) gespeichert sind. Um fortzufahren, wählen Sie unten die zu importierende Datei aus.</translation>
     </message>
     <message>
         <source>Selects cloud profile.</source>
@@ -14839,7 +14839,7 @@
         <translation>Benutzername und Passwort</translation>
     </message>
     <message>
-        <source>The ISO file to install the VirtualBox Guest Additions</source>
+        <source>The ISO file to install the VBoxNamePlaceholder Guest Additions</source>
         <translation>Installationsmedium (ISO-Datei) für die Installation der Gasterweiterungen</translation>
     </message>
     <message>
@@ -14851,8 +14851,8 @@
         <translation>&amp;Gasterweiterungen installieren</translation>
     </message>
     <message>
-        <source>Install the VirtualBox Guest Additions on the guest OS</source>
-        <translation>VirtualBox Gasterweiterungen auf dem Gastbetriebssystem installieren</translation>
+        <source>Install the VBoxNamePlaceholder Guest Additions on the guest OS</source>
+        <translation>VBoxNamePlaceholder Gasterweiterungen auf dem Gastbetriebssystem installieren</translation>
     </message>
     <message>
         <source>OS Installation Options</source>
@@ -14887,7 +14887,7 @@
         <translation type="unfinished">Die ISO-Datei ist an die VM angehängt, sodass Sie das Betriebssystem automatisch installieren können</translation>
     </message>
     <message>
-        <source>VirtualBox can&apos;t install an OS from the selected ISO. OS cannot be determined, the guest OS will need to be installed manually.</source>
+        <source>VBoxNamePlaceholder can&apos;t install an OS from the selected ISO. OS cannot be determined, the guest OS will need to be installed manually.</source>
         <translation>Der Betriebssystemtyp kann nicht anhand des ausgewählten ISO bestimmt werden, das Gastbetriebssystem muss manuell installiert werden.</translation>
     </message>
     <message>
@@ -14895,8 +14895,8 @@
         <translation>Dieser Betriebssystemtyp kann nicht unbeaufsichtigt installiert werden. Die Installation muss manuell durchgeführt werden.</translation>
     </message>
     <message>
-        <source>VirtualBox will install the OS using an unattended installation when the VM is created. Supply the required information in the following steps.</source>
-        <translation>VirtualBox installiert das Betriebssystem bei der Erstellung der VM im Rahmen einer unbeaufsichtigten Installation. Geben Sie die erforderlichen Informationen in den folgenden Schritten an.</translation>
+        <source>VBoxNamePlaceholder will install the OS using an unattended installation when the VM is created. Supply the required information in the following steps.</source>
+        <translation>VBoxNamePlaceholder installiert das Betriebssystem bei der Erstellung der VM im Rahmen einer unbeaufsichtigten Installation. Geben Sie die erforderlichen Informationen in den folgenden Schritten an.</translation>
     </message>
     <message>
         <source>Virtual machine name cannot be empty</source>
@@ -15034,12 +15034,12 @@
 <context>
     <name>VBoxAboutDlg</name>
     <message>
-        <source>VirtualBox - About</source>
-        <translation>VirtualBox - Über</translation>
+        <source>VBoxNamePlaceholder - About</source>
+        <translation>VBoxNamePlaceholder - Über</translation>
     </message>
     <message>
-        <source>VirtualBox Graphical User Interface</source>
-        <translation>VirtualBox graphische Benutzeroberfläche</translation>
+        <source>VBoxNamePlaceholder Graphical User Interface</source>
+        <translation>VBoxNamePlaceholder graphische Benutzeroberfläche</translation>
     </message>
     <message>
         <source>Version %1</source>
@@ -15049,8 +15049,8 @@
 <context>
     <name>VBoxLicenseViewer</name>
     <message>
-        <source>VirtualBox License</source>
-        <translation>VirtualBox-Lizenz</translation>
+        <source>VBoxNamePlaceholder License</source>
+        <translation>VBoxNamePlaceholder-Lizenz</translation>
     </message>
     <message>
         <source>I &amp;Agree</source>

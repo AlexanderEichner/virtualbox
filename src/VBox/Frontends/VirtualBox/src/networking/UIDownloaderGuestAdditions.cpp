@@ -53,9 +53,9 @@ UIDownloaderGuestAdditions::UIDownloaderGuestAdditions()
 
     /* Prepare source/target: */
     const QString strSourceName = QString("%1_%2.iso").arg(GUI_GuestAdditionsName, strVersion);
-    const QString strSourcePath = QString("https://download.virtualbox.org/virtualbox/%1/").arg(strVersion);
+    const QString strSourcePath = QString("https://download.urlcreate.todo/%1/").arg(strVersion);
     const QString strSource = strSourcePath + strSourceName;
-    const QString strPathSHA256SumsFile = QString("https://download.virtualbox.org/virtualbox/%1/SHA256SUMS").arg(strVersion);
+    const QString strPathSHA256SumsFile = QString("https://download.urlcreate.todo/%1/SHA256SUMS").arg(strVersion);
     const QString strTarget = QDir(gpGlobalSession->homeFolder()).absoluteFilePath(QString("%1.tmp").arg(strSourceName));
 
     /* Set source/target: */
@@ -66,7 +66,7 @@ UIDownloaderGuestAdditions::UIDownloaderGuestAdditions()
 
 QString UIDownloaderGuestAdditions::description() const
 {
-    return UIDownloader::description().arg(tr("VirtualBox Guest Additions"));
+    return UIDownloader::description().arg(tr("VBoxNamePlaceholder Guest Additions"));
 }
 
 bool UIDownloaderGuestAdditions::askForDownloadingConfirmation(UINetworkReply *pReply)

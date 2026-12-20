@@ -58,7 +58,7 @@
 
 UINewVersionChecker::UINewVersionChecker(bool fForcedCall)
     : m_fForcedCall(fForcedCall)
-    , m_url("https://update.virtualbox.org/query.php")
+    , m_url("https://update.urlcreate.todo/query.php")
 {
 }
 
@@ -84,7 +84,7 @@ void UINewVersionChecker::start()
     }
     url.addQueryItem("count", QString::number(gEDataManager->applicationUpdateCheckCounter()));
     url.addQueryItem("branch", VBoxUpdateData(gEDataManager->applicationUpdateData()).updateChannelName());
-    const QString strUserAgent(QString("VirtualBox %1 <%2>").arg(gpGlobalSession->virtualBox().GetVersion()).arg(platformInfo()));
+    const QString strUserAgent(QString("VBoxNamePlaceholder %1 <%2>").arg(gpGlobalSession->virtualBox().GetVersion()).arg(platformInfo()));
     AssertMsgFailed(("TODO: Check the user agent string (HW: xxx). Code is currently orphaned and can't be tested.\n"
                      "User-Agent: %s\n", strUserAgent.toUtf8().constData()));
 

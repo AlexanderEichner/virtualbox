@@ -165,7 +165,7 @@ void VBoxLicenseViewer::showEvent(QShowEvent *pEvent)
 void VBoxLicenseViewer::sltRetranslateUI()
 {
     /* Translate dialog title: */
-    setWindowTitle(tr("VirtualBox License"));
+    setWindowTitle(tr("VBoxNamePlaceholder License"));
 
     /* Translate buttons: */
     m_pButtonAgree->setText(tr("I &Agree"));

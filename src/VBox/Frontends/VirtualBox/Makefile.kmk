@@ -65,11 +65,11 @@ include $(PATH_SUB_CURRENT)/nls/ApprovedLanguages.kmk
 ifdef VBOX_WITH_HARDENING
  VirtualBoxHardenedVM_TEMPLATE = VBoxR3HardenedExe
  VirtualBoxHardenedVM_INST.darwin = $(INST_VIRTUALBOX)Contents/Resources/VirtualBoxVM.app/Contents/MacOS/
- VirtualBoxHardenedVM_NAME = VirtualBoxVM
+ VirtualBoxHardenedVM_NAME = VBoxNamePlaceholderVM
  VirtualBoxHardenedVM_DEFS += $(if $(VBOX_WITH_DRIVERLESS_NEM_FALLBACK),VBOX_WITH_DRIVERLESS_NEM_FALLBACK,)
  VirtualBoxHardenedVM_SOURCES = src/hardenedmain.cpp
  VirtualBoxHardenedVM_LDFLAGS.win = /SUBSYSTEM:$(if-expr "$(KBUILD_TYPE)" != "release",console,windows)
- $(call VBOX_SET_VER_INFO_EXE,VirtualBoxHardenedVM,VirtualBox Virtual Machine,$(VBOX_WINDOWS_ICON_FILE))
+ $(call VBOX_SET_VER_INFO_EXE,VirtualBoxHardenedVM,VBoxNamePlaceholder Virtual Machine,$(VBOX_WINDOWS_ICON_FILE))
 endif
 
 
@@ -102,7 +102,7 @@ endif
 # VirtualBox Manager Application
 #
 VirtualBox_TEMPLATE      := VBoxQtGuiExe
-VirtualBox_NAME           = VirtualBox
+VirtualBox_NAME           = VBoxNamePlaceholder
 VirtualBox_DEPS           = $(UICommon_0_OUTDIR)/include/COMWrappers
 VirtualBox_SDKS.win       = ReorderCompilerIncs $(VBOX_WINPSDK) $(VBOX_WINDDK)
 VirtualBox_DEFS           =
@@ -164,9 +164,9 @@ endif
 # VirtualBox Virtual Machine Application
 #
 VirtualBoxVM_TEMPLATE       := $(if $(VBOX_WITH_HARDENING),VBoxQtGuiDll,VBoxQtGuiSignedExe)
-VirtualBoxVM_NAME           = VirtualBoxVM
+VirtualBoxVM_NAME           = VBoxNamePlaceholderVM
 ifndef VBOX_WITH_HARDENING
- VirtualBoxVM_INST.darwin   = $(INST_VIRTUALBOX)Contents/Resources/VirtualBoxVM.app/Contents/MacOS/
+ VirtualBoxVM_INST.darwin   = $(INST_VIRTUALBOX)Contents/Resources/VBoxNamePlaceholderVM.app/Contents/MacOS/
 endif
 VirtualBoxVM_DEPS           = $(UICommon_0_OUTDIR)/include/COMWrappers
 VirtualBoxVM_SDKS.win       = ReorderCompilerIncs $(VBOX_WINPSDK) $(VBOX_WINDDK)
@@ -435,7 +435,7 @@ endif
 ifndef VBOX_WITH_PARFAIT
  VirtualBoxVM_LDFLAGS.darwin = \
  	$(if $(VBOX_WITH_HARDENING) \
- 		,-install_name $(VBOX_DYLD_EXECUTABLE_PATH)/VirtualBoxVM.dylib \
+ 		,-install_name $(VBOX_DYLD_EXECUTABLE_PATH)/VBoxNamePlaceholderVM.dylib \
  		,-rpath @executable_path/../../../../MacOS \
  		-rpath @executable_path/../../../../Frameworks) \
  	-framework AppKit -framework Carbon -framework IOKit
@@ -1223,7 +1223,7 @@ endif
 VirtualBox_SOURCES.win += \
 	src/platform/win/UIDesktopServices_win.cpp
 
-$(call VBOX_SET_VER_INFO_EXE,VirtualBox,VirtualBox Manager,$(VBOX_WINDOWS_ICON_FILE),VirtualBoxGUI)
+$(call VBOX_SET_VER_INFO_EXE,VBoxNamePlaceholder,VBoxNamePlaceholder Manager,$(VBOX_WINDOWS_ICON_FILE),VBoxNamePlaceholderGUI)
 
 
 #
@@ -1303,9 +1303,9 @@ if1of ($(KBUILD_TARGET), freebsd linux netbsd openbsd solaris) # U*nix
 endif
 
 ifdef VBOX_WITH_HARDENING
- $(call VBOX_SET_VER_INFO_DLL,VirtualBoxVM,VirtualBox Virtual Machine (dll),$(VBOX_WINDOWS_ICON_FILE))
+ $(call VBOX_SET_VER_INFO_DLL,VBoxNamePlaceholderVM,VBoxNamePlaceholder Virtual Machine (dll),$(VBOX_WINDOWS_ICON_FILE))
 else
- $(call VBOX_SET_VER_INFO_EXE,VirtualBoxVM,VirtualBox Virtual Machine,$(VBOX_WINDOWS_ICON_FILE))
+ $(call VBOX_SET_VER_INFO_EXE,VBoxNamePlaceholderVM,VBoxNamePlaceholder Virtual Machine,$(VBOX_WINDOWS_ICON_FILE))
 endif
 
 
@@ -1610,11 +1610,11 @@ endif
 # Deployment.
 #
 if defined(VBOX_WITH_ORACLE_QT) || defined(VBOX_WITH_QT_PAYLOAD)
- INSTALLS.linux += VirtualBox.qt.conf
- INSTALLS.solaris += VirtualBox.qt.conf
- VirtualBox.qt.conf_INST = $(INST_BIN)
- VirtualBox.qt.conf_MODE = 644
- VirtualBox.qt.conf_SOURCES = $(VirtualBox_0_OUTDIR)/qt.conf=>qt.conf
+ INSTALLS.linux += VBoxNamePlaceholder.qt.conf
+ INSTALLS.solaris += VBoxNamePlaceholder.qt.conf
+ VBoxNamePlaceholder.qt.conf_INST = $(INST_BIN)
+ VBoxNamePlaceholder.qt.conf_MODE = 644
+ VBoxNamePlaceholder.qt.conf_SOURCES = $(VirtualBox_0_OUTDIR)/qt.conf=>qt.conf
 
  $$(VirtualBox_0_OUTDIR)/qt.conf: $(PATH_SUB_CURRENT)/Makefile.kmk $(VBOX_VERSION_MK) | $$(@D)/
 	$(QUIET)$(RM) -f $@
@@ -1859,19 +1859,19 @@ ifeq ($(KBUILD_TARGET),darwin)
  # Create directories for each approved language or the application
  # menu won't be translated.
  #
- INSTALLS += VirtualBox.lproj
- VirtualBox.lproj_INST = $(INST_VIRTUALBOX)Contents/Resources/
- VirtualBox.lproj_MODE = 755
- VirtualBox.lproj_DIRS := $(addsuffix .lproj,$(VBOX_APPROVED_GUI_LANGUAGES))
+ INSTALLS += VBoxNamePlaceholder.lproj
+ VBoxNamePlaceholder.lproj_INST = $(INST_VIRTUALBOX)Contents/Resources/
+ VBoxNamePlaceholder.lproj_MODE = 755
+ VBoxNamePlaceholder.lproj_DIRS := $(addsuffix .lproj,$(VBOX_APPROVED_GUI_LANGUAGES))
 
  #
  # On OS X (darwin) we need to install icon resources and compulsory bundle contents.
  # The VirtualBoxVM.app helper is for launching VMs (fixes some issues with the dock).
  #
- INSTALLS += VirtualBox.app
- VirtualBox.app_INST = $(INST_VIRTUALBOX)Contents/
- VirtualBox.app_MODE = 644
- VirtualBox.app_SOURCES = \
+ INSTALLS += VBoxNamePlaceholder.app
+ VBoxNamePlaceholder.app_INST = $(INST_VIRTUALBOX)Contents/
+ VBoxNamePlaceholder.app_MODE = 644
+ VBoxNamePlaceholder.app_SOURCES = \
  	src/platform/darwin/PkgInfo \
  	$(VirtualBox.app_0_OUTDIR)/Info.plist \
  	$(VBOX_MACOSX_ICON_FILE)=>Resources/virtualbox.icns \
@@ -1886,11 +1886,11 @@ ifeq ($(KBUILD_TARGET),darwin)
  	$(PATH_ROOT)/src/VBox/Artwork/darwin/virtualbox-hdd.icns=>Resources/virtualbox-hdd.icns
 
  # Qt5 requires qt.conf on Mac OS X:
- VirtualBox.app_SOURCES += \
- 	$(VirtualBox.app_0_OUTDIR)/qt.conf=>Resources/qt.conf
+ VBoxNamePlaceholder.app_SOURCES += \
+ 	$(VBoxNamePlaceholder.app_0_OUTDIR)/qt.conf=>Resources/qt.conf
 
- $$(VirtualBox.app_0_OUTDIR)/Info.plist: $(PATH_SUB_CURRENT)/src/platform/darwin/Info.plist $(VBOX_VERSION_MK) | $$(@D)/
-	$(call MSG_GENERATE,VirtualBox.app,$<,$@)
+ $$(VBoxNamePlaceholder.app_0_OUTDIR)/Info.plist: $(PATH_SUB_CURRENT)/src/platform/darwin/Info.plist $(VBOX_VERSION_MK) | $$(@D)/
+	$(call MSG_GENERATE,VBoxNamePlaceholder.app,$<,$@)
 	$(QUIET)$(RM) -f $@
 	$(QUIET)$(SED) \
 		-e 's+@VBOX_VERSION_STRING@+$(VBOX_VERSION_STRING)+g' \
@@ -1902,27 +1902,27 @@ ifeq ($(KBUILD_TARGET),darwin)
 		-e 's+@VBOX_C_YEAR@+$(VBOX_C_YEAR)+g' \
 		$< > $@
 
- $$(VirtualBox.app_0_OUTDIR)/qt.conf: $(PATH_SUB_CURRENT)/Makefile.kmk $(VBOX_VERSION_MK) | $$(@D)/
+ $$(VBoxNamePlaceholder.app_0_OUTDIR)/qt.conf: $(PATH_SUB_CURRENT)/Makefile.kmk $(VBOX_VERSION_MK) | $$(@D)/
 	$(QUIET)$(RM) -f $@
 	$(QUIET)$(APPEND) $@ "[Paths]"
  ifdef VBOX_WITH_HARDENING # Not necessary and will screwup copying files elsewhere to test.
 	$(QUIET)$(APPEND) $@ "Prefix =" $(PATH_OUT)/$(VirtualBox.app_INST)
  endif
 
- INSTALLS += VirtualBoxVM.app
- VirtualBoxVM.app_INST = $(VirtualBox.app_INST)Resources/VirtualBoxVM.app/Contents/
- VirtualBoxVM.app_MODE = 644
- VirtualBoxVM.app_SOURCES = \
+ INSTALLS += VBoxNamePlaceholderVM.app
+ VBoxNamePlaceholderVM.app_INST = $(VBoxNamePlaceholder.app_INST)Resources/VBoxNamePlaceholderVM.app/Contents/
+ VBoxNamePlaceholderVM.app_MODE = 644
+ VBoxNamePlaceholderVM.app_SOURCES = \
  	src/platform/darwin/VM-PkgInfo=>PkgInfo \
- 	$(VirtualBoxVM.app_0_OUTDIR)/VM-Info.plist=>Info.plist \
- 	$(foreach mysrc,$(VirtualBox.app_SOURCES),$(if-expr $(pos =>Resources/,$(mysrc)) > 0,$(mysrc),))
+ 	$(VBoxNamePlaceholderVM.app_0_OUTDIR)/VM-Info.plist=>Info.plist \
+ 	$(foreach mysrc,$(VBoxNamePlaceholder.app_SOURCES),$(if-expr $(pos =>Resources/,$(mysrc)) > 0,$(mysrc),))
  ifdef VBOX_WITH_INTNET_SERVICE_IN_R3
-  VirtualBoxVM.app_SYMLINKS = \
+  VBoxNamePlaceholderVM.app_SYMLINKS = \
   	XPCServices=>../../../XPCServices
  endif
 
- $$(VirtualBoxVM.app_0_OUTDIR)/VM-Info.plist: $(PATH_SUB_CURRENT)/src/platform/darwin/VM-Info.plist $(VBOX_VERSION_MK) | $$(@D)/
-	$(call MSG_GENERATE,VirtualBoxVM.app,$<,$@)
+ $$(VBoxNamePlaceholderVM.app_0_OUTDIR)/VM-Info.plist: $(PATH_SUB_CURRENT)/src/platform/darwin/VM-Info.plist $(VBOX_VERSION_MK) | $$(@D)/
+	$(call MSG_GENERATE,VBoxNamePlaceholderVM.app,$<,$@)
 	$(QUIET)$(RM) -f $@
 	$(QUIET)$(SED) \
 		-e 's+@VBOX_VERSION_STRING@+$(VBOX_VERSION_STRING)+g' \
@@ -1942,12 +1942,12 @@ ifeq ($(KBUILD_TARGET),darwin)
  vmstarter_INST = $(INST_BIN)vmstarter
 
  INSTALLS += vmstarter.app
- vmstarter.app_INST = $(VirtualBox.app_INST)Resources/vmstarter.app/Contents/
+ vmstarter.app_INST = $(VBoxNamePlaceholder.app_INST)Resources/vmstarter.app/Contents/
  vmstarter.app_MODE = 644
  vmstarter.app_SOURCES = \
  	src/platform/darwin/vmstarter-PkgInfo=>PkgInfo \
  	$(vmstarter.app_0_OUTDIR)/vmstarter-Info.plist=>Info.plist \
- 	$(foreach mysrc,$(VirtualBox.app_SOURCES),$(if-expr $(pos =>Resources/,$(mysrc)) > 0,$(mysrc),))
+ 	$(foreach mysrc,$(VBoxNamePlaceholder.app_SOURCES),$(if-expr $(pos =>Resources/,$(mysrc)) > 0,$(mysrc),))
  vmstarter.app_SYMLINKS = \
  	MacOS=>../../../MacOS
 

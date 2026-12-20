@@ -195,7 +195,7 @@
     {
         //printf("Start activity preventing AppNap!\n");
         NSActivityOptions options = NSActivityUserInitiatedAllowingIdleSystemSleep;
-        NSString *pstrReason = @"VirtualBox napping is prohibited!";
+        NSString *pstrReason = @"VBoxNamePlaceholder napping is prohibited!";
         m_activity = [[NSProcessInfo processInfo] beginActivityWithOptions:options
                                                                     reason:pstrReason];
         [m_activity retain];

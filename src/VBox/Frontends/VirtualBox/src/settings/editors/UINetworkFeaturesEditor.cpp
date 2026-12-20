@@ -222,7 +222,7 @@ void UINetworkFeaturesEditor::sltRetranslateUI()
             const KNetworkAdapterType enmType = m_pComboAdapterType->itemData(i).value<KNetworkAdapterType>();
             m_pComboAdapterType->setItemText(i, gpConverter->toString(enmType));
         }
-        m_pComboAdapterType->setToolTip(tr("Virtual network adapter type. Depending on this value, VirtualBox "
+        m_pComboAdapterType->setToolTip(tr("Virtual network adapter type. Depending on this value, VBoxNamePlaceholder "
                                            "will provide different network hardware to the virtual machine."));
     }
 

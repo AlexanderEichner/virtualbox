@@ -209,7 +209,7 @@ void UIRecordingSettingsEditor::handleFilterChange()
 void UIRecordingSettingsEditor::sltRetranslateUI()
 {
     m_pCheckboxFeature->setText(tr("&Enable Recording"));
-    m_pCheckboxFeature->setToolTip(tr("VirtualBox will record the virtual machine session as a video file"));
+    m_pCheckboxFeature->setToolTip(tr("VBoxNamePlaceholder will record the virtual machine session as a video file"));
 
     updateMinimumLayoutHint();
 }

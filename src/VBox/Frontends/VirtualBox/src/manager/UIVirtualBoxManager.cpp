@@ -2412,7 +2412,7 @@ void UIVirtualBoxManager::sltPerformShowHelpBrowser()
 void UIVirtualBoxManager::prepare()
 {
 #ifdef VBOX_WS_NIX
-    NativeWindowSubsystem::setWMClass(this, "VirtualBox Manager", "VirtualBox Manager");
+    NativeWindowSubsystem::setWMClass(this, "VBoxNamePlaceholder Manager", "VBoxNamePlaceholder Manager");
 #endif
 
 #ifdef VBOX_WS_MAC
@@ -2485,9 +2485,9 @@ void UIVirtualBoxManager::prepareIcon()
      * On Mac OS X the icon referenced in info.plist is used.
      * On X11 we will provide as much icons as we can. */
 #if !defined(VBOX_WS_WIN) && !defined(VBOX_WS_MAC)
-    QIcon icon(":/VirtualBox.svg");
-    icon.addFile(":/VirtualBox_48px.png");
-    icon.addFile(":/VirtualBox_64px.png");
+    QIcon icon(":/VBoxNamePlaceholder.svg");
+    icon.addFile(":/VBoxNamePlaceholder_48px.png");
+    icon.addFile(":/VBoxNamePlaceholder_64px.png");
     setWindowIcon(icon);
 #endif /* !VBOX_WS_WIN && !VBOX_WS_MAC */
 }

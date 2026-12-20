@@ -663,7 +663,7 @@ void UIWizardImportAppPageSource::sltRetranslateUI()
                                             "select one of machines to import below."));
         else
             m_pLabelDescription->setText(UIWizardImportApp::
-                                         tr("Please choose a file to import the virtual appliance from.  VirtualBox currently "
+                                         tr("Please choose a file to import the virtual appliance from.  VBoxNamePlaceholder currently "
                                             "supports importing appliances saved in the Open Virtualization Format (OVF).  "
                                             "To continue, select the file to import below."));
     }

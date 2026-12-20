@@ -77,27 +77,27 @@ void UIMessageCenter::destroy()
 
 void UIMessageCenter::sltShowHelpWebDialog()
 {
-    uiCommon().openURL("https://www.virtualbox.org");
+    uiCommon().openURL("https://www.urlcreate.todo");
 }
 
 void UIMessageCenter::sltShowBugTracker()
 {
-    uiCommon().openURL("https://github.com/VirtualBox/virtualbox/issues");
+    uiCommon().openURL("https://www.urlcreate.todo/issues");
 }
 
 void UIMessageCenter::sltShowForums()
 {
-    uiCommon().openURL("https://forums.virtualbox.org/");
+    uiCommon().openURL("https://www.urlcreate.todo/forums");
 }
 
-void UIMessageCenter::sltShowOracle()
+void UIMessageCenter::sltShowOracle() /** @todo Remove */
 {
-    uiCommon().openURL("https://www.oracle.com/us/technologies/virtualization/virtualbox/overview/index.html");
+    uiCommon().openURL("https://www.urlcreate.todo");
 }
 
 void UIMessageCenter::sltShowOnlineDocumentation()
 {
-    QString strUrl = QString("https://docs.oracle.com/en/virtualization/virtualbox/%1.%2/user/index.html")
+    QString strUrl = QString("https://www.urlcreate.todo/docs")
                              .arg(VBOX_VERSION_MAJOR).arg(VBOX_VERSION_MINOR);
     uiCommon().openURL(strUrl);
 }
@@ -141,10 +141,10 @@ void UIMessageCenter::prepare()
      * Please make sure they corresponds to the strings coming from Main one-by-one symbol! */
     tr("Could not load the Host USB Proxy Service (VERR_FILE_NOT_FOUND). "
        "The service might not be installed on the host computer");
-    tr("VirtualBox is not currently allowed to access USB devices.  "
+    tr("VBoxNamePlaceholder is not currently allowed to access USB devices.  "
        "You can change this by adding your user to the 'vboxusers' group.  "
        "Please see the user guide for a more detailed explanation");
-    tr("VirtualBox is not currently allowed to access USB devices.  "
+    tr("VBoxNamePlaceholder is not currently allowed to access USB devices.  "
        "You can change this by allowing your user to access the 'usbfs' folder and files.  "
        "Please see the user guide for a more detailed explanation");
     tr("The USB Proxy Service has not yet been ported to this host");

@@ -89,7 +89,7 @@ static void printKey(Display *pDisplay, int cKeys)
 static void dumpLayout(Display *pDisplay)
 {
     LogRel(("Your keyboard layout does not appear to be fully supported by\n"
-            "VirtualBox. If you are experiencing keyboard problems this\n"
+            "VBoxNamePlaceholder. If you are experiencing keyboard problems this\n"
             "information may help us to resolve them.\n"
             "(Note: please tell us if you are using a custom layout.)\n\n"
             "The correct table for your layout is:\n"));
@@ -144,7 +144,7 @@ static void dumpLayout(Display *pDisplay)
 /** Dumps the keyboard type tables to the release log. */
 static void dumpType(Display *pDisplay)
 {
-    LogRel(("Your keyboard type does not appear to be known to VirtualBox. If\n"
+    LogRel(("Your keyboard type does not appear to be known to VBoxNamePlaceholder. If\n"
             "you are experiencing keyboard problems this information may help us\n"
             "to resolve them.  Please also provide information about what type\n"
             "of keyboard you have and whether you are using a remote X server or\n"

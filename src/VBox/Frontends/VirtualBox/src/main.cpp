@@ -109,7 +109,7 @@ QString g_QStrHintLinuxNoMemory = QApplication::tr(
     );
 
 QString g_QStrHintLinuxNoDriver = QApplication::tr(
-    "The VirtualBox Linux kernel driver is either not loaded or not set "
+    "The VBoxNamePlaceholder Linux kernel driver is either not loaded or not set "
     "up correctly. Please try setting it up again by executing<br/><br/>"
     "  <font color=blue>'/sbin/vboxconfig'</font><br/><br/>"
     "as root.<br/><br/>"
@@ -120,19 +120,19 @@ QString g_QStrHintLinuxNoDriver = QApplication::tr(
     );
 
 QString g_QStrHintOtherWrongDriverVersion = QApplication::tr(
-    "The VirtualBox kernel modules do not match this version of "
-    "VirtualBox. The installation of VirtualBox was apparently not "
+    "The VBoxNamePlaceholder kernel modules do not match this version of "
+    "VBoxNamePlaceholder. The installation of VBoxNamePlaceholder was apparently not "
     "successful. Please try completely uninstalling and reinstalling "
-    "VirtualBox."
+    "VBoxNamePlaceholder."
     );
 
 QString g_QStrHintLinuxWrongDriverVersion = QApplication::tr(
-    "The VirtualBox kernel modules do not match this version of "
-    "VirtualBox. The installation of VirtualBox was apparently not "
+    "The VBoxNamePlaceholder kernel modules do not match this version of "
+    "VBoxNamePlaceholder. The installation of VBoxNamePlaceholder was apparently not "
     "successful. Executing<br/><br/>"
     "  <font color=blue>'/sbin/vboxconfig'</font><br/><br/>"
     "may correct this. Make sure that you are not mixing builds "
-    "of VirtualBox from different sources."
+    "of VBoxNamePlaceholder from different sources."
     );
 
 QString g_QStrHintOtherNoDriver = QApplication::tr(
@@ -141,7 +141,7 @@ QString g_QStrHintOtherNoDriver = QApplication::tr(
 
 /* I hope this isn't (C), (TM) or (R) Microsoft support ;-) */
 QString g_QStrHintReinstall = QApplication::tr(
-    "Please try reinstalling VirtualBox."
+    "Please try reinstalling VBoxNamePlaceholder."
     );
 
 
@@ -320,7 +320,7 @@ static void ShowHelp()
 #else
         "No special options.\n"
         "\n"
-        "If you are looking for --startvm and related options, you need to use VirtualBoxVM.\n"
+        "If you are looking for --startvm and related options, you need to use VBoxNamePlaceholderVM.\n"
 #endif
         ;
 
@@ -567,7 +567,7 @@ extern "C" DECLEXPORT(int) TrustedMain(int argc, char **argv, char ** /*envp*/)
         uint32_t const uNativeArch = RTSystemGetNativeArch();
         if (uNativeArch != RT_ARCH_VAL && uNativeArch != 0)
         {
-            QString strMsg = QApplication::tr("This VirtualBox application was built for a different CPU architecture (<b>%1</b>) than the host (<b>%2</b>). Please reinstall.")
+            QString strMsg = QApplication::tr("This VBoxNamePlaceholder application was built for a different CPU architecture (<b>%1</b>) than the host (<b>%2</b>). Please reinstall.")
                                               .arg(RTArchValToString(RT_ARCH_VAL))
                                               .arg(RTArchValToString(uNativeArch));
             QMessageBox::critical(0, QApplication::tr("Mismatching CPU Architecture"),
@@ -637,8 +637,8 @@ extern "C" DECLEXPORT(int) TrustedMain(int argc, char **argv, char ** /*envp*/)
 extern "C" const char *_dyld_get_image_name(uint32_t);
 
 /** Init runtime with the executable path pointing into the
- * VirtualBox.app/Contents/MacOS/ rather than
- * VirtualBox.app/Contents/Resource/VirtualBoxVM.app/Contents/MacOS/.
+ * VBoxNamePlaceholder.app/Contents/MacOS/ rather than
+ * VBoxNamePlaceholder.app/Contents/Resource/VBoxNamePlaceholderVM.app/Contents/MacOS/.
  *
  * This is a HACK to make codesign and friends happy on OS X.   The idea is to
  * improve and eliminate this over time.
@@ -658,11 +658,11 @@ DECL_NO_INLINE(static, int) initIprtForDarwinHelperApp(int cArgs, char ***ppapsz
         {
             char const chSavedFilename0 = *pszFilename;
             *pszFilename = '\0';
-            RTPathStripTrailingSlash(szTmpPath); /* VirtualBox.app/Contents/Resources/VirtualBoxVM.app/Contents/MacOS */
-            RTPathStripFilename(szTmpPath);      /* VirtualBox.app/Contents/Resources/VirtualBoxVM.app/Contents/ */
-            RTPathStripFilename(szTmpPath);      /* VirtualBox.app/Contents/Resources/VirtualBoxVM.app */
-            RTPathStripFilename(szTmpPath);      /* VirtualBox.app/Contents/Resources */
-            RTPathStripFilename(szTmpPath);      /* VirtualBox.app/Contents */
+            RTPathStripTrailingSlash(szTmpPath); /* VBoxNamePlaceholder.app/Contents/Resources/VBoxNamePlaceholderVM.app/Contents/MacOS */
+            RTPathStripFilename(szTmpPath);      /* VBoxNamePlaceholder.app/Contents/Resources/VBoxNamePlaceholderVM.app/Contents/ */
+            RTPathStripFilename(szTmpPath);      /* VBoxNamePlaceholder.app/Contents/Resources/VBoxNamePlaceholderVM.app */
+            RTPathStripFilename(szTmpPath);      /* VBoxNamePlaceholder.app/Contents/Resources */
+            RTPathStripFilename(szTmpPath);      /* VBoxNamePlaceholder.app/Contents */
             char *pszDst = strchr(szTmpPath, '\0');
             pszDst = (char *)memcpy(pszDst, RT_STR_TUPLE("/MacOS/")) + sizeof("/MacOS/") - 1; /** @todo where is mempcpy? */
             *pszFilename = chSavedFilename0;
@@ -759,7 +759,7 @@ int main(int argc, char **argv, char **envp)
 # endif
 
         /* Prepare the error-message: */
-        QString strTitle = QApplication::tr("VirtualBox - Runtime Error");
+        QString strTitle = QApplication::tr("VBoxNamePlaceholder - Runtime Error");
         QString strText = "<html>";
         switch (rc)
         {
@@ -915,7 +915,7 @@ extern "C" DECLEXPORT(void) TrustedError(const char *pszWhere, SUPINITOP enmWhat
     strText += "</html>";
 
     /* Create and show the error message-box: */
-    QMessageBox::critical(0, QApplication::tr("VirtualBox - Error In %1").arg(pszWhere), strText);
+    QMessageBox::critical(0, QApplication::tr("VBoxNamePlaceholder - Error In %1").arg(pszWhere), strText);
 
     qFatal("%s", strText.toUtf8().constData());
 }

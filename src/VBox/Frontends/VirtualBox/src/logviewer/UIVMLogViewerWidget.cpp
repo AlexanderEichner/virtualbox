@@ -417,7 +417,7 @@ void UIVMLogViewerWidget::sltSave()
     const QString strNewFileName = QIFileDialog::getSaveFileName(strDefaultFullName,
                                                                  "",
                                                                  this,
-                                                                 tr("Save VirtualBox Log As"),
+                                                                 tr("Save VBoxNamePlaceholder Log As"),
                                                                  0 /* selected filter */,
                                                                  true /* resolve symlinks */,
                                                                  true /* confirm overwrite */);

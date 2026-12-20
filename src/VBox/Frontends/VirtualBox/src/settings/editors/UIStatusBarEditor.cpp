@@ -220,7 +220,7 @@ QAccessible::State UIAccessibilityInterfaceForUIStatusBarEditorButton::state() c
 *********************************************************************************************************************************/
 
 /* static */
-const QString UIStatusBarEditorButton::MimeType = QString("application/virtualbox;value=IndicatorType");
+const QString UIStatusBarEditorButton::MimeType = QString("application/vboxnameplaceholder;value=IndicatorType");
 
 UIStatusBarEditorButton::UIStatusBarEditorButton(IndicatorType enmType)
     : m_enmType(enmType)

@@ -108,7 +108,7 @@ protected:
     {
         setIconText(QApplication::translate("UIActionPool", "Import"));
         setName(QApplication::translate("UIActionPool", "&Import Appliance..."));
-        setStatusTip(QApplication::translate("UIActionPool", "Import an appliance into VirtualBox"));
+        setStatusTip(QApplication::translate("UIActionPool", "Import an appliance into VBoxNamePlaceholder"));
         setToolTip(simplifyText(text()) + (shortcut().isEmpty() ? QString() : QString(" (%1)").arg(shortcut().toString())));
     }
 };
@@ -147,7 +147,7 @@ protected:
     {
         setIconText(QApplication::translate("UIActionPool", "Export"));
         setName(QApplication::translate("UIActionPool", "&Export Appliance..."));
-        setStatusTip(QApplication::translate("UIActionPool", "Export one or more VirtualBox virtual machines as an appliance"));
+        setStatusTip(QApplication::translate("UIActionPool", "Export one or more VBoxNamePlaceholder virtual machines as an appliance"));
         setToolTip(simplifyText(text()) + (shortcut().isEmpty() ? QString() : QString(" (%1)").arg(shortcut().toString())));
     }
 };

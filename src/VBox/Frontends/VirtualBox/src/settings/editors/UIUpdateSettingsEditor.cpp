@@ -71,32 +71,32 @@ void UIUpdateSettingsEditor::sltRetranslateUI()
     if (m_mapRadioButtons.value(KUpdateChannel_Stable))
     {
         m_mapRadioButtons.value(KUpdateChannel_Stable)->setText(tr("&Stable Release Versions"));
-        m_mapRadioButtons.value(KUpdateChannel_Stable)->setToolTip(tr("Notify about stable updates to VirtualBox"));
+        m_mapRadioButtons.value(KUpdateChannel_Stable)->setToolTip(tr("Notify about stable updates to VBoxNamePlaceholder"));
     }
     if (m_mapRadioButtons.value(KUpdateChannel_All))
     {
         m_mapRadioButtons.value(KUpdateChannel_All)->setText(tr("&All New Releases"));
-        m_mapRadioButtons.value(KUpdateChannel_All)->setToolTip(tr("Notify about all new VirtualBox releases"));
+        m_mapRadioButtons.value(KUpdateChannel_All)->setToolTip(tr("Notify about all new VBoxNamePlaceholder releases"));
     }
     if (m_mapRadioButtons.value(KUpdateChannel_WithBetas))
     {
         m_mapRadioButtons.value(KUpdateChannel_WithBetas)->setText(tr("All New Releases and &Pre-Releases"));
-        m_mapRadioButtons.value(KUpdateChannel_WithBetas)->setToolTip(tr("Notify about all new VirtualBox releases "
-                                                                         "and pre-release versions of VirtualBox"));
+        m_mapRadioButtons.value(KUpdateChannel_WithBetas)->setToolTip(tr("Notify about all new VBoxNamePlaceholder releases "
+                                                                         "and pre-release versions of VBoxNamePlaceholder"));
     }
     if (m_mapRadioButtons.value(KUpdateChannel_WithTesting))
     {
         m_mapRadioButtons.value(KUpdateChannel_WithTesting)->setText(tr("All New Releases, &Pre-Releases and Testing Builds"));
-        m_mapRadioButtons.value(KUpdateChannel_WithTesting)->setToolTip(tr("Notify about all new VirtualBox releases, "
+        m_mapRadioButtons.value(KUpdateChannel_WithTesting)->setToolTip(tr("Notify about all new VBoxNamePlaceholder releases, "
                                                                            "pre-release versions and testing builds of "
-                                                                           "VirtualBox."));
+                                                                           "VBoxNamePlaceholder."));
     }
 
     /* Translate check-box: */
     if (m_pCheckBox)
     {
-        m_pCheckBox->setToolTip(tr("Periodically connect to the VirtualBox website "
-                                   "and check whether a new VirtualBox version is available"));
+        m_pCheckBox->setToolTip(tr("Periodically connect to the VBoxNamePlaceholder website "
+                                   "and check whether a new VBoxNamePlaceholder version is available"));
         m_pCheckBox->setText(tr("&Check for Updates"));
     }
 

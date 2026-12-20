@@ -115,19 +115,19 @@ void UIProxyFeaturesEditor::sltRetranslateUI()
     if (m_pRadioButtonProxyAuto)
     {
         m_pRadioButtonProxyAuto->setText(tr("&Auto-detect Host Proxy Settings"));
-        m_pRadioButtonProxyAuto->setToolTip(tr("VirtualBox will try to auto-detect host proxy settings for tasks "
+        m_pRadioButtonProxyAuto->setToolTip(tr("VBoxNamePlaceholder will try to auto-detect host proxy settings for tasks "
                                                "like downloading Guest Additions from the network or checking for updates"));
     }
     if (m_pRadioButtonProxyDisabled)
     {
         m_pRadioButtonProxyDisabled->setText(tr("&Direct Connection to the Internet"));
-        m_pRadioButtonProxyDisabled->setToolTip(tr("VirtualBox will use direct Internet connection for tasks like "
+        m_pRadioButtonProxyDisabled->setToolTip(tr("VBoxNamePlaceholder will use direct Internet connection for tasks like "
                                                    "downloading Guest Additions from the network or checking for updates"));
     }
     if (m_pRadioButtonProxyEnabled)
     {
         m_pRadioButtonProxyEnabled->setText(tr("&Manual Proxy Configuration"));
-        m_pRadioButtonProxyEnabled->setToolTip(tr("VirtualBox will use the proxy settings supplied for tasks like "
+        m_pRadioButtonProxyEnabled->setToolTip(tr("VBoxNamePlaceholder will use the proxy settings supplied for tasks like "
                                                   "downloading Guest Additions from the network or checking for updates"));
     }
 

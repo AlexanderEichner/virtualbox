@@ -35,7 +35,7 @@
 #include <QUuid>
 
 /** Name of the executable (image) used to start VMs. */
-#define VBOX_GUI_VMRUNNER_IMAGE "VirtualBoxVM"
+#define VBOX_GUI_VMRUNNER_IMAGE "VBoxNamePlaceholderVM"
 
 /* Qt forward declarations */
 class QString;

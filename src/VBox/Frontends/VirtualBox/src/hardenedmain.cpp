@@ -137,5 +137,5 @@ int main(int argc, char **argv, char **envp)
             fFlags |= SUPSECMAIN_FLAGS_DRIVERLESS;
     }
 
-    return SUPR3HardenedMain("VirtualBoxVM", fFlags, argc, argv, envp);
+    return SUPR3HardenedMain("VBoxNamePlaceholderVM", fFlags, argc, argv, envp);
 }

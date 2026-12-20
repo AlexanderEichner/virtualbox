@@ -764,8 +764,8 @@ void UIMachineLogicFullscreen::nativeHandlerForApplicationActivation(const QMap<
     AssertReturnVoid(userInfo.contains("BundleIdentifier"));
     /* Skip other applications: */
     QStringList ourBundleIdentifiers;
-    ourBundleIdentifiers << "org.virtualbox.app.VirtualBox";
-    ourBundleIdentifiers << "org.virtualbox.app.VirtualBoxVM";
+    ourBundleIdentifiers << "org.vboxnameplaceholder.app.VBoxNamePlaceholder";
+    ourBundleIdentifiers << "org.vboxnameplaceholder.app.VBoxNamePlaceholderVM";
     ourBundleIdentifiers << "com.citrix.DesktopPlayerVM";
     if (!ourBundleIdentifiers.contains(userInfo.value("BundleIdentifier")))
         return;

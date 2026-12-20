@@ -49,7 +49,7 @@ bool UIDesktopServices::createMachineShortcut(const QString & /* strSrcFile */, 
             << "Encoding=UTF-8" << Qt::endl
             << "Version=1.0" << Qt::endl
             << "Name=" << strName << Qt::endl
-            << "Comment=Starts the VirtualBox machine " << strName << Qt::endl
+            << "Comment=Starts the VBoxNamePlaceholder machine " << strName << Qt::endl
             << "Type=Application" << Qt::endl
             << "Exec=" << strVBox << " --comment \"" << strName << "\" --startvm \"" << uUuid.toString() << "\"" << Qt::endl
             << "Icon=virtualbox-vbox.png" << Qt::endl;

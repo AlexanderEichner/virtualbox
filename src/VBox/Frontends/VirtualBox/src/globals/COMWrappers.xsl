@@ -7,6 +7,7 @@
 -->
 <!--
     Copyright (C) 2006-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -253,7 +254,7 @@
     <xsl:text>/*&#x0A;</xsl:text>
     <xsl:text> * DO NOT EDIT! This is a generated file.&#x0A;</xsl:text>
     <xsl:text> *&#x0A;</xsl:text>
-    <xsl:text> * Qt-based wrappers definitions for VirtualBox Main API (COM) interfaces.&#x0A;</xsl:text>
+    <xsl:text> * Qt-based wrappers definitions for VBoxNamePlaceholder Main API (COM) interfaces.&#x0A;</xsl:text>
     <xsl:text> * Generated from XIDL (XML interface definition).&#x0A;</xsl:text>
     <xsl:text> *&#x0A;</xsl:text>
     <xsl:text> * Source    : src/VBox/Main/idl/VirtualBox.xidl&#x0A;</xsl:text>
@@ -287,7 +288,7 @@
     <xsl:text>/*&#x0A;</xsl:text>
     <xsl:text> * DO NOT EDIT! This is a generated file.&#x0A;</xsl:text>
     <xsl:text> *&#x0A;</xsl:text>
-    <xsl:text> * Qt-based wrapper declaration for VirtualBox Main API (COM) interface.&#x0A;</xsl:text>
+    <xsl:text> * Qt-based wrapper declaration for VBoxNamePlaceholder Main API (COM) interface.&#x0A;</xsl:text>
     <xsl:text> * Generated from XIDL (XML interface definition).&#x0A;</xsl:text>
     <xsl:text> *&#x0A;</xsl:text>
     <xsl:text> * Source    : src/VBox/Main/idl/VirtualBox.xidl&#x0A;</xsl:text>

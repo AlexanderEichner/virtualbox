@@ -149,11 +149,11 @@ void UIMachineWindow::prepare()
 
 #ifdef VBOX_WS_NIX
     /* Prepare default class/name values: */
-    const QString strWindowClass = QString("VirtualBox Machine");
+    const QString strWindowClass = QString("VBoxNamePlaceholder Machine");
     QString strWindowName = strWindowClass;
     /* Check if we want Window Manager to distinguish Virtual Machine windows: */
     if (gEDataManager->distinguishMachineWindowGroups(uiCommon().managedVMUuid()))
-        strWindowName = QString("VirtualBox Machine UUID: %1").arg(uiCommon().managedVMUuid().toString());
+        strWindowName = QString("VBoxNamePlaceholder Machine UUID: %1").arg(uiCommon().managedVMUuid().toString());
     /* Assign WM_CLASS property: */
     NativeWindowSubsystem::setWMClass(this, strWindowName, strWindowClass);
     /* Tell the WM we are well behaved wrt Xwayland keyboard-grabs: */

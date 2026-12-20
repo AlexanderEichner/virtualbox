@@ -616,7 +616,7 @@ void UIWizardNewVMNameOSTypePage::updateInfoLabel()
     if (m_pNameAndSystemEditor->ISOImagePath().isEmpty())
         strMessage = UIWizardNewVM::tr("No ISO image is selected, the guest OS will need to be installed manually.");
     else if (pWizard->detectedOSTypeId().isEmpty())
-        strMessage = UIWizardNewVM::tr("VirtualBox can't install an OS from the selected ISO. OS cannot be determined, the guest OS will need to be installed manually.");
+        strMessage = UIWizardNewVM::tr("VBoxNamePlaceholder can't install an OS from the selected ISO. OS cannot be determined, the guest OS will need to be installed manually.");
     else if (!pWizard->detectedOSTypeId().isEmpty())
     {
         QString strType = gpGlobalSession->guestOSTypeManager().getDescription(pWizard->detectedOSTypeId());
@@ -632,7 +632,7 @@ void UIWizardNewVMNameOSTypePage::updateInfoLabel()
         else
             strMessage = UIWizardNewVM::tr("Detected OS type: %1. %2")
                                            .arg(strType)
-                                           .arg(UIWizardNewVM::tr("VirtualBox will install the OS using an unattended installation when the VM is created. "
+                                           .arg(UIWizardNewVM::tr("VBoxNamePlaceholder will install the OS using an unattended installation when the VM is created. "
                                                                   "Supply the required information in the following steps."));
     }
 

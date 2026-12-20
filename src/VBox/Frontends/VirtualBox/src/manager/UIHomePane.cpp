@@ -85,27 +85,27 @@ void UIHomePane::sltRetranslateUI()
 {
     /* Translate greetings text: */
     if (m_pLabelGreetings)
-        m_pLabelGreetings->setText(tr("<h3>Get started with VirtualBox</h3>"
-                                      "<p><a href=#configure#>Configure VirtualBox Manager to work with your computer</a></p>"
+        m_pLabelGreetings->setText(tr("<h3>Get started with VBoxNamePlaceholder</h3>"
+                                      "<p><a href=#configure#>Configure VBoxNamePlaceholder Manager to work with your computer</a></p>"
                                       "<p><a href=#create#>Create a new virtual machine (VM)</a></p>"
-                                      "<p><a href=#open#>Open a saved VirtualBox VM</a></p>"
+                                      "<p><a href=#open#>Open a saved VBoxNamePlaceholder VM</a></p>"
                                       "<p><a href=#import#>Import a VM from open virtualization or cloud formats</a></p>"
                                       "<p>Refer to the "
-                                      "<a href=https://docs.oracle.com/en/virtualization/virtualbox/index.html>"
-                                      "VirtualBox documentation</a> or press %1 for help.</p>"
+                                      "<a href=https://www.urlcreate.todo/manual/index.html>"
+                                      "VBoxNamePlaceholder documentation</a> or press %1 for help.</p>"
                                       "<p>Visit "
-                                      "<a href=https://www.virtualbox.org>"
-                                      "virtualbox.org</a> to download test builds, access the source code, and more.</p>")
+                                      "<a href=https://www.urlcreate.todo>"
+                                      "urlcreate.todo</a> to download test builds, access the source code, and more.</p>")
                                       .arg(QKeySequence(QKeySequence::HelpContents).toString(QKeySequence::NativeText)));
 
     /* Translate experience mode stuff: */
     if (m_pLabelMode)
         m_pLabelMode->setText(tr("<h3>Please choose Experience Mode!</h3>"
-                                 "By default, the VirtualBox GUI is hiding some options, tools and wizards. "
+                                 "By default, the VBoxNamePlaceholder GUI is hiding some options, tools and wizards. "
                                  "<p>The <b>Basic Mode</b> is intended for those users who are not interested in advanced "
                                  "functionality and prefer a simpler, cleaner interface.</p>"
                                  "<p>The <b>Expert Mode</b> is intended for experienced users who wish to utilize all "
-                                 "VirtualBox functionality.</p>"
+                                 "VBoxNamePlaceholder functionality.</p>"
                                  "<p>You can choose whether you are a beginner or experienced user by selecting required "
                                  "option at the right. This choice can always be changed in Global Preferences or Machine "
                                  "Settings windows.</p>"));
@@ -242,7 +242,7 @@ void UIHomePane::prepare()
     }
 
     /* Assign Help keyword: */
-    uiCommon().setHelpKeyword(this, "ct_about-virtualbox" /* help keyword */);
+    uiCommon().setHelpKeyword(this, "ct_about-vboxnameplaceholder" /* help keyword */);
 
     /* Translate finally: */
     sltRetranslateUI();

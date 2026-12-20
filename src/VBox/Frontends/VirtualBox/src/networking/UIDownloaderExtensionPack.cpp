@@ -46,6 +46,8 @@
 #include <iprt/sha.h>
 
 
+/** @todo Remove the download extension pack option as the fork won't have a supported 
+          extension pack by default. */
 UIDownloaderExtensionPack::UIDownloaderExtensionPack()
 {
     /* Get version number and adjust it for test and trunk builds. The server only has official releases. */
@@ -54,9 +56,9 @@ UIDownloaderExtensionPack::UIDownloaderExtensionPack()
     /* Prepare source/target: */
     const QString strUnderscoredName = QString(GUI_ExtPackName).replace(' ', '_');
     const QString strSourceName = QString("%1-%2.vbox-extpack").arg(strUnderscoredName, strVersion);
-    const QString strSourcePath = QString("https://download.virtualbox.org/virtualbox/%1/").arg(strVersion);
+    const QString strSourcePath = QString("https://download.urlcreate.todo/%1/").arg(strVersion);
     const QString strSource = strSourcePath + strSourceName;
-    const QString strPathSHA256SumsFile = QString("https://download.virtualbox.org/virtualbox/%1/SHA256SUMS").arg(strVersion);
+    const QString strPathSHA256SumsFile = QString("https://download.urlcreate.todo/%1/SHA256SUMS").arg(strVersion);
     const QString strTarget = QDir(gpGlobalSession->homeFolder()).absoluteFilePath(strSourceName);
 
     /* Set source/target: */
@@ -67,7 +69,7 @@ UIDownloaderExtensionPack::UIDownloaderExtensionPack()
 
 QString UIDownloaderExtensionPack::description() const
 {
-    return UIDownloader::description().arg(tr("VirtualBox Extension Pack"));
+    return UIDownloader::description().arg(tr("VBoxNamePlaceholder Extension Pack"));
 }
 
 bool UIDownloaderExtensionPack::askForDownloadingConfirmation(UINetworkReply *pReply)

@@ -146,7 +146,7 @@ void UIWizardNewVMUnattendedPage::initializePage()
         if (!m_userModifiedParameters.contains("HostnameDomainName"))
         {
             m_pAdditionalOptionsContainer->setHostname(pWizard->machineBaseName());
-            m_pAdditionalOptionsContainer->setDomainName("myguest.virtualbox.org");
+            m_pAdditionalOptionsContainer->setDomainName("myguest.vboxnameplaceholder.org");
             /* Initialize unattended hostname here since we cannot get the default value from CUnattended this early (unlike username etc): */
             if (m_pAdditionalOptionsContainer->hostDomainNameComplete())
                 pWizard->setHostnameDomainName(m_pAdditionalOptionsContainer->hostnameDomainName());

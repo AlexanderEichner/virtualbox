@@ -42,7 +42,7 @@ NSString *m_strVBoxPath;
     {
         /* Get the path of VBox by looking where our bundle is located. */
         m_strVBoxPath = [[[[NSBundle mainBundle] bundlePath]
-                          stringByAppendingPathComponent:@"/../../../../VirtualBox.app"]
+                          stringByAppendingPathComponent:@"/../../../../VBoxNamePlaceholder.app"]
                          stringByStandardizingPath];
         /* We kill ourself after 1 seconds */
         [NSTimer scheduledTimerWithTimeInterval:1.0
@@ -67,7 +67,7 @@ NSString *m_strVBoxPath;
     bool fVBoxRuns = false;
     for (NSRunningApplication *pApp in pApps)
     {
-        if ([pApp.bundleIdentifier isEqualToString:@"org.virtualbox.app.VirtualBox"])
+        if ([pApp.bundleIdentifier isEqualToString:@"org.vboxnameplaceholder.app.VBoxNamePlaceholder"])
         {
             fVBoxRuns = true;
             break;
@@ -100,7 +100,7 @@ NSString *m_strVBoxPath;
             list[i] = [filenames objectAtIndex:i];
         do
         {
-            NSString *strVBoxExe = [m_strVBoxPath stringByAppendingPathComponent:@"Contents/MacOS/VirtualBox"];
+            NSString *strVBoxExe = [m_strVBoxPath stringByAppendingPathComponent:@"Contents/MacOS/VBoxNamePlaceholder"];
             err = FSPathMakeRef((const UInt8*)[strVBoxExe UTF8String], &fileRef, &fDir);
             if (err != noErr)
                 break;

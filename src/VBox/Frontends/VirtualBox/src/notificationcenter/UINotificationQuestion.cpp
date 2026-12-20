@@ -264,7 +264,7 @@ bool UINotificationQuestion::confirmSnapshotRemoval(const QString &strName)
     return createBlockingQuestion(
         QApplication::translate("UIMessageCenter", "Deleting snapshot?"),
         QApplication::translate("UIMessageCenter", "<p>Deleting the snapshot will cause the state information saved in it to be "
-                                                   "lost, and storage data spread over several image files that VirtualBox has "
+                                                   "lost, and storage data spread over several image files that VBoxNamePlaceholder has "
                                                    "created together with the snapshot will be merged into one file. This can be "
                                                    "a lengthy process, and the information in the snapshot cannot be "
                                                    "recovered.</p></p>Are you sure you want to delete the selected snapshot "
@@ -455,8 +455,8 @@ bool UINotificationQuestion::confirmInstallExtensionPack(const QString &strPackN
 {
     return createBlockingQuestion(
         QApplication::translate("UIMessageCenter", "Install extension pack?"),
-        QApplication::translate("UIMessageCenter", "<p>You are about to install a VirtualBox extension pack. Extension packs "
-                                                   "complement the functionality of VirtualBox and can contain system level "
+        QApplication::translate("UIMessageCenter", "<p>You are about to install a VBoxNamePlaceholder extension pack. Extension packs "
+                                                   "complement the functionality of VBoxNamePlaceholder and can contain system level "
                                                    "software that could be potentially harmful to your system. Please review "
                                                    "the description below and only proceed if you have obtained the extension "
                                                    "pack from a trusted source.</p>"
@@ -483,7 +483,7 @@ bool UINotificationQuestion::confirmReplaceExtensionPack(const QString &strPackN
     const QString strTitle =
         QApplication::translate("UIMessageCenter", "Replace extension pack?");
     const QString strBelehrung =
-        QApplication::translate("UIMessageCenter", "Extension packs complement the functionality of VirtualBox and can contain "
+        QApplication::translate("UIMessageCenter", "Extension packs complement the functionality of VBoxNamePlaceholder and can contain "
                                                    "system level software that could be potentially harmful to your system. "
                                                    "Please review the description below and only proceed if you have obtained "
                                                    "the extension pack from a trusted source.");
@@ -557,7 +557,7 @@ bool UINotificationQuestion::confirmRemoveExtensionPack(const QString &strPackNa
 {
     return createBlockingQuestion(
         QApplication::translate("UIMessageCenter", "Remove extension pack?"),
-        QApplication::translate("UIMessageCenter", "<p>You are about to remove the VirtualBox extension pack <b>%1</b>.</p>"
+        QApplication::translate("UIMessageCenter", "<p>You are about to remove the VBoxNamePlaceholder extension pack <b>%1</b>.</p>"
                                                    "<p>Are you sure you want to proceed?</p>").arg(strPackName),
         QStringList() << QString() /* cancel button text */
                       << QApplication::translate("UIMessageCenter", "Remove", "extension pack") /* ok button text */,
@@ -899,7 +899,7 @@ bool UINotificationQuestion::confirmCloudProfilesImport(QWidget *pParent)
     return createBlockingQuestion(
         QApplication::translate("UIMessageCenter", "Import cloud profiles?"),
         QApplication::translate("UIMessageCenter", "<p>Do you want to import cloud profiles from external files?</p>"
-                                                   "<p>VirtualBox cloud profiles will be overwritten and their data will be "
+                                                   "<p>VBoxNamePlaceholder cloud profiles will be overwritten and their data will be "
                                                    "lost.</p>"),
         QStringList() << QString() /* cancel button text */
                       << QApplication::translate("UIMessageCenter", "Import", "profiles") /* ok button text */,
@@ -937,7 +937,7 @@ bool UINotificationQuestion::confirmLookingForGuestAdditions()
 {
     return createBlockingQuestion(
         QApplication::translate("UIMessageCenter", "Look for guest additions?"),
-        QApplication::translate("UIMessageCenter", "<p>Could not find the <b>VirtualBox Guest Additions</b> disk image file.</p>"
+        QApplication::translate("UIMessageCenter", "<p>Could not find the <b>VBoxNamePlaceholder Guest Additions</b> disk image file.</p>"
                                                    "<p>Do you wish to download this disk image file from the Internet?</p>"));
 }
 
@@ -946,7 +946,7 @@ bool UINotificationQuestion::confirmDownloadingGuestAdditions(const QString &str
 {
     return createBlockingQuestion(
         QApplication::translate("UIMessageCenter", "Download guest additions?"),
-        QApplication::translate("UIMessageCenter", "<p>Are you sure you want to download the <b>VirtualBox Guest Additions</b> "
+        QApplication::translate("UIMessageCenter", "<p>Are you sure you want to download the <b>VBoxNamePlaceholder Guest Additions</b> "
                                                    "disk image file from <nobr><a href=\"%1\">%1</a></nobr> (size %2 "
                                                    "bytes)?</p>")
                                                    .arg(strUrl, QLocale(UITranslator::languageId()).toString(uSize)),
@@ -959,7 +959,7 @@ bool UINotificationQuestion::confirmMountingGuestAdditions(const QString &strUrl
 {
     return createBlockingQuestion(
         QApplication::translate("UIMessageCenter", "Mount guest additions?"),
-        QApplication::translate("UIMessageCenter", "<p>The <b>VirtualBox Guest Additions</b> disk image file has been "
+        QApplication::translate("UIMessageCenter", "<p>The <b>VBoxNamePlaceholder Guest Additions</b> disk image file has been "
                                                    "successfully downloaded from <nobr><a href=\"%1\">%1</a></nobr> and saved "
                                                    "locally as <nobr><b>%2</b>.</nobr></p><p>Do you wish to continue with Guest "
                                                    "Additions installation?</p>").arg(strUrl, strSrc),
@@ -1089,14 +1089,14 @@ bool UINotificationQuestion::warnAboutGuruMeditation(const QString &strLogFolder
                                                    "machine and the machine execution has been stopped.</p>"
                                                    ""
                                                    "<p>For help, please see the Community section on "
-                                                   "<a href=https://www.virtualbox.org>https://www.virtualbox.org</a> "
+                                                   "<a href=https://www.urlcreate.todo>https://www.urlcreate.todo</a> "
                                                    "or your support contract. Please provide the contents of the "
                                                    "log file <tt>VBox.log</tt> and the image file <tt>VBox.png</tt>, "
                                                    "which you can find in the <nobr><b>%1</b></nobr> directory, "
                                                    "as well as a description of what you were doing when this error happened. "
                                                    ""
                                                    "Note that you can also access the above files by selecting <b>Show Log</b> "
-                                                   "from the <b>Machine</b> menu of the main VirtualBox window.</p>"
+                                                   "from the <b>Machine</b> menu of the main VBoxNamePlaceholder window.</p>"
                                                    ""
                                                    "<p>Press <b>OK</b> if you want to power off the machine "
                                                    "or press <b>Ignore</b> if you want to leave it as is for debugging. "

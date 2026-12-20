@@ -88,7 +88,7 @@ void UIAudioControllerEditor::sltRetranslateUI()
             m_pCombo->setItemText(i, gpConverter->toString(enmType));
         }
         m_pCombo->setToolTip(tr("Virtual sound card type. Depending on this value, "
-                                "VirtualBox will provide different audio hardware to the virtual machine."));
+                                "VBoxNamePlaceholder will provide different audio hardware to the virtual machine."));
     }
 }
 

@@ -178,7 +178,7 @@ private:
 *********************************************************************************************************************************/
 
 /* static */
-const QString UITabBarItem::MimeType = QString("application/virtualbox;value=TabID");
+const QString UITabBarItem::MimeType = QString("application/vboxnameplaceholder;value=TabID");
 
 UITabBarItem::UITabBarItem(const QUuid &uuid, const QAction *pAction)
     : m_uuid(uuid)

@@ -73,7 +73,7 @@ QPixmap UIVirtualMachineItem::osPixmap(QSize *pLogicalSize /* = 0 */) const
 *   Class UIVirtualMachineItemMimeData implementation.                                                                           *
 *********************************************************************************************************************************/
 
-QString UIVirtualMachineItemMimeData::m_type = "application/org.virtualbox.gui.vmselector.UIVirtualMachineItem";
+QString UIVirtualMachineItemMimeData::m_type = "application/org.vboxnameplaceholder.gui.vmselector.UIVirtualMachineItem";
 
 UIVirtualMachineItemMimeData::UIVirtualMachineItemMimeData(UIVirtualMachineItem *pItem)
     : m_pItem(pItem)

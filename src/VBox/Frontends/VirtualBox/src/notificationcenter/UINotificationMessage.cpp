@@ -90,7 +90,7 @@ void UINotificationMessage::cannotFindLanguage(const QString &strLangId, const Q
         QApplication::translate("UIMessageCenter", "<p>Could not find a language file for the language <b>%1</b> in the "
                                                    "directory <b><nobr>%2</nobr></b>.</p><p>The language will be temporarily "
                                                    "reset to the system default language. Please go to the <b>Preferences</b> "
-                                                   "window which you can open from the <b>File</b> menu of the VirtualBox "
+                                                   "window which you can open from the <b>File</b> menu of the VBoxNamePlaceholder "
                                                    "Manager window, and select one of the existing languages on the "
                                                    "<b>Language</b> page.</p>").arg(strLangId).arg(strNlsPath),
         QString() /* internal name */,
@@ -106,7 +106,7 @@ void UINotificationMessage::cannotLoadLanguage(const QString &strLangFile)
         QApplication::translate("UIMessageCenter", "<p>Could not load the language file <b><nobr>%1</nobr></b>. <p>The language "
                                                    "will be temporarily reset to English (built-in). Please go to the "
                                                    "<b>Preferences</b> window which you can open from the <b>File</b> menu of "
-                                                   "the VirtualBox Manager window, and select one of the existing languages on "
+                                                   "the VBoxNamePlaceholder Manager window, and select one of the existing languages on "
                                                    "the <b>Language</b> page.</p>").arg(strLangFile),
         QString() /* internal name */,
         QString() /* help keyword */,
@@ -118,7 +118,7 @@ void UINotificationMessage::cannotInitUserHome(const QString &strUserHome)
 {
     createBlockingMessage(
         QApplication::translate("UIMessageCenter", "Can't init user home ..."),
-        QApplication::translate("UIMessageCenter", "<p>Failed to initialize COM because the VirtualBox global configuration "
+        QApplication::translate("UIMessageCenter", "<p>Failed to initialize COM because the VBoxNamePlaceholder global configuration "
                                                    "directory <b><nobr>%1</nobr></b> is not accessible. Please check the "
                                                    "permissions of this directory and of its parent directory.</p>"
                                                    "<p>The application will now terminate.</p>").arg(strUserHome) +
@@ -133,8 +133,8 @@ void UINotificationMessage::cannotInitCOM(HRESULT rc)
 {
     createBlockingMessage(
         QApplication::translate("UIMessageCenter", "Can't init COM ..."),
-        QApplication::translate("UIMessageCenter", "<p>Failed to initialize COM or to find the VirtualBox COM server. Most "
-                                                   "likely, the VirtualBox server is not running or failed to start.</p>"
+        QApplication::translate("UIMessageCenter", "<p>Failed to initialize COM or to find the VBoxNamePlaceholder COM server. Most "
+                                                   "likely, the VBoxNamePlaceholder server is not running or failed to start.</p>"
                                                    "<p>The application will now terminate.</p>") +
         UIErrorString::formatErrorInfo(COMErrorInfo(), rc),
         QString() /* internal name */,
@@ -147,8 +147,8 @@ void UINotificationMessage::cannotHandleRuntimeOption(const QString &strOption)
 {
     createBlockingMessage(
         QApplication::translate("UIMessageCenter", "Incorrect option ..."),
-        QApplication::translate("UIMessageCenter", "<b>%1</b> is an option for the VirtualBox VM runner (VirtualBoxVM) "
-                                                   "application, not the VirtualBox Manager.").arg(strOption),
+        QApplication::translate("UIMessageCenter", "<b>%1</b> is an option for the VBoxNamePlaceholder VM runner (VBoxNamePlaceholderVM) "
+                                                   "application, not the VBoxNamePlaceholder Manager.").arg(strOption),
         QString() /* internal name */,
         QString() /* help keyword */,
         NotificationType_Warning);
@@ -159,7 +159,7 @@ void UINotificationMessage::cannotStartManager()
 {
     createBlockingMessage(
         QApplication::translate("UIMessageCenter", "Can't start Manager UI ..."),
-        QApplication::translate("UIMessageCenter", "<p>Cannot start the VirtualBox Manager due to local restrictions.</p>"
+        QApplication::translate("UIMessageCenter", "<p>Cannot start the VBoxNamePlaceholder Manager due to local restrictions.</p>"
                                                    "<p>The application will now terminate.</p>"),
         QString() /* internal name */,
         QString() /* help keyword */,
@@ -178,10 +178,10 @@ void UINotificationMessage::cannotStartRuntime()
     const QString strTable = QString("<table cellspacing=0 style='white-space:pre'>%1</table>");
     const QString strUsage = QApplication::translate("UIMessageCenter",
                                                      "<tr>"
-                                                     "<td>Usage: VirtualBoxVM --startvm &lt;name|UUID&gt;</td>"
+                                                     "<td>Usage: VBoxNamePlaceholderVM --startvm &lt;name|UUID&gt;</td>"
                                                      "</tr>"
                                                      "<tr>"
-                                                     "<td>Starts the VirtualBox virtual machine with the given "
+                                                     "<td>Starts the VBoxNamePlaceholder virtual machine with the given "
                                                      "name or unique identifier (UUID).</td>"
                                                      "</tr>");
 
@@ -216,7 +216,7 @@ void UINotificationMessage::remindAboutBetaBuild()
 {
     createMessage(
         QApplication::translate("UIMessageCenter", "BETA build warning!"),
-        QApplication::translate("UIMessageCenter", "You are running a prerelease version of VirtualBox. "
+        QApplication::translate("UIMessageCenter", "You are running a prerelease version of VBoxNamePlaceholder. "
                                                    "This version is not suitable for production use."));
 }
 
@@ -225,7 +225,7 @@ void UINotificationMessage::remindAboutExperimentalBuild()
 {
     createMessage(
         QApplication::translate("UIMessageCenter", "Experimental build warning!"),
-        QApplication::translate("UIMessageCenter", "You are running an EXPERIMENTAL build of VirtualBox. "
+        QApplication::translate("UIMessageCenter", "You are running an EXPERIMENTAL build of VBoxNamePlaceholder. "
                                                    "This version is not suitable for production use."));
 }
 
@@ -304,7 +304,7 @@ void UINotificationMessage::showUpdateNotFound()
 {
     createMessage(
         QApplication::translate("UIMessageCenter", "Nothing to update ..."),
-        QApplication::translate("UIMessageCenter", "You are already running the most recent version of VirtualBox."));
+        QApplication::translate("UIMessageCenter", "You are already running the most recent version of VBoxNamePlaceholder."));
 }
 
 /* static */
@@ -312,8 +312,8 @@ void UINotificationMessage::showUpdateSuccess(const QString &strVersion, const Q
 {
     createMessage(
         QApplication::translate("UIMessageCenter", "New version found ..."),
-        QApplication::translate("UIMessageCenter", "<p>A new version of VirtualBox has been released! Version <b>%1</b> is "
-                                                   "available at <a href=\"https://www.virtualbox.org/\">virtualbox.org</a>.</p>"
+        QApplication::translate("UIMessageCenter", "<p>A new version of VBoxNamePlaceholder has been released! Version <b>%1</b> is "
+                                                   "available at <a href=\"https://www.urlcreate.todo/\">urlcreate.todo</a>.</p>"
                                                    "<p>You can download this version using the link:</p>"
                                                    "<p><a href=%2>%3</a></p>").arg(strVersion, strLink, strLink));
 }
@@ -336,7 +336,7 @@ void UINotificationMessage::cannotValidateGuestAdditionsSHA256Sum(const QString 
 {
     createMessage(
         QApplication::translate("UIMessageCenter", "Unable to validate guest additions image ..."),
-        QApplication::translate("UIMessageCenter", "<p>The <b>VirtualBox Guest Additions</b> disk image file has been "
+        QApplication::translate("UIMessageCenter", "<p>The <b>VBoxNamePlaceholder Guest Additions</b> disk image file has been "
                                                    "successfully downloaded from <nobr><a href=\"%1\">%1</a></nobr> and saved "
                                                    "locally as <nobr><b>%2</b>, </nobr>but the SHA-256 checksum verification "
                                                    "failed.</p><p>Please do the download, installation and verification "
@@ -349,7 +349,7 @@ void UINotificationMessage::cannotSaveGuestAdditions(const QString &strUrl,
 {
     createMessage(
         QApplication::translate("UIMessageCenter", "Unable to save guest additions image ..."),
-        QApplication::translate("UIMessageCenter", "<p>The <b>VirtualBox Guest Additions</b> disk image file has been "
+        QApplication::translate("UIMessageCenter", "<p>The <b>VBoxNamePlaceholder Guest Additions</b> disk image file has been "
                                                    "successfully downloaded from <nobr><a href=\"%1\">%1</a></nobr> but "
                                                    "can't be saved locally as <nobr><b>%2</b>.</nobr></p><p>Please choose "
                                                    "another location for that file.</p>").arg(strUrl, strTgt));
@@ -878,7 +878,7 @@ void UINotificationMessage::remindAboutGuestAdditionsAreNotActive()
 {
     createMessage(
         QApplication::translate("UIMessageCenter", "Guest additions inactive ..."),
-        QApplication::translate("UIMessageCenter", "<p>The VirtualBox Guest Additions do not appear to be available on this "
+        QApplication::translate("UIMessageCenter", "<p>The VBoxNamePlaceholder Guest Additions do not appear to be available on this "
                                                    "virtual machine, and shared folders cannot be used without them. To use "
                                                    "shared folders inside the virtual machine, please install the Guest "
                                                    "Additions if they are not installed, or re-install them if they are not "
@@ -967,13 +967,13 @@ void UINotificationMessage::warnAboutVBoxSVCUnavailable()
         QApplication::translate("UIMessageCenter", "<p>A critical error has occurred while running the virtual "
                                                    "machine and the machine execution should be stopped.</p>"
                                                    "<p>For help, please see the Community section on "
-                                                   "<a href=https://www.virtualbox.org>https://www.virtualbox.org</a> "
+                                                   "<a href=https://www.urlcreate.todo>https://www.urlcreate.todo</a> "
                                                    "or your support contract. Please provide the contents of the "
                                                    "log file <tt>VBox.log</tt>, "
                                                    "which you can find in the virtual machine log directory, "
                                                    "as well as a description of what you were doing when this error happened. "
                                                    "Note that you can also access the above file by selecting <b>Show Log</b> "
-                                                   "from the <b>Machine</b> menu of the main VirtualBox window.</p>"
+                                                   "from the <b>Machine</b> menu of the main VBoxNamePlaceholder window.</p>"
                                                    "<p>Close the message to power off the machine.</p>"));
 }
 
@@ -981,7 +981,7 @@ void UINotificationMessage::warnAboutVBoxSVCUnavailable()
 void UINotificationMessage::cannotCreateVirtualBoxClient(const CVirtualBoxClient &comClient)
 {
     createBlockingMessage(
-        QApplication::translate("UIMessageCenter", "Can't create VirtualBox client!"),
+        QApplication::translate("UIMessageCenter", "Can't create VBoxNamePlaceholder client!"),
         QApplication::translate("UIMessageCenter", "<p>Failed to create the VirtualBoxClient COM object.</p>"
                                                    "<p>The application will now terminate.</p>") +
         UIErrorString::formatErrorInfo(comClient),
@@ -993,7 +993,7 @@ void UINotificationMessage::cannotCreateVirtualBoxClient(const CVirtualBoxClient
 /* static */
 void UINotificationMessage::cannotAcquireVirtualBox(const CVirtualBoxClient &comClient)
 {
-    QString err = QApplication::translate("UIMessageCenter", "<p>Failed to acquire the VirtualBox COM object.</p>"
+    QString err = QApplication::translate("UIMessageCenter", "<p>Failed to acquire the VBoxNamePlaceholder COM object.</p>"
                                                              "<p>The application will now terminate.</p>");
 #if defined(VBOX_WS_NIX) || defined(VBOX_WS_MAC)
     if (comClient.lastRC() == NS_ERROR_SOCKET_FAIL)
@@ -1004,7 +1004,7 @@ void UINotificationMessage::cannotAcquireVirtualBox(const CVirtualBoxClient &com
 #endif
 
     createBlockingMessage(
-        QApplication::translate("UIMessageCenter", "Can't acquire VirtualBox!"),
+        QApplication::translate("UIMessageCenter", "Can't acquire VBoxNamePlaceholder!"),
         err + UIErrorString::formatErrorInfo(comClient),
         QString() /* internal name */,
         QString() /* help keyword */,
@@ -1045,14 +1045,14 @@ bool UINotificationMessage::cannotAcquireVirtualBoxParameter(const CVirtualBox &
 {
     if (!fCritical)
         createMessage(
-            QApplication::translate("UIMessageCenter", "VirtualBox failure ..."),
-            QApplication::translate("UIMessageCenter", "Failed to acquire VirtualBox parameter.") +
+            QApplication::translate("UIMessageCenter", "VBoxNamePlaceholder failure ..."),
+            QApplication::translate("UIMessageCenter", "Failed to acquire VBoxNamePlaceholder parameter.") +
             UIErrorString::formatErrorInfo(comVBox),
             pParent);
     else
         createBlockingMessage(
-            QApplication::translate("UIMessageCenter", "VirtualBox failure ..."),
-            QApplication::translate("UIMessageCenter", "Failed to acquire VirtualBox parameter.") +
+            QApplication::translate("UIMessageCenter", "VBoxNamePlaceholder failure ..."),
+            QApplication::translate("UIMessageCenter", "Failed to acquire VBoxNamePlaceholder parameter.") +
             UIErrorString::formatErrorInfo(comVBox),
             QString() /* internal name */,
             QString() /* help keyword */,
@@ -1452,8 +1452,8 @@ bool UINotificationMessage::cannotSetExtraData(const CVirtualBox &comVBox,
                                                QWidget *pParent)
 {
     createMessage(
-        QApplication::translate("UIMessageCenter", "VirtualBox failure ..."),
-        QApplication::translate("UIMessageCenter", "Failed to set the global VirtualBox extra data for key "
+        QApplication::translate("UIMessageCenter", "VBoxNamePlaceholder failure ..."),
+        QApplication::translate("UIMessageCenter", "Failed to set the global VBoxNamePlaceholder extra data for key "
                                                    "<i>%1</i> to value <i>{%2}</i>.").arg(strKey, strValue) +
         UIErrorString::formatErrorInfo(comVBox),
         QString() /* internal name */,

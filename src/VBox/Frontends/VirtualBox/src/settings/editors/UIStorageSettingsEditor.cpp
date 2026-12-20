@@ -2840,8 +2840,8 @@ void StorageDelegate::paint(QPainter *pPainter, const QStyleOptionViewItem &opti
 *********************************************************************************************************************************/
 
 /* static */
-const QString UIStorageSettingsEditor::s_strControllerMimeType = QString("application/virtualbox;value=StorageControllerID");
-const QString UIStorageSettingsEditor::s_strAttachmentMimeType = QString("application/virtualbox;value=StorageAttachmentID");
+const QString UIStorageSettingsEditor::s_strControllerMimeType = QString("application/vboxnameplaceholder;value=StorageControllerID");
+const QString UIStorageSettingsEditor::s_strAttachmentMimeType = QString("application/vboxnameplaceholder;value=StorageAttachmentID");
 
 UIStorageSettingsEditor::UIStorageSettingsEditor(QWidget *pParent /* = 0 */)
     : UIEditor(pParent, true /* show in basic mode? */)

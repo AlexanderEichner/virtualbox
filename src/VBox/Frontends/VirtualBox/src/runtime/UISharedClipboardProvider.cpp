@@ -84,7 +84,7 @@ static uint32_t shclGuiMimePriority(const QString &strMimeType)
         return 2;
 #ifdef VBOX_WITH_SHARED_CLIPBOARD_TRANSFERS
     if (   strType == "text/uri-list"
-        || strType == "application/x-virtualbox-shared-clipboard-uri-list")
+        || strType == "application/x-vboxnameplaceholder-shared-clipboard-uri-list")
         return 3;
 #endif
     return UINT32_MAX;
