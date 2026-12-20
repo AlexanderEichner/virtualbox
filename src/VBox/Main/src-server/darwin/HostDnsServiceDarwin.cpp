@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2004-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -87,7 +88,7 @@ HRESULT HostDnsServiceDarwin::init(HostDnsMonitorProxy *pProxy)
 
     ctx.info = this;
 
-    m->m_store = SCDynamicStoreCreate(NULL, CFSTR("org.virtualbox.VBoxSVC.HostDNS"),
+    m->m_store = SCDynamicStoreCreate(NULL, CFSTR("org.vboxnameplaceholder.VBoxSVC.HostDNS"),
                                       (SCDynamicStoreCallBack)HostDnsServiceDarwin::hostDnsServiceStoreCallback,
                                       &ctx);
     AssertReturn(m->m_store, E_FAIL);

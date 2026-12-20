@@ -568,7 +568,7 @@ HRESULT VirtualBox::init()
             int vrc = com::GetVBoxUserHomeDirectory(szHomeDir, sizeof(szHomeDir));
             if (RT_FAILURE(vrc))
                 throw setErrorBoth(E_FAIL, vrc,
-                                   tr("Could not create the VirtualBox home directory '%s' (%Rrc)"),
+                                   tr("Could not create the VBoxNamePlaceholder home directory '%s' (%Rrc)"),
                                    szHomeDir, vrc);
 
             unconst(m->strHomeDir) = szHomeDir;
@@ -665,7 +665,7 @@ HRESULT VirtualBox::init()
             char szNlsPath[RTPATH_MAX];
             int vrc = RTPathAppPrivateNoArch(szNlsPath, sizeof(szNlsPath));
             if (RT_SUCCESS(vrc))
-                vrc = RTPathAppend(szNlsPath, sizeof(szNlsPath), "nls" RTPATH_SLASH_STR "VirtualBoxAPI");
+                vrc = RTPathAppend(szNlsPath, sizeof(szNlsPath), "nls" RTPATH_SLASH_STR "VBoxNamePlaceholderAPI");
 
             if (RT_SUCCESS(vrc))
             {
@@ -1941,9 +1941,9 @@ HRESULT VirtualBox::checkFirmwarePresent(PlatformArchitecture_T aPlatformArchite
         {   FirmwareType_EFI64,   true,  "VBoxEFI-amd64.fd", NULL },
         {   FirmwareType_EFIDUAL, true,  "VBoxEFIDual.fd",   NULL },
 #else                                                         /* Note! These links does not work! */
-        {   FirmwareType_EFI32,   false, "VBoxEFI-x86.fd",   "http://virtualbox.org/firmware/VBoxEFI-x86.fd" },
-        {   FirmwareType_EFI64,   false, "VBoxEFI-amd64.fd", "http://virtualbox.org/firmware/VBoxEFI-amd64.fd" },
-        {   FirmwareType_EFIDUAL, false, "VBoxEFIDual.fd",   "http://virtualbox.org/firmware/VBoxEFIDual.fd" },
+        {   FirmwareType_EFI32,   false, "VBoxEFI-x86.fd",   "http://urlcreate.todo/firmware/VBoxEFI-x86.fd" },
+        {   FirmwareType_EFI64,   false, "VBoxEFI-amd64.fd", "http://urlcreate.todo/firmware/VBoxEFI-amd64.fd" },
+        {   FirmwareType_EFIDUAL, false, "VBoxEFIDual.fd",   "http://urlcreate.todo/firmware/VBoxEFIDual.fd" },
 #endif
     };
 
@@ -1953,8 +1953,8 @@ HRESULT VirtualBox::checkFirmwarePresent(PlatformArchitecture_T aPlatformArchite
         {   FirmwareType_EFI32,   true,  "VBoxEFI-arm32.fd", NULL },
         {   FirmwareType_EFI64,   true,  "VBoxEFI-arm64.fd", NULL },
  #else                                                        /* Note! These links does not work! */
-        {   FirmwareType_EFI32,   false, "VBoxEFI-arm32.fd", "http://virtualbox.org/firmware/VBoxEFI-arm32.fd" },
-        {   FirmwareType_EFI64,   false, "VBoxEFI-arm64.fd", "http://virtualbox.org/firmware/VBoxEFI-arm64.fd" },
+        {   FirmwareType_EFI32,   false, "VBoxEFI-arm32.fd", "http://urlcreate.todo/firmware/VBoxEFI-arm32.fd" },
+        {   FirmwareType_EFI64,   false, "VBoxEFI-arm64.fd", "http://urlcreate.todo/firmware/VBoxEFI-arm64.fd" },
 #endif
     };
 
@@ -3477,7 +3477,7 @@ void VirtualBox::i_SVCHelperClientThreadTask(StartSVCHelperClientData *pTask)
         Guid id;
         id.create();
         SVCHlpClient client;
-        vrc = client.create(Utf8StrFmt("VirtualBox\\SVCHelper\\{%RTuuid}",
+        vrc = client.create(Utf8StrFmt("VBoxNamePlaceholder\\SVCHelper\\{%RTuuid}",
                                        id.raw()).c_str());
         if (RT_FAILURE(vrc))
         {

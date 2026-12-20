@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2005-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -6137,7 +6138,7 @@ Utf8Str Console::VRDPServerErrorToMsg(int vrc)
         /* Not fatal if we start the VM, fatal if the VM is already running. */
         Bstr bstr;
         mVRDEServer->GetVRDEProperty(Bstr("TCP/Ports").raw(), bstr.asOutParam());
-        errMsg = Utf8StrFmt(tr("VirtualBox Remote Desktop Extension server can't bind to the port(s): %s"),
+        errMsg = Utf8StrFmt(tr("VBoxNamePlaceholder Remote Desktop Extension server can't bind to the port(s): %s"),
                                 Utf8Str(bstr).c_str());
         LogRel(("VRDE: Warning: failed to launch VRDE server (%Rrc): %s\n", vrc, errMsg.c_str()));
     }
@@ -6145,8 +6146,8 @@ Utf8Str Console::VRDPServerErrorToMsg(int vrc)
     {
         /* This means that the VRDE is not installed.
          * Not fatal if we start the VM, fatal if the VM is already running. */
-        LogRel(("VRDE: VirtualBox Remote Desktop Extension is not available.\n"));
-        errMsg = Utf8Str(tr("VirtualBox Remote Desktop Extension is not available"));
+        LogRel(("VRDE: VBoxNamePlaceholder Remote Desktop Extension is not available.\n"));
+        errMsg = Utf8Str(tr("VBoxNamePlaceholder Remote Desktop Extension is not available"));
     }
     else if (RT_FAILURE(vrc))
     {
@@ -6154,7 +6155,7 @@ Utf8Str Console::VRDPServerErrorToMsg(int vrc)
         switch (vrc)
         {
             case VERR_FILE_NOT_FOUND:
-                errMsg = Utf8StrFmt(tr("Could not find the VirtualBox Remote Desktop Extension library"));
+                errMsg = Utf8StrFmt(tr("Could not find the VBoxNamePlaceholder Remote Desktop Extension library"));
                 break;
             default:
                 errMsg = Utf8StrFmt(tr("Failed to launch the Remote Desktop Extension server (%Rrc)"), vrc);
@@ -11309,7 +11310,7 @@ void Console::i_powerUpThreadTask(VMPowerUpTask *pTask)
     /* Set up a build identifier so that it can be seen from core dumps what
      * exact build was used to produce the core. */
     static char s_szBuildID[48];
-    RTStrPrintf(s_szBuildID, sizeof(s_szBuildID), "%s%s%s%s VirtualBox %s r%u %s%s%s%s",
+    RTStrPrintf(s_szBuildID, sizeof(s_szBuildID), "%s%s%s%s VBoxNamePlaceholder %s r%u %s%s%s%s",
                 "BU", "IL", "DI", "D", RTBldCfgVersion(), RTBldCfgRevision(), "BU", "IL", "DI", "D");
 
     ComObjPtr<Console> pConsole = pTask->mConsole;

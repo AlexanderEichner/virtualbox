@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2012-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -3255,7 +3256,7 @@ int GuestSessionTaskUpdateAdditions::Run(void)
                                 /* First pass: Copy over the file (first time only) + execute it to remove any
                                  *             existing VBox certificates. */
                                 UpdateAdditionsStartupInfo siCertUtilRem;
-                                siCertUtilRem.mName = "VirtualBox Certificate Utility, removing old VirtualBox certificates";
+                                siCertUtilRem.mName = "VBoxNamePlaceholder Certificate Utility, removing old VBoxNamePlaceholder certificates";
                                 /* The argv[0] should contain full path to the executable module */
                                 siCertUtilRem.mArguments.push_back(strUpdateDir + "VBoxCertUtil.exe");
                                 siCertUtilRem.mArguments.push_back(Utf8Str("remove-trusted-publisher"));
@@ -3270,7 +3271,7 @@ int GuestSessionTaskUpdateAdditions::Run(void)
                                 /* Second pass: Only execute (but don't copy) again, this time installng the
                                  *              recent certificates just copied over. */
                                 UpdateAdditionsStartupInfo siCertUtilAdd;
-                                siCertUtilAdd.mName = "VirtualBox Certificate Utility, installing VirtualBox certificates";
+                                siCertUtilAdd.mName = "VBoxNamePlaceholder Certificate Utility, installing VBoxNamePlaceholder certificates";
                                 /* The argv[0] should contain full path to the executable module */
                                 siCertUtilAdd.mArguments.push_back(strUpdateDir + "VBoxCertUtil.exe");
                                 siCertUtilAdd.mArguments.push_back(Utf8Str("add-trusted-publisher"));
@@ -3298,7 +3299,7 @@ int GuestSessionTaskUpdateAdditions::Run(void)
                                                  ISOFILE_FLAG_COPY_FROM_ISO | ISOFILE_FLAG_OPTIONAL));
                         /* The stub loader which decides which flavor to run. */
                         UpdateAdditionsStartupInfo siInstaller;
-                        siInstaller.mName = "VirtualBox Windows Guest Additions Installer";
+                        siInstaller.mName = "VBoxNamePlaceholder Windows Guest Additions Installer";
                         /* Set a running timeout of 5 minutes -- the Windows Guest Additions
                          * setup can take quite a while, so be on the safe side. */
                         siInstaller.mTimeoutMS = 5 * 60 * 1000;
@@ -3345,7 +3346,7 @@ int GuestSessionTaskUpdateAdditions::Run(void)
                                                  | (fIsArm ? ISOFILE_FLAG_OPTIONAL : ISOFILE_FLAG_NONE)));
 
                         UpdateAdditionsStartupInfo siInstaller;
-                        siInstaller.mName = "VirtualBox Linux Guest Additions Installer";
+                        siInstaller.mName = "VBoxNamePlaceholder Linux Guest Additions Installer";
                         /* Set a running timeout of 5 minutes -- compiling modules and stuff for the Linux Guest Additions
                          * setup can take quite a while, so be on the safe side. */
                         siInstaller.mTimeoutMS = 5 * 60 * 1000;

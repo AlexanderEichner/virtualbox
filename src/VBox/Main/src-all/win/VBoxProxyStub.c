@@ -8,6 +8,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1462,7 +1463,7 @@ static void vbpsUpdateTypeLibRegistration(VBPSREGSTATE *pState, PCRTUTF16 pwszVB
 #else
     const char * const pszWinXx       = !fIs32On64 ? "win64" : "win32";
 #endif
-    const char * const pszDescription = "VirtualBox Type Library";
+    const char * const pszDescription = "VBoxNamePlaceholder Type Library";
 
     char szTypeLibId[CURLY_UUID_STR_BUF_SIZE];
     HKEY hkeyTypeLibs;
@@ -2226,7 +2227,7 @@ static void vbpsRemoveOldTypeLibs(VBPSREGSTATE *pState)
                             if (lrc == ERROR_SUCCESS)
                             {
                                 szValue[cbValue] = '\0';
-                                if (   !strcmp(szValue, "VirtualBox Type Library")
+                                if (   !strcmp(szValue, "VBoxNamePlaceholder Type Library")
                                     || !strcmp(szValue, "InnoTek VirtualBox Machine Type Library")) /* 2005-05-25 build */
                                 {
                                     /*
@@ -2673,7 +2674,7 @@ DECLEXPORT(uint32_t) VbpsUpdateRegistrations(void)
         {
 #ifdef VBOX_WITH_SDS
             vbpsUpdateWindowsService(&State, wszVBoxDir, L"VBoxSDS.exe", L"VBoxSDS",
-                                     L"VirtualBox system service", L"Used as a COM server for VirtualBox API.");
+                                     L"VBoxNamePlaceholder system service", L"Used as a COM server for VBoxNamePlaceholder API.");
 #endif
             vbpsUpdateTypeLibRegistration(&State, wszVBoxDir, fIs32On64);
             vbpsUpdateProxyStubRegistration(&State, wszVBoxDir, fIs32On64);

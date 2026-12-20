@@ -232,36 +232,36 @@
         <translation>Невозможно интерпретировать конфигурацию без предварительного чтения (вызовите read() перед interpret())</translation>
     </message>
     <message>
-        <source>The virtual system &quot;%s&quot; claims support for %llu MB RAM size, but VirtualBox has support for min %u &amp; max %u MB RAM size only.</source>
-        <translation type="vanished">Виртуальная система &quot;%s&quot; заявляет о поддержке %llu MB RAM, но VirtualBox поддерживает только от %u MB и до %u MB RAM.</translation>
+        <source>The virtual system &quot;%s&quot; claims support for %llu MB RAM size, but VBoxNamePlaceholder has support for min %u &amp; max %u MB RAM size only.</source>
+        <translation type="vanished">Виртуальная система &quot;%s&quot; заявляет о поддержке %llu MB RAM, но VBoxNamePlaceholder поддерживает только от %u MB и до %u MB RAM.</translation>
     </message>
     <message>
-        <source>The virtual system &quot;%s&quot; claims support for %u CPU&apos;s, but VirtualBox has support for max %u CPU&apos;s only.</source>
-        <translation type="vanished">Виртуальная система &quot;%s&quot; заявляет о поддержке %u ЦПУ, но VirtualBox поддерживает только до %u ЦПУ.</translation>
+        <source>The virtual system &quot;%s&quot; claims support for %u CPU&apos;s, but VBoxNamePlaceholder has support for max %u CPU&apos;s only.</source>
+        <translation type="vanished">Виртуальная система &quot;%s&quot; заявляет о поддержке %u ЦПУ, но VBoxNamePlaceholder поддерживает только до %u ЦПУ.</translation>
     </message>
     <message numerus="yes">
-        <source>The virtual system &quot;%s&quot; claims support for %zu network adapters, but VirtualBox has support for max %u network adapter only.</source>
+        <source>The virtual system &quot;%s&quot; claims support for %zu network adapters, but VBoxNamePlaceholder has support for max %u network adapter only.</source>
         <translation type="vanished">
-            <numerusform>Виртуальная система &quot;%s&quot; заявляет о поддержке %zu сетевого адаптера, но VirtualBox поддерживает только до %u сетевых адаптеров.</numerusform>
-            <numerusform>Виртуальная система &quot;%s&quot; заявляет о поддержке %zu сетевых адаптеров, но VirtualBox поддерживает только до %u сетевых адаптеров.</numerusform>
-            <numerusform>Виртуальная система &quot;%s&quot; заявляет о поддержке %zu сетевых адаптеров, но VirtualBox поддерживает только до %u сетевых адаптеров.</numerusform>
+            <numerusform>Виртуальная система &quot;%s&quot; заявляет о поддержке %zu сетевого адаптера, но VBoxNamePlaceholder поддерживает только до %u сетевых адаптеров.</numerusform>
+            <numerusform>Виртуальная система &quot;%s&quot; заявляет о поддержке %zu сетевых адаптеров, но VBoxNamePlaceholder поддерживает только до %u сетевых адаптеров.</numerusform>
+            <numerusform>Виртуальная система &quot;%s&quot; заявляет о поддержке %zu сетевых адаптеров, но VBoxNamePlaceholder поддерживает только до %u сетевых адаптеров.</numerusform>
         </translation>
     </message>
     <message>
-        <source>The virtual &quot;%s&quot; system requests support for more than two IDE controller channels, but VirtualBox supports only two.</source>
-        <translation type="vanished">Виртуальная система &quot;%s&quot; запрашивает поддержку более чем двух  каналов IDE контроллера, но VirtualBox поддерживает только два.</translation>
+        <source>The virtual &quot;%s&quot; system requests support for more than two IDE controller channels, but VBoxNamePlaceholder supports only two.</source>
+        <translation type="vanished">Виртуальная система &quot;%s&quot; запрашивает поддержку более чем двух  каналов IDE контроллера, но VBoxNamePlaceholder поддерживает только два.</translation>
     </message>
     <message>
-        <source>The virtual system &quot;%s&quot; requests support for more than one SATA controller, but VirtualBox has support for only one</source>
-        <translation type="vanished">Виртуальная система &quot;%s&quot; запрашивает поддержку для более чем одно SATA контроллера, но VirtualBox поддерживает только один</translation>
+        <source>The virtual system &quot;%s&quot; requests support for more than one SATA controller, but VBoxNamePlaceholder has support for only one</source>
+        <translation type="vanished">Виртуальная система &quot;%s&quot; запрашивает поддержку для более чем одно SATA контроллера, но VBoxNamePlaceholder поддерживает только один</translation>
     </message>
     <message>
-        <source>The virtual system &quot;%s&quot; requests support for an additional SCSI controller of type &quot;%s&quot; with ID %s, but VirtualBox presently supports only one SCSI controller.</source>
-        <translation type="vanished">Виртуальная система &quot;%s&quot; запрашивает поддержку для дополнительного SCSI контроллера типа &quot;%s&quot; с ID %s, но VirtualBox в настоящее время поддерживает только один SCSI контроллер.</translation>
+        <source>The virtual system &quot;%s&quot; requests support for an additional SCSI controller of type &quot;%s&quot; with ID %s, but VBoxNamePlaceholder presently supports only one SCSI controller.</source>
+        <translation type="vanished">Виртуальная система &quot;%s&quot; запрашивает поддержку для дополнительного SCSI контроллера типа &quot;%s&quot; с ID %s, но VBoxNamePlaceholder в настоящее время поддерживает только один SCSI контроллер.</translation>
     </message>
     <message>
-        <source>The virtual system &quot;%s&quot; requests support for more than one VirtioSCSI controller, but VirtualBox has support for only one</source>
-        <translation type="vanished">Виртуальная система &quot;%s&quot; запрашивает поддержку для более чем одного VirtioSCSI контроллера, но VirtualBox поддерживает только один</translation>
+        <source>The virtual system &quot;%s&quot; requests support for more than one VirtioSCSI controller, but VBoxNamePlaceholder has support for only one</source>
+        <translation type="vanished">Виртуальная система &quot;%s&quot; запрашивает поддержку для более чем одного VirtioSCSI контроллера, но VBoxNamePlaceholder поддерживает только один</translation>
     </message>
     <message>
         <source>Unsupported format for virtual disk image %s in OVF: &quot;%s&quot;</source>
@@ -568,40 +568,40 @@
         <translation>Недопустимый PKCS#7/CMS: Нет подписывающих лиц</translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with %u CPUs however VirtualBox supports a maximum of %u CPUs. Setting the CPU count to %u.</source>
-        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на %u ЦПУ, однако VirtualBox поддерживает максимум %u ЦПУ. Задаём количество ЦПУ равным %u.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with %u CPUs however VBoxNamePlaceholder supports a maximum of %u CPUs. Setting the CPU count to %u.</source>
+        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на %u ЦПУ, однако VBoxNamePlaceholder поддерживает максимум %u ЦПУ. Задаём количество ЦПУ равным %u.</translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with %RU64 MB of memory (RAM) however VirtualBox supports a minimum of %u MB and a maximum of %u MB of memory.</source>
-        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на %RU64 МБ памяти (ОЗУ), однако VirtualBox поддерживает минимум %u МБ и максимум %u МБ памяти.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with %RU64 MB of memory (RAM) however VBoxNamePlaceholder supports a minimum of %u MB and a maximum of %u MB of memory.</source>
+        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на %RU64 МБ памяти (ОЗУ), однако VBoxNamePlaceholder поддерживает минимум %u МБ и максимум %u МБ памяти.</translation>
     </message>
     <message numerus="yes">
-        <source>Virtual appliance &quot;%s&quot; was configured with %zu network adapters however VirtualBox supports a maximum of %u network adapters.</source>
+        <source>Virtual appliance &quot;%s&quot; was configured with %zu network adapters however VBoxNamePlaceholder supports a maximum of %u network adapters.</source>
         <translation>
-            <numerusform>Виртуальная конфигурация &quot;%s&quot; была настроена на %zu сетевой адаптер, однако VirtualBox поддерживает максимум %u сетевых адаптера.</numerusform>
-            <numerusform>Виртуальная конфигурация &quot;%s&quot; была настроена на %zu сетевых адаптера, однако VirtualBox поддерживает максимум %u сетевых адаптера.</numerusform>
-            <numerusform>Виртуальная конфигурация &quot;%s&quot; была настроена на %zu сетевых адаптеров, однако VirtualBox поддерживает максимум %u сетевых адаптера.</numerusform>
+            <numerusform>Виртуальная конфигурация &quot;%s&quot; была настроена на %zu сетевой адаптер, однако VBoxNamePlaceholder поддерживает максимум %u сетевых адаптера.</numerusform>
+            <numerusform>Виртуальная конфигурация &quot;%s&quot; была настроена на %zu сетевых адаптера, однако VBoxNamePlaceholder поддерживает максимум %u сетевых адаптера.</numerusform>
+            <numerusform>Виртуальная конфигурация &quot;%s&quot; была настроена на %zu сетевых адаптеров, однако VBoxNamePlaceholder поддерживает максимум %u сетевых адаптера.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than two IDE controllers however VirtualBox supports a maximum of two IDE controllers.</source>
-        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на более, чем два контроллера IDE, однако VirtualBox поддерживает масимум два контроллера IDE.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than two IDE controllers however VBoxNamePlaceholder supports a maximum of two IDE controllers.</source>
+        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на более, чем два контроллера IDE, однако VBoxNamePlaceholder поддерживает масимум два контроллера IDE.</translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than one SATA controller however VirtualBox supports a maximum of one SATA controller.</source>
-        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на более, чем один контроллер SATA, однако VirtualBox поддерживает масимум один контроллер SATA.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than one SATA controller however VBoxNamePlaceholder supports a maximum of one SATA controller.</source>
+        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на более, чем один контроллер SATA, однако VBoxNamePlaceholder поддерживает масимум один контроллер SATA.</translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than one SCSI controller of type &quot;%s&quot; with ID %s however VirtualBox supports a maximum of one SCSI controller for each type.</source>
-        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на более, чем один контроллер SCSI типа &quot;%s&quot; с ИД равным %s, однако VirtualBox поддерживает масимум один контроллер SATA каждого типа.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than one SCSI controller of type &quot;%s&quot; with ID %s however VBoxNamePlaceholder supports a maximum of one SCSI controller for each type.</source>
+        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на более, чем один контроллер SCSI типа &quot;%s&quot; с ИД равным %s, однако VBoxNamePlaceholder поддерживает масимум один контроллер SATA каждого типа.</translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than one VirtioSCSI controller however VirtualBox supports a maximum of one VirtioSCSI controller.</source>
-        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на более, чем один контроллер VirtioSCSI, однако VirtualBox поддерживает масимум один контроллер VirtioSCSI.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than one VirtioSCSI controller however VBoxNamePlaceholder supports a maximum of one VirtioSCSI controller.</source>
+        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на более, чем один контроллер VirtioSCSI, однако VBoxNamePlaceholder поддерживает масимум один контроллер VirtioSCSI.</translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than one NVMe controller however VirtualBox supports a maximum of one NVMe controller.</source>
-        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на более, чем один контроллер NVMe, однако VirtualBox поддерживает масимум один контроллер NVMe.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than one NVMe controller however VBoxNamePlaceholder supports a maximum of one NVMe controller.</source>
+        <translation>Виртуальная конфигурация &quot;%s&quot; была настроена на более, чем один контроллер NVMe, однако VBoxNamePlaceholder поддерживает масимум один контроллер NVMe.</translation>
     </message>
     <message>
         <source>Invalid PKCS#7/CMS: Using a different certificate</source>
@@ -704,8 +704,8 @@
         <translation>Импорт конфигурации &apos;%s&apos;</translation>
     </message>
     <message>
-        <source>Failed to create task for importing appliance into VirtualBox</source>
-        <translation>Не удалось создать задачу для импорта конфигурации в VirtualBox</translation>
+        <source>Failed to create task for importing appliance into VBoxNamePlaceholder</source>
+        <translation>Не удалось создать задачу для импорта конфигурации в VBoxNamePlaceholder</translation>
     </message>
     <message>
         <source>Importing VM from Cloud...</source>
@@ -716,8 +716,8 @@
         <translation>Старт импорта ВМ из облака...</translation>
     </message>
     <message>
-        <source>Failed to start thread for importing appliance into VirtualBox</source>
-        <translation>Не удалось запустить поток для импорта конфигурации в VirtualBox</translation>
+        <source>Failed to start thread for importing appliance into VBoxNamePlaceholder</source>
+        <translation>Не удалось запустить поток для импорта конфигурации в VBoxNamePlaceholder</translation>
     </message>
     <message>
         <source>Error fudging missing OVF digest in manifest: %Rrc</source>
@@ -760,11 +760,11 @@
         <translation>Не удалось удалить временный файл &apos;%s&apos; (%Rrc)</translation>
     </message>
     <message numerus="yes">
-        <source>Too many network adapters: OVF requests %d network adapters, but VirtualBox only supports %d</source>
+        <source>Too many network adapters: OVF requests %d network adapters, but VBoxNamePlaceholder only supports %d</source>
         <translation>
-            <numerusform>Слишком много сетевых адаптеров: OVF запрашивает %d сетевой адаптер, но VirtualBox поддерживает только до %d</numerusform>
-            <numerusform>Слишком много сетевых адаптеров: OVF запрашивает %d сетевых адаптера, но VirtualBox поддерживает только до %d</numerusform>
-            <numerusform>Слишком много сетевых адаптеров: OVF запрашивает %d сетевых адаптеров, но VirtualBox поддерживает только до %d</numerusform>
+            <numerusform>Слишком много сетевых адаптеров: OVF запрашивает %d сетевой адаптер, но VBoxNamePlaceholder поддерживает только до %d</numerusform>
+            <numerusform>Слишком много сетевых адаптеров: OVF запрашивает %d сетевых адаптера, но VBoxNamePlaceholder поддерживает только до %d</numerusform>
+            <numerusform>Слишком много сетевых адаптеров: OVF запрашивает %d сетевых адаптеров, но VBoxNamePlaceholder поддерживает только до %d</numerusform>
         </translation>
     </message>
     <message>
@@ -1319,16 +1319,16 @@
         <translation>Не удалось изменить предел загрузки ЦПУ (%Rrc)</translation>
     </message>
     <message>
-        <source>VirtualBox Remote Desktop Extension server can&apos;t bind to the port(s): %s</source>
-        <translation>Сервер удаленного рабочего стола VirtualBox (VRDE сервер) не может привязаться к порту: %s</translation>
+        <source>VBoxNamePlaceholder Remote Desktop Extension server can&apos;t bind to the port(s): %s</source>
+        <translation>Сервер удаленного рабочего стола VBoxNamePlaceholder (VRDE сервер) не может привязаться к порту: %s</translation>
     </message>
     <message>
-        <source>VirtualBox Remote Desktop Extension is not available</source>
-        <translation>Сервер удаленного рабочего стола VirtualBox (VRDE сервер) не доступен</translation>
+        <source>VBoxNamePlaceholder Remote Desktop Extension is not available</source>
+        <translation>Сервер удаленного рабочего стола VBoxNamePlaceholder (VRDE сервер) не доступен</translation>
     </message>
     <message>
-        <source>Could not find the VirtualBox Remote Desktop Extension library</source>
-        <translation>Невозможно найти библиотеку сервера удаленного рабочего стола VirtualBox</translation>
+        <source>Could not find the VBoxNamePlaceholder Remote Desktop Extension library</source>
+        <translation>Невозможно найти библиотеку сервера удаленного рабочего стола VBoxNamePlaceholder</translation>
     </message>
     <message>
         <source>Failed to launch the Remote Desktop Extension server (%Rrc)</source>
@@ -4974,8 +4974,8 @@ Guest offers: %s</source>
         <translation>Сетевой хост-интерфейс с UUID {%RTuuid} не существует</translation>
     </message>
     <message>
-        <source>The given USB device filter is not created within this VirtualBox instance</source>
-        <translation>Данный фильтр USB устройства не создан в этом экземпляре VirtualBox</translation>
+        <source>The given USB device filter is not created within this VBoxNamePlaceholder instance</source>
+        <translation>Данный фильтр USB устройства не создан в этом экземпляре VBoxNamePlaceholder</translation>
     </message>
     <message>
         <source>The given USB device filter is already in the list</source>
@@ -5018,12 +5018,12 @@ Guest offers: %s</source>
         <translation>Невозможно запустить службу USB прокси хоста (VERR_FILE_NOT_FOUND). Служба может быть не установлена на хосте</translation>
     </message>
     <message>
-        <source>VirtualBox is not currently allowed to access USB devices.  You can change this by adding your user to the &apos;vboxusers&apos; group.  Please see the user manual for a more detailed explanation</source>
-        <translation>В настоящее время VirtualBox не имеет доступа к USB устройствам. Вы можете изменить это путем добавления пользователя в группу &apos;vboxusers&apos;. Пожалуйста, обратитесь к руководству пользователя за более подробными объяснениями</translation>
+        <source>VBoxNamePlaceholder is not currently allowed to access USB devices.  You can change this by adding your user to the &apos;vboxusers&apos; group.  Please see the user manual for a more detailed explanation</source>
+        <translation>В настоящее время VBoxNamePlaceholder не имеет доступа к USB устройствам. Вы можете изменить это путем добавления пользователя в группу &apos;vboxusers&apos;. Пожалуйста, обратитесь к руководству пользователя за более подробными объяснениями</translation>
     </message>
     <message>
-        <source>VirtualBox is not currently allowed to access USB devices.  You can change this by allowing your user to access the &apos;usbfs&apos; folder and files.  Please see the user manual for a more detailed explanation</source>
-        <translation>В настоящее время VirtualBox не имеет доступа к USB устройствам. Вы можете изменить это путем разрешения доступа к &apos;usbfs&apos; папке и файлам. Пожалуйста, обратитесь к руководству пользователя за более подробными объяснениями</translation>
+        <source>VBoxNamePlaceholder is not currently allowed to access USB devices.  You can change this by allowing your user to access the &apos;usbfs&apos; folder and files.  Please see the user manual for a more detailed explanation</source>
+        <translation>В настоящее время VBoxNamePlaceholder не имеет доступа к USB устройствам. Вы можете изменить это путем разрешения доступа к &apos;usbfs&apos; папке и файлам. Пожалуйста, обратитесь к руководству пользователя за более подробными объяснениями</translation>
     </message>
     <message>
         <source>The USB Proxy Service has not yet been ported to this host</source>
@@ -5189,8 +5189,8 @@ Guest offers: %s</source>
         <translation type="vanished">Проверка обновлений ПО...</translation>
     </message>
     <message>
-        <source>Update checking support was not compiled into this VirtualBox build</source>
-        <translation type="vanished">Поддержка проверки обновлений не встроена в эту сборку VirtualBox</translation>
+        <source>Update checking support was not compiled into this VBoxNamePlaceholder build</source>
+        <translation type="vanished">Поддержка проверки обновлений не встроена в эту сборку VBoxNamePlaceholder</translation>
     </message>
 </context>
 <context>
@@ -8900,8 +8900,8 @@ Guest offers: %s</source>
 <context>
     <name>VirtualBox</name>
     <message>
-        <source>Could not create the VirtualBox home directory &apos;%s&apos; (%Rrc)</source>
-        <translation>Невозможно создать домашнюю директорию VirtualBox &apos;%s&apos; (%Rrc)</translation>
+        <source>Could not create the VBoxNamePlaceholder home directory &apos;%s&apos; (%Rrc)</source>
+        <translation>Невозможно создать домашнюю директорию VBoxNamePlaceholder &apos;%s&apos; (%Rrc)</translation>
     </message>
     <message>
         <source>Could not create the cryptographic module critical section (%Rrc)</source>
@@ -9307,21 +9307,21 @@ Please contact the product vendor!</source>
     </message>
     <message>
         <source>VBoxSDS is misconfigured to run under the &apos;%ls&apos; account instead of the SYSTEM one.
-Reinstall VirtualBox to fix it.  Alternatively you can fix it using the Windows Service Control Manager or by running &apos;sc config VBoxSDS obj=LocalSystem&apos; on a command line.</source>
+Reinstall VBoxNamePlaceholder to fix it.  Alternatively you can fix it using the Windows Service Control Manager or by running &apos;sc config VBoxSDS obj=LocalSystem&apos; on a command line.</source>
         <translation>VBoxSDS сконфигурирован, чтобы запускаться под аккаунтом &apos;%ls&apos; вместо SYSTEM, что не является корректным.
-Для исправления ошибки, переустановите VirtualBox. Также, можно исправить с помощью Windows Service Control Manager или путем запуска &apos;sc config VBoxSDS obj=LocalSystem&apos; в командной строке.</translation>
+Для исправления ошибки, переустановите VBoxNamePlaceholder. Также, можно исправить с помощью Windows Service Control Manager или путем запуска &apos;sc config VBoxSDS obj=LocalSystem&apos; в командной строке.</translation>
     </message>
     <message>
         <source>The VBoxSDS windows service is disabled.
-Reinstall VirtualBox to fix it.  Alternatively try reenable the service by setting it to  &apos;Manual&apos; startup type in the Windows Service management console, or by runing &apos;sc config VBoxSDS start=demand&apos; on the command line.</source>
+Reinstall VBoxNamePlaceholder to fix it.  Alternatively try reenable the service by setting it to  &apos;Manual&apos; startup type in the Windows Service management console, or by runing &apos;sc config VBoxSDS start=demand&apos; on the command line.</source>
         <translation>Windows служба VBoxSDS отключена.
-Для исправления ошибки, переустановите VirtualBox. Также, попытайтесь включить службу путем установки типа автозапуска в &apos;Вручную&apos; в Windows Service management console, или путем запуска &apos;sc config VBoxSDS start=demand&apos; в командной строке.</translation>
+Для исправления ошибки, переустановите VBoxNamePlaceholder. Также, попытайтесь включить службу путем установки типа автозапуска в &apos;Вручную&apos; в Windows Service management console, или путем запуска &apos;sc config VBoxSDS start=demand&apos; в командной строке.</translation>
     </message>
     <message>
         <source>The VBoxSDS windows service was not found.
-Reinstall VirtualBox to fix it.  Alternatively you can try start VirtualBox as Administrator, this should automatically reinstall the service, or you can run &apos;VBoxSDS.exe --regservice&apos; command from an elevated Administrator command line.</source>
+Reinstall VBoxNamePlaceholder to fix it.  Alternatively you can try start VBoxNamePlaceholder as Administrator, this should automatically reinstall the service, or you can run &apos;VBoxSDS.exe --regservice&apos; command from an elevated Administrator command line.</source>
         <translation>Windows служба VBoxSDS не найдена.
-Для исправления ошибки, переустановите VirtualBox. Также, вы можете попытаться запустить VirtualBox как Администратор, это должно автоматически переустановить службу, или вы можете запустить команду &apos;VBoxSDS.exe --regservice&apos; из командной строки с повышенными правами.</translation>
+Для исправления ошибки, переустановите VBoxNamePlaceholder. Также, вы можете попытаться запустить VBoxNamePlaceholder как Администратор, это должно автоматически переустановить службу, или вы можете запустить команду &apos;VBoxSDS.exe --regservice&apos; из командной строки с повышенными правами.</translation>
     </message>
     <message>
         <source>Completely failed to instantiate CLSID_VirtualBox: %Rhrc</source>
@@ -9398,8 +9398,8 @@ Checking out PSDispatch registration ended with error: %u (%#x)</source>
         <translation>Не удалось зарегистрировать прослушиватель</translation>
     </message>
     <message>
-        <source>Failed to get event source from VirtualBox</source>
-        <translation>Не удалось получить источник событий из VirtualBox</translation>
+        <source>Failed to get event source from VBoxNamePlaceholder</source>
+        <translation>Не удалось получить источник событий из VBoxNamePlaceholder</translation>
     </message>
 </context>
 </TS>

@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2004-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -205,7 +206,7 @@ typedef SOLARISFIXEDDISK *PSOLARISFIXEDDISK;
 #include "HostDriveImpl.h"
 #include "HostDrivePartitionImpl.h"
 
-#ifndef VBOX_OSE
+#ifndef VBOX_OSE /** @todo */
 /* Oracle owned OUI, not used by actual hardware. */
 # define VBOX_ETHERNET_OUI "000F4B"
 #else /* VBOX_OSE */
@@ -697,7 +698,7 @@ HRESULT Host::getFloppyDrives(std::vector<ComPtr<IMedium> > &aFloppyDrives)
 
 
 #if defined(RT_OS_WINDOWS) && defined(VBOX_WITH_NETFLT)
-# define VBOX_APP_NAME L"VirtualBox"
+# define VBOX_APP_NAME L"VBoxNamePlaceholder"
 
 static int vboxNetWinAddComponent(std::list< ComObjPtr<HostNetworkInterface> > *pPist,
                                   INetCfgComponent *pncc)
@@ -1662,7 +1663,7 @@ HRESULT Host::insertUSBDeviceFilter(ULONG aPosition,
     }
     if (pFilter.isNull())
         return setError(VBOX_E_INVALID_OBJECT_STATE,
-                        tr("The given USB device filter is not created within this VirtualBox instance"));
+                        tr("The given USB device filter is not created within this VBoxNamePlaceholder instance"));
 
     if (pFilter->mInList)
         return setError(E_INVALIDARG,
@@ -3749,10 +3750,10 @@ HRESULT Host::i_checkUSBProxyService()
                                   tr("Could not load the Host USB Proxy Service (VERR_FILE_NOT_FOUND).  The service might not be installed on the host computer"));
             case VERR_VUSB_USB_DEVICE_PERMISSION:
                 return setWarning(E_FAIL,
-                                  tr("VirtualBox is not currently allowed to access USB devices.  You can change this by adding your user to the 'vboxusers' group.  Please see the user manual for a more detailed explanation"));
+                                  tr("VBoxNamePlaceholder is not currently allowed to access USB devices.  You can change this by adding your user to the 'vboxusers' group.  Please see the user manual for a more detailed explanation"));
             case VERR_VUSB_USBFS_PERMISSION:
                 return setWarning(E_FAIL,
-                                  tr("VirtualBox is not currently allowed to access USB devices.  You can change this by allowing your user to access the 'usbfs' folder and files.  Please see the user manual for a more detailed explanation"));
+                                  tr("VBoxNamePlaceholder is not currently allowed to access USB devices.  You can change this by allowing your user to access the 'usbfs' folder and files.  Please see the user manual for a more detailed explanation"));
             case VINF_SUCCESS:
                 return setWarning(E_FAIL,
                                   tr("The USB Proxy Service has not yet been ported to this host"));

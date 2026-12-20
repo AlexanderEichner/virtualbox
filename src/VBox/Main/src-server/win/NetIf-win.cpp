@@ -78,7 +78,7 @@ DECLARE_TRANSLATION_CONTEXT(NetIfWin);
 # include <iprt/win/shlobj.h>
 # include <cfgmgr32.h>
 
-# define VBOX_APP_NAME L"VirtualBox"
+# define VBOX_APP_NAME L"VBoxNamePlaceholder"
 
 static int getDefaultInterfaceIndex()
 {

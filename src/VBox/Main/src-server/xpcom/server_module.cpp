@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -211,7 +212,7 @@ VirtualBoxConstructor(nsISupports *aOuter, REFNSIID aIID,
 # ifdef VBOX_PATH_APP_PRIVATE
                     sprintf(g_szVBoxSVCPath, VBOX_PATH_APP_PRIVATE "/%s/%s", szKernArch, g_szVBoxSVC_exe);
 # else
-                    sprintf(g_szVBoxSVCPath, "/opt/VirtualBox/%s/%s", szKernArch, g_szVBoxSVC_exe);
+                    sprintf(g_szVBoxSVCPath, "/opt/VBoxNamePlaceholder/%s/%s", szKernArch, g_szVBoxSVC_exe);
 # endif
                     g_fIsVBoxSVCPathSet = true;
 #else
@@ -359,7 +360,7 @@ VirtualBoxRegistration(nsIComponentManager *aCompMgr,
 static const nsModuleComponentInfo components[] =
 {
     {
-        "VirtualBox component", // description
+        "VBoxNamePlaceholder component", // description
         NS_VIRTUALBOX_CID, NS_VIRTUALBOX_CONTRACTID, // CID/ContractID
         VirtualBoxConstructor, // constructor function
         NULL, /* VirtualBoxRegistration, */ // registration function

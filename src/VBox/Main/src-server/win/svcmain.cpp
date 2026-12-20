@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2004-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -57,7 +58,7 @@
 /*********************************************************************************************************************************
 *   Defined Constants And Macros                                                                                                 *
 *********************************************************************************************************************************/
-#define MAIN_WND_CLASS L"VirtualBox Interface"
+#define MAIN_WND_CLASS L"VBoxNamePlaceholder Interface"
 
 
 /*********************************************************************************************************************************
@@ -1091,7 +1092,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE /*hPrevInstance*/, LPSTR /*lpC
     /* Set up a build identifier so that it can be seen from core dumps what
      * exact build was used to produce the core. Same as in Console::i_powerUpThread(). */
     static char saBuildID[48];
-    RTStrPrintf(saBuildID, sizeof(saBuildID), "%s%s%s%s VirtualBox %s r%u %s%s%s%s",
+    RTStrPrintf(saBuildID, sizeof(saBuildID), "%s%s%s%s VBoxNamePlaceholder %s r%u %s%s%s%s",
                 "BU", "IL", "DI", "D", RTBldCfgVersion(), RTBldCfgRevision(), "BU", "IL", "DI", "D");
 
     AssertCompile(VBOX_COM_INIT_F_DEFAULT == VBOX_COM_INIT_F_AUTO_REG_UPDATE);

@@ -232,68 +232,68 @@
         <translation>Cihaz önce okunmadan yorumlanamaz (interpret() öncesi read() çağırılır)</translation>
     </message>
     <message>
-        <source>The virtual system &quot;%s&quot; claims support for %u CPU&apos;s, but VirtualBox has support for max %u CPU&apos;s only.</source>
-        <translation type="vanished">&quot;%s&quot; sanal sistemi, %u CPU desteklediğini iddia ediyor, ancak VirtualBox yalnızca en fazla %u CPU destekliyor.</translation>
+        <source>The virtual system &quot;%s&quot; claims support for %u CPU&apos;s, but VBoxNamePlaceholder has support for max %u CPU&apos;s only.</source>
+        <translation type="vanished">&quot;%s&quot; sanal sistemi, %u CPU desteklediğini iddia ediyor, ancak VBoxNamePlaceholder yalnızca en fazla %u CPU destekliyor.</translation>
     </message>
     <message>
-        <source>The virtual system &quot;%s&quot; claims support for %llu MB RAM size, but VirtualBox has support for min %u &amp; max %u MB RAM size only.</source>
-        <translation type="vanished">&quot;%s&quot; sanal sistemi, %llu MB bellek boyutu desteklediğini iddia ediyor, ancak VirtualBox yalnızca en az %u ve en fazla %u MB bellek boyutu destekliyor.</translation>
+        <source>The virtual system &quot;%s&quot; claims support for %llu MB RAM size, but VBoxNamePlaceholder has support for min %u &amp; max %u MB RAM size only.</source>
+        <translation type="vanished">&quot;%s&quot; sanal sistemi, %llu MB bellek boyutu desteklediğini iddia ediyor, ancak VBoxNamePlaceholder yalnızca en az %u ve en fazla %u MB bellek boyutu destekliyor.</translation>
     </message>
     <message numerus="yes">
-        <source>The virtual system &quot;%s&quot; claims support for %zu network adapters, but VirtualBox has support for max %u network adapter only.</source>
+        <source>The virtual system &quot;%s&quot; claims support for %zu network adapters, but VBoxNamePlaceholder has support for max %u network adapter only.</source>
         <translation type="vanished">
-            <numerusform>The virtual system &quot;%s&quot; claims support for %zu network adapters, but VirtualBox has support for max %u network adapter only.</numerusform>
+            <numerusform>The virtual system &quot;%s&quot; claims support for %zu network adapters, but VBoxNamePlaceholder has support for max %u network adapter only.</numerusform>
         </translation>
     </message>
     <message>
-        <source>The virtual &quot;%s&quot; system requests support for more than two IDE controller channels, but VirtualBox supports only two.</source>
-        <translation type="vanished">&quot;%s&quot; sanal sistemi, ikiden fazla IDE denetleyicisi kanalı için destek istiyor, ancak VirtualBox yalnızca ikisini destekliyor.</translation>
+        <source>The virtual &quot;%s&quot; system requests support for more than two IDE controller channels, but VBoxNamePlaceholder supports only two.</source>
+        <translation type="vanished">&quot;%s&quot; sanal sistemi, ikiden fazla IDE denetleyicisi kanalı için destek istiyor, ancak VBoxNamePlaceholder yalnızca ikisini destekliyor.</translation>
     </message>
     <message>
-        <source>The virtual system &quot;%s&quot; requests support for more than one SATA controller, but VirtualBox has support for only one</source>
-        <translation type="vanished">&quot;%s&quot; sanal sistemi birden fazla SATA denetleyicisi için destek istiyor, ancak VirtualBox yalnızca birini destekliyor.</translation>
+        <source>The virtual system &quot;%s&quot; requests support for more than one SATA controller, but VBoxNamePlaceholder has support for only one</source>
+        <translation type="vanished">&quot;%s&quot; sanal sistemi birden fazla SATA denetleyicisi için destek istiyor, ancak VBoxNamePlaceholder yalnızca birini destekliyor.</translation>
     </message>
     <message>
-        <source>The virtual system &quot;%s&quot; requests support for an additional SCSI controller of type &quot;%s&quot; with ID %s, but VirtualBox presently supports only one SCSI controller.</source>
-        <translation type="vanished">&quot;%s&quot; sanal sistemi, %s türünde, &quot;%s&quot; kimliğine sahip ek bir SCSI denetleyicisi için destek istiyor, ancak VirtualBox şu anda yalnızca bir SCSI denetleyicisini destekliyor.</translation>
+        <source>The virtual system &quot;%s&quot; requests support for an additional SCSI controller of type &quot;%s&quot; with ID %s, but VBoxNamePlaceholder presently supports only one SCSI controller.</source>
+        <translation type="vanished">&quot;%s&quot; sanal sistemi, %s türünde, &quot;%s&quot; kimliğine sahip ek bir SCSI denetleyicisi için destek istiyor, ancak VBoxNamePlaceholder şu anda yalnızca bir SCSI denetleyicisini destekliyor.</translation>
     </message>
     <message>
-        <source>The virtual system &quot;%s&quot; requests support for more than one VirtioSCSI controller, but VirtualBox has support for only one</source>
-        <translation type="vanished">&quot;%s&quot; sanal sistemi birden fazla VirtioSCSI denetleyicisi için destek istiyor, ancak VirtualBox yalnızca birini destekliyor.</translation>
+        <source>The virtual system &quot;%s&quot; requests support for more than one VirtioSCSI controller, but VBoxNamePlaceholder has support for only one</source>
+        <translation type="vanished">&quot;%s&quot; sanal sistemi birden fazla VirtioSCSI denetleyicisi için destek istiyor, ancak VBoxNamePlaceholder yalnızca birini destekliyor.</translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with %u CPUs however VirtualBox supports a maximum of %u CPUs. Setting the CPU count to %u.</source>
-        <translation>&quot;%s&quot; sanal cihazı %u işlemci ile yapılandırılmış ancak VirtualBox en fazla %u işlemci destekliyor. İşlemci sayısı %u olarak ayarlanıyor.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with %u CPUs however VBoxNamePlaceholder supports a maximum of %u CPUs. Setting the CPU count to %u.</source>
+        <translation>&quot;%s&quot; sanal cihazı %u işlemci ile yapılandırılmış ancak VBoxNamePlaceholder en fazla %u işlemci destekliyor. İşlemci sayısı %u olarak ayarlanıyor.</translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with %RU64 MB of memory (RAM) however VirtualBox supports a minimum of %u MB and a maximum of %u MB of memory.</source>
-        <translation>&quot;%s&quot; sanal cihazı %RU64 MB bellek (RAM) ile yapılandırılmış ancak VirtualBox en az %u MB ve en fazla %u MB belleği destekliyor.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with %RU64 MB of memory (RAM) however VBoxNamePlaceholder supports a minimum of %u MB and a maximum of %u MB of memory.</source>
+        <translation>&quot;%s&quot; sanal cihazı %RU64 MB bellek (RAM) ile yapılandırılmış ancak VBoxNamePlaceholder en az %u MB ve en fazla %u MB belleği destekliyor.</translation>
     </message>
     <message numerus="yes">
-        <source>Virtual appliance &quot;%s&quot; was configured with %zu network adapters however VirtualBox supports a maximum of %u network adapters.</source>
+        <source>Virtual appliance &quot;%s&quot; was configured with %zu network adapters however VBoxNamePlaceholder supports a maximum of %u network adapters.</source>
         <translation>
-            <numerusform>&quot;%s&quot; sanal cihazı %zu ağ bağdaştırıcısıyla yapılandırılmış ancak VirtualBox en fazla %u ağ bağdaştırıcısını destekliyor.</numerusform>
+            <numerusform>&quot;%s&quot; sanal cihazı %zu ağ bağdaştırıcısıyla yapılandırılmış ancak VBoxNamePlaceholder en fazla %u ağ bağdaştırıcısını destekliyor.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than two IDE controllers however VirtualBox supports a maximum of two IDE controllers.</source>
-        <translation>&quot;%s&quot; sanal cihazı ikiden fazla IDE denetleyicisiyle yapılandırılmış ancak VirtualBox en fazla iki IDE denetleyicisini destekliyor.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than two IDE controllers however VBoxNamePlaceholder supports a maximum of two IDE controllers.</source>
+        <translation>&quot;%s&quot; sanal cihazı ikiden fazla IDE denetleyicisiyle yapılandırılmış ancak VBoxNamePlaceholder en fazla iki IDE denetleyicisini destekliyor.</translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than one SATA controller however VirtualBox supports a maximum of one SATA controller.</source>
-        <translation>&quot;%s&quot; sanal cihazı birden fazla SATA denetleyicisiyle yapılandırılmış ancak VirtualBox en fazla bir SATA denetleyicisini destekliyor.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than one SATA controller however VBoxNamePlaceholder supports a maximum of one SATA controller.</source>
+        <translation>&quot;%s&quot; sanal cihazı birden fazla SATA denetleyicisiyle yapılandırılmış ancak VBoxNamePlaceholder en fazla bir SATA denetleyicisini destekliyor.</translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than one SCSI controller of type &quot;%s&quot; with ID %s however VirtualBox supports a maximum of one SCSI controller for each type.</source>
-        <translation>&quot;%s&quot; sanal cihazı &quot;%s&quot; türünde %s kimliğine sahip birden fazla SCSI denetleyicisi ile yapılandırılmış ancak VirtualBox her tür için en fazla bir SCSI denetleyicisi destekliyor.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than one SCSI controller of type &quot;%s&quot; with ID %s however VBoxNamePlaceholder supports a maximum of one SCSI controller for each type.</source>
+        <translation>&quot;%s&quot; sanal cihazı &quot;%s&quot; türünde %s kimliğine sahip birden fazla SCSI denetleyicisi ile yapılandırılmış ancak VBoxNamePlaceholder her tür için en fazla bir SCSI denetleyicisi destekliyor.</translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than one VirtioSCSI controller however VirtualBox supports a maximum of one VirtioSCSI controller.</source>
-        <translation>&quot;%s&quot; sanal cihazı birden fazla VirtioSCSI denetleyicisi ile yapılandırılmış ancak VirtualBox en fazla bir VirtioSCSI denetleyicisi destekliyor.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than one VirtioSCSI controller however VBoxNamePlaceholder supports a maximum of one VirtioSCSI controller.</source>
+        <translation>&quot;%s&quot; sanal cihazı birden fazla VirtioSCSI denetleyicisi ile yapılandırılmış ancak VBoxNamePlaceholder en fazla bir VirtioSCSI denetleyicisi destekliyor.</translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than one NVMe controller however VirtualBox supports a maximum of one NVMe controller.</source>
-        <translation>&quot;%s&quot; sanal cihazı birden fazla NVMe denetleyicisiyle yapılandırılmış ancak VirtualBox en fazla bir NVMe denetleyicisini destekliyor.</translation>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than one NVMe controller however VBoxNamePlaceholder supports a maximum of one NVMe controller.</source>
+        <translation>&quot;%s&quot; sanal cihazı birden fazla NVMe denetleyicisiyle yapılandırılmış ancak VBoxNamePlaceholder en fazla bir NVMe denetleyicisini destekliyor.</translation>
     </message>
     <message>
         <source>Unsupported format for virtual disk image %s in OVF: &quot;%s&quot;</source>
@@ -696,8 +696,8 @@
         <translation>&apos;%s&apos; cihazı içe aktarılıyor</translation>
     </message>
     <message>
-        <source>Failed to create task for importing appliance into VirtualBox</source>
-        <translation>Cihazı VirtualBox&apos;a aktarmak için görev oluşturma başarısız</translation>
+        <source>Failed to create task for importing appliance into VBoxNamePlaceholder</source>
+        <translation>Cihazı VBoxNamePlaceholder&apos;a aktarmak için görev oluşturma başarısız</translation>
     </message>
     <message>
         <source>Importing VM from Cloud...</source>
@@ -708,8 +708,8 @@
         <translation>VM&apos;yi, Bulut&apos;tan aktarmayı başlat...</translation>
     </message>
     <message>
-        <source>Failed to start thread for importing appliance into VirtualBox</source>
-        <translation>Cihazı VirtualBox&apos;a aktarmak için iş parçacığı başlatma başarısız</translation>
+        <source>Failed to start thread for importing appliance into VBoxNamePlaceholder</source>
+        <translation>Cihazı VBoxNamePlaceholder&apos;a aktarmak için iş parçacığı başlatma başarısız</translation>
     </message>
     <message>
         <source>Error fudging missing OVF digest in manifest: %Rrc</source>
@@ -752,9 +752,9 @@
         <translation>&apos;%s&apos; geçici dosyasını silme başarısız oldu (%Rrc)</translation>
     </message>
     <message numerus="yes">
-        <source>Too many network adapters: OVF requests %d network adapters, but VirtualBox only supports %d</source>
+        <source>Too many network adapters: OVF requests %d network adapters, but VBoxNamePlaceholder only supports %d</source>
         <translation>
-            <numerusform>Çok fazla ağ bağdaştırıcısı: OVF, %d ağ bağdaştırıcısı istiyor, ancak VirtualBox yalnızca %d tane destekler</numerusform>
+            <numerusform>Çok fazla ağ bağdaştırıcısı: OVF, %d ağ bağdaştırıcısı istiyor, ancak VBoxNamePlaceholder yalnızca %d tane destekler</numerusform>
         </translation>
     </message>
     <message>
@@ -1303,16 +1303,16 @@
         <translation>İşlemci çalıştırılma sınırını değiştirme başarısız (%Rrc)</translation>
     </message>
     <message>
-        <source>VirtualBox Remote Desktop Extension server can&apos;t bind to the port(s): %s</source>
-        <translation>VirtualBox Uzak Masaüstü Uzantısı sunucusu bağlantı nokta(larına)sına bağlanamıyor: %s</translation>
+        <source>VBoxNamePlaceholder Remote Desktop Extension server can&apos;t bind to the port(s): %s</source>
+        <translation>VBoxNamePlaceholder Uzak Masaüstü Uzantısı sunucusu bağlantı nokta(larına)sına bağlanamıyor: %s</translation>
     </message>
     <message>
-        <source>VirtualBox Remote Desktop Extension is not available</source>
-        <translation>VirtualBox Uzak Masaüstü Uzantısı mevcut değil</translation>
+        <source>VBoxNamePlaceholder Remote Desktop Extension is not available</source>
+        <translation>VBoxNamePlaceholder Uzak Masaüstü Uzantısı mevcut değil</translation>
     </message>
     <message>
-        <source>Could not find the VirtualBox Remote Desktop Extension library</source>
-        <translation>VirtualBox Uzak Masaüstü Uzantısı kütüphanesi bulunamadı</translation>
+        <source>Could not find the VBoxNamePlaceholder Remote Desktop Extension library</source>
+        <translation>VBoxNamePlaceholder Uzak Masaüstü Uzantısı kütüphanesi bulunamadı</translation>
     </message>
     <message>
         <source>Failed to launch the Remote Desktop Extension server (%Rrc)</source>
@@ -4958,8 +4958,8 @@ Misafirin sunduğu: %s</translation>
         <translation>{%RTuuid} UUID&apos;sine sahip anamakine ağ arayüzü mevcut değil</translation>
     </message>
     <message>
-        <source>The given USB device filter is not created within this VirtualBox instance</source>
-        <translation>Belirtilen USB aygıtı süzgeci, bu VirtualBox örneğinde oluşturulmadı</translation>
+        <source>The given USB device filter is not created within this VBoxNamePlaceholder instance</source>
+        <translation>Belirtilen USB aygıtı süzgeci, bu VBoxNamePlaceholder örneğinde oluşturulmadı</translation>
     </message>
     <message>
         <source>The given USB device filter is already in the list</source>
@@ -5002,12 +5002,12 @@ Misafirin sunduğu: %s</translation>
         <translation>Anamakine USB Vekil Hizmeti yüklenemedi (VERR_FILE_NOT_FOUND). Hizmet, anamakinede yüklü olmayabilir</translation>
     </message>
     <message>
-        <source>VirtualBox is not currently allowed to access USB devices.  You can change this by adding your user to the &apos;vboxusers&apos; group.  Please see the user manual for a more detailed explanation</source>
-        <translation>VirtualBox&apos;ın şu anda USB aygıtlara erişmesine izin verilmiyor. Kullanıcınızı &apos;vboxusers&apos; grubuna ekleyerek bunu değiştirebilirsiniz. Daha ayrıntılı bir açıklama için lütfen kullanım kılavuzuna bakın</translation>
+        <source>VBoxNamePlaceholder is not currently allowed to access USB devices.  You can change this by adding your user to the &apos;vboxusers&apos; group.  Please see the user manual for a more detailed explanation</source>
+        <translation>VBoxNamePlaceholder&apos;ın şu anda USB aygıtlara erişmesine izin verilmiyor. Kullanıcınızı &apos;vboxusers&apos; grubuna ekleyerek bunu değiştirebilirsiniz. Daha ayrıntılı bir açıklama için lütfen kullanım kılavuzuna bakın</translation>
     </message>
     <message>
-        <source>VirtualBox is not currently allowed to access USB devices.  You can change this by allowing your user to access the &apos;usbfs&apos; folder and files.  Please see the user manual for a more detailed explanation</source>
-        <translation>VirtualBox&apos;ın şu anda USB aygıtlara erişmesine izin verilmiyor. Kullanıcınızın &apos;usbfs&apos; klasörüne ve dosyalarına erişmesine izin vererek bunu değiştirebilirsiniz. Daha ayrıntılı bir açıklama için lütfen kullanım kılavuzuna bakın</translation>
+        <source>VBoxNamePlaceholder is not currently allowed to access USB devices.  You can change this by allowing your user to access the &apos;usbfs&apos; folder and files.  Please see the user manual for a more detailed explanation</source>
+        <translation>VBoxNamePlaceholder&apos;ın şu anda USB aygıtlara erişmesine izin verilmiyor. Kullanıcınızın &apos;usbfs&apos; klasörüne ve dosyalarına erişmesine izin vererek bunu değiştirebilirsiniz. Daha ayrıntılı bir açıklama için lütfen kullanım kılavuzuna bakın</translation>
     </message>
     <message>
         <source>The USB Proxy Service has not yet been ported to this host</source>
@@ -5173,8 +5173,8 @@ Misafirin sunduğu: %s</translation>
         <translation type="vanished">Yazılım güncellemesi denetleniyor...</translation>
     </message>
     <message>
-        <source>Update checking support was not compiled into this VirtualBox build</source>
-        <translation type="vanished">Güncelleme denetimi desteği bu VirtualBox yapımında derlenmedi</translation>
+        <source>Update checking support was not compiled into this VBoxNamePlaceholder build</source>
+        <translation type="vanished">Güncelleme denetimi desteği bu VBoxNamePlaceholder yapımında derlenmedi</translation>
     </message>
 </context>
 <context>
@@ -8845,8 +8845,8 @@ Misafirin sunduğu: %s</translation>
 <context>
     <name>VirtualBox</name>
     <message>
-        <source>Could not create the VirtualBox home directory &apos;%s&apos; (%Rrc)</source>
-        <translation>VirtualBox ana dizini &apos;%s&apos; oluşturulamadı (%Rrc)</translation>
+        <source>Could not create the VBoxNamePlaceholder home directory &apos;%s&apos; (%Rrc)</source>
+        <translation>VBoxNamePlaceholder ana dizini &apos;%s&apos; oluşturulamadı (%Rrc)</translation>
     </message>
     <message>
         <source>Could not create the cryptographic module critical section (%Rrc)</source>
@@ -9252,21 +9252,21 @@ Lütfen ürün satıcısıyla iletişime geçin!</translation>
     </message>
     <message>
         <source>VBoxSDS is misconfigured to run under the &apos;%ls&apos; account instead of the SYSTEM one.
-Reinstall VirtualBox to fix it.  Alternatively you can fix it using the Windows Service Control Manager or by running &apos;sc config VBoxSDS obj=LocalSystem&apos; on a command line.</source>
+Reinstall VBoxNamePlaceholder to fix it.  Alternatively you can fix it using the Windows Service Control Manager or by running &apos;sc config VBoxSDS obj=LocalSystem&apos; on a command line.</source>
         <translation>VBoxSDS, SYSTEM hesabı yerine &apos;%ls&apos; hesabı altında çalışacak şekilde yanlış yapılandırılmış.
-Düzeltmek için VirtualBox&apos;ı yeniden yükleyin.  Alternatif olarak bunu, Windows Hizmet Denetimi Yöneticisini kullanarak veya bir komut satırında &apos;sc config VBoxSDS obj=LocalSystem&apos; komutunu çalıştırarak düzeltebilirsiniz.</translation>
+Düzeltmek için VBoxNamePlaceholder&apos;ı yeniden yükleyin.  Alternatif olarak bunu, Windows Hizmet Denetimi Yöneticisini kullanarak veya bir komut satırında &apos;sc config VBoxSDS obj=LocalSystem&apos; komutunu çalıştırarak düzeltebilirsiniz.</translation>
     </message>
     <message>
         <source>The VBoxSDS windows service is disabled.
-Reinstall VirtualBox to fix it.  Alternatively try reenable the service by setting it to  &apos;Manual&apos; startup type in the Windows Service management console, or by runing &apos;sc config VBoxSDS start=demand&apos; on the command line.</source>
+Reinstall VBoxNamePlaceholder to fix it.  Alternatively try reenable the service by setting it to  &apos;Manual&apos; startup type in the Windows Service management console, or by runing &apos;sc config VBoxSDS start=demand&apos; on the command line.</source>
         <translation>VBoxSDS windows hizmeti etkisizleştirildi.
-Düzeltmek için VirtualBox&apos;ı yeniden yükleyin.  Alternatif olarak, Windows Hizmeti yönetim konsolunda &apos;Elle&apos; başlangıç ​​türüne ayarlayarak veya komut satırında &apos;sc config VBoxSDS start=demand&apos; komutunu çalıştırarak hizmeti yeniden etkinleştirmeyi deneyin.</translation>
+Düzeltmek için VBoxNamePlaceholder&apos;ı yeniden yükleyin.  Alternatif olarak, Windows Hizmeti yönetim konsolunda &apos;Elle&apos; başlangıç ​​türüne ayarlayarak veya komut satırında &apos;sc config VBoxSDS start=demand&apos; komutunu çalıştırarak hizmeti yeniden etkinleştirmeyi deneyin.</translation>
     </message>
     <message>
         <source>The VBoxSDS windows service was not found.
-Reinstall VirtualBox to fix it.  Alternatively you can try start VirtualBox as Administrator, this should automatically reinstall the service, or you can run &apos;VBoxSDS.exe --regservice&apos; command from an elevated Administrator command line.</source>
+Reinstall VBoxNamePlaceholder to fix it.  Alternatively you can try start VBoxNamePlaceholder as Administrator, this should automatically reinstall the service, or you can run &apos;VBoxSDS.exe --regservice&apos; command from an elevated Administrator command line.</source>
         <translation>VBoxSDS windows hizmeti bulunamadı.
-Düzeltmek için VirtualBox&apos;ı yeniden yükleyin.  Alternatif olarak, VirtualBox&apos;ı Yönetici olarak başlatmayı deneyebilirsiniz, bu, hizmeti otomatik olarak yeniden yüklemelidir veya yükseltilmiş bir Yönetici komut satırından &apos;VBoxSDS.exe --regservice&apos; komutunu çalıştırabilirsiniz.</translation>
+Düzeltmek için VBoxNamePlaceholder&apos;ı yeniden yükleyin.  Alternatif olarak, VBoxNamePlaceholder&apos;ı Yönetici olarak başlatmayı deneyebilirsiniz, bu, hizmeti otomatik olarak yeniden yüklemelidir veya yükseltilmiş bir Yönetici komut satırından &apos;VBoxSDS.exe --regservice&apos; komutunu çalıştırabilirsiniz.</translation>
     </message>
     <message>
         <source>Completely failed to instantiate CLSID_VirtualBox: %Rhrc</source>
@@ -9343,8 +9343,8 @@ PSDispatch kaydının gözden geçirilmesi hatayla sonuçlandı: %u (%#x)</trans
         <translation>Dinleyiciyi kaydettirme başarısız</translation>
     </message>
     <message>
-        <source>Failed to get event source from VirtualBox</source>
-        <translation>VirtualBox&apos;tan olay kaynağını alma başarısız</translation>
+        <source>Failed to get event source from VBoxNamePlaceholder</source>
+        <translation>VBoxNamePlaceholder&apos;tan olay kaynağını alma başarısız</translation>
     </message>
 </context>
 </TS>

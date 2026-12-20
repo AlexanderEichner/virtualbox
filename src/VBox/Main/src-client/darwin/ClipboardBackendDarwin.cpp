@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2008-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -451,7 +452,7 @@ static int shClBackendDarwinReportFormats(PSHCLCONTEXT pCtx, SHCLFORMATS fFormat
     uint64_t idFlavor = RTRandU64();
     pCtx->idGuestOwnership = idFlavor;
     RTStrPrintf(pCtx->szGuestOwnershipFlavor, sizeof(pCtx->szGuestOwnershipFlavor),
-                "org.virtualbox.sharedclipboard.%RTproc.%RX64", RTProcSelf(), idFlavor);
+                "org.vboxnameplaceholder.sharedclipboard.%RTproc.%RX64", RTProcSelf(), idFlavor);
 
     /*
      * Empty the pasteboard and put our ownership indicator flavor there

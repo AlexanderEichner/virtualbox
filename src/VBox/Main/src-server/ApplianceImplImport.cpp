@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2008-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -324,7 +325,7 @@ HRESULT Appliance::interpret()
             /* Check for the constraints */
             if (cpuCountVBox > SchemaDefs::MaxCPUCount)
             {
-                i_addWarning(tr("Virtual appliance \"%s\" was configured with %u CPUs however VirtualBox "
+                i_addWarning(tr("Virtual appliance \"%s\" was configured with %u CPUs however VBoxNamePlaceholder "
                                 "supports a maximum of %u CPUs. Setting the CPU count to %u."),
                                 vsysThis.strName.c_str(), cpuCountVBox, SchemaDefs::MaxCPUCount, SchemaDefs::MaxCPUCount);
                 cpuCountVBox = SchemaDefs::MaxCPUCount;
@@ -353,7 +354,7 @@ HRESULT Appliance::interpret()
                )
             {
                 i_addWarning(tr("Virtual appliance \"%s\" was configured with %RU64 MB of memory (RAM) "
-                                "however VirtualBox supports a minimum of %u MB and a maximum of %u MB "
+                                "however VBoxNamePlaceholder supports a minimum of %u MB and a maximum of %u MB "
                                 "of memory."),
                                 vsysThis.strName.c_str(), ullMemSizeVBox / _1M, MM_RAM_MIN_IN_MB, MM_RAM_MAX_IN_MB);
                 ullMemSizeVBox = RT_MIN(RT_MAX(ullMemSizeVBox, MM_RAM_MIN_IN_MB), MM_RAM_MAX_IN_MB);
@@ -453,7 +454,7 @@ HRESULT Appliance::interpret()
                 /* Check for the constraints */
                 if (llNetworkAdapters.size() > maxNetworkAdapters)
                     i_addWarning(tr("Virtual appliance \"%s\" was configured with %zu network adapters however "
-                                    "VirtualBox supports a maximum of %u network adapters.", "", llNetworkAdapters.size()),
+                                    "VBoxNamePlaceholder supports a maximum of %u network adapters.", "", llNetworkAdapters.size()),
                                     vsysThis.strName.c_str(), llNetworkAdapters.size(), maxNetworkAdapters);
                 /* Iterate through all network adapters. */
                 settings::NetworkAdaptersList::const_iterator it1;
@@ -483,7 +484,7 @@ HRESULT Appliance::interpret()
                 /* Check for the constraints */
                 if (cEthernetAdapters > maxNetworkAdapters)
                     i_addWarning(tr("Virtual appliance \"%s\" was configured with %zu network adapters however "
-                                    "VirtualBox supports a maximum of %u network adapters.", "", cEthernetAdapters),
+                                    "VBoxNamePlaceholder supports a maximum of %u network adapters.", "", cEthernetAdapters),
                                     vsysThis.strName.c_str(), cEthernetAdapters, maxNetworkAdapters);
 
                 /* Get the default network adapter type for the selected guest OS */
@@ -648,7 +649,7 @@ HRESULT Appliance::interpret()
                             /* Warn only once */
                             if (cIDEused == 4) /** @todo r=andy See todo above. */
                                 i_addWarning(tr("Virtual appliance \"%s\" was configured with more than two "
-                                                "IDE controllers however VirtualBox supports a maximum of two "
+                                                "IDE controllers however VBoxNamePlaceholder supports a maximum of two "
                                                 "IDE controllers."),
                                                 vsysThis.strName.c_str());
 
@@ -671,7 +672,7 @@ HRESULT Appliance::interpret()
                             /* Warn only once */
                             if (cSATAused == 1)
                                 i_addWarning(tr("Virtual appliance \"%s\" was configured with more than one "
-                                                "SATA controller however VirtualBox supports a maximum of one "
+                                                "SATA controller however VBoxNamePlaceholder supports a maximum of one "
                                                 "SATA controller."),
                                                 vsysThis.strName.c_str());
 
@@ -700,7 +701,7 @@ HRESULT Appliance::interpret()
                         }
                         else
                             i_addWarning(tr("Virtual appliance \"%s\" was configured with more than one SCSI "
-                                            "controller of type \"%s\" with ID %s however VirtualBox supports "
+                                            "controller of type \"%s\" with ID %s however VBoxNamePlaceholder supports "
                                             "a maximum of one SCSI controller for each type."),
                                             vsysThis.strName.c_str(),
                                             hdc.strControllerType.c_str(),
@@ -722,7 +723,7 @@ HRESULT Appliance::interpret()
                             /* Warn only once */
                             if (cVIRTIOSCSIused == 1)
                                 i_addWarning(tr("Virtual appliance \"%s\" was configured with more than one "
-                                                "VirtioSCSI controller however VirtualBox supports a maximum "
+                                                "VirtioSCSI controller however VBoxNamePlaceholder supports a maximum "
                                                 "of one VirtioSCSI controller."),
                                                 vsysThis.strName.c_str());
 
@@ -744,7 +745,7 @@ HRESULT Appliance::interpret()
                             /* Warn only once */
                             if (cNVMeused == 1)
                                 i_addWarning(tr("Virtual appliance \"%s\" was configured with more than one "
-                                                "NVMe controller however VirtualBox supports a maximum "
+                                                "NVMe controller however VBoxNamePlaceholder supports a maximum "
                                                 "of one NVMe controller."),
                                                 vsysThis.strName.c_str());
 
@@ -3738,7 +3739,7 @@ HRESULT Appliance::i_importImpl(const LocationInfo &locInfo,
                 return E_OUTOFMEMORY;
             }
             if (FAILED(hrc))
-                return setError(hrc, tr("Failed to create task for importing appliance into VirtualBox"));
+                return setError(hrc, tr("Failed to create task for importing appliance into VBoxNamePlaceholder"));
         }
         else
             return setError(E_NOTIMPL, tr("Only \"OCI\" cloud provider is supported for now. \"%s\" isn't supported."),
@@ -3752,7 +3753,7 @@ HRESULT Appliance::i_importImpl(const LocationInfo &locInfo,
     pTask = NULL;
     if (SUCCEEDED(hrc))
         return hrc;
-    return setError(hrc, tr("Failed to start thread for importing appliance into VirtualBox"));
+    return setError(hrc, tr("Failed to start thread for importing appliance into VBoxNamePlaceholder"));
 }
 
 /**
@@ -4713,7 +4714,7 @@ void Appliance::i_importMachineGeneric(const ovf::VirtualSystem &vsysThis,
     else if (vsdeNW.size() > maxNetworkAdapters)
         throw setError(VBOX_E_FILE_ERROR,
                        tr("Too many network adapters: OVF requests %d network adapters, "
-                          "but VirtualBox only supports %d", "", vsdeNW.size()),
+                          "but VBoxNamePlaceholder only supports %d", "", vsdeNW.size()),
                        vsdeNW.size(), maxNetworkAdapters);
     else
     {

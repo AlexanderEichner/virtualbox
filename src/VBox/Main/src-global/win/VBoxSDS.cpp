@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2017-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -997,7 +998,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
                 vrc = VERR_PATH_NOT_FOUND;
             if (RT_SUCCESS(vrc))
             {
-                vrc = RTPathAppend(szLogFile, sizeof(szLogFile), "VirtualBox\\");
+                vrc = RTPathAppend(szLogFile, sizeof(szLogFile), "VBoxNamePlaceholder\\");
                 if (RT_SUCCESS(vrc))
                 {
                     /* Make sure it exists. */
@@ -1066,8 +1067,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
             END_OBJECT_MAP()
             hrcExit = pServiceModule->init(s_aObjectMap, hInstance, &LIBID_VirtualBox,
                                            L"VBoxSDS",
-                                           L"VirtualBox system service",
-                                           L"Used as a COM server for VirtualBox API.");
+                                           L"VBoxNamePlaceholder system service",
+                                           L"Used as a COM server for VBoxNamePlaceholder API.");
 
             if (SUCCEEDED(hrcExit))
             {

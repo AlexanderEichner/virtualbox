@@ -3151,7 +3151,7 @@ HRESULT Unattended::prepare()
                 mStrHostname.printf("%RTuuid-vm", MachineUuid.raw());
             else if (mStrHostname.length() < 3)
                 mStrHostname.append("-vm");
-            mStrHostname.append(".myguest.virtualbox.org");
+            mStrHostname.append(".myguest.vboxnameplaceholder.org");
         }
 
         if (mStrAuxiliaryBasePath.isEmpty())

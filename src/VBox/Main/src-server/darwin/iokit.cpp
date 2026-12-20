@@ -9,6 +9,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -91,7 +92,7 @@
 /** Contains the pid of the filter owner (i.e. the VBoxSVC pid). */
 #define VBOXUSB_OWNER_KEY   "VBoxUSB-Owner"
 /** The VBoxUSBDevice class name. */
-#define VBOXUSBDEVICE_CLASS_NAME "org_virtualbox_VBoxUSBDevice"
+#define VBOXUSBDEVICE_CLASS_NAME "org_vboxnameplaceholder_VBoxUSBDevice"
 
 /** Define the constant for the IOUSBHostDevice class name added in El Capitan. */
 #ifndef kIOUSBHostDeviceClassName
@@ -1619,7 +1620,7 @@ PDARWINETHERNIC DarwinGetEthernetControllers(void)
      */
     CFArrayRef ServicesRef = NULL;
     CFIndex cServices = 0;
-    SCPreferencesRef PrefsRef = SCPreferencesCreate(kCFAllocatorDefault, CFSTR("org.virtualbox.VBoxSVC"), NULL);
+    SCPreferencesRef PrefsRef = SCPreferencesCreate(kCFAllocatorDefault, CFSTR("org.vboxnameplaceholder.VBoxSVC"), NULL);
     if (PrefsRef)
     {
         SCNetworkSetRef SetRef = SCNetworkSetCopyCurrent(PrefsRef);
@@ -1881,7 +1882,7 @@ int main(int argc, char **argv)
          * Network preferences.
          */
         RTPrintf("Preferences: Network Services\n");
-        SCPreferencesRef PrefsRef = SCPreferencesCreate(kCFAllocatorDefault, CFSTR("org.virtualbox.VBoxSVC"), NULL);
+        SCPreferencesRef PrefsRef = SCPreferencesCreate(kCFAllocatorDefault, CFSTR("org.vboxnameplaceholder.VBoxSVC"), NULL);
         if (PrefsRef)
         {
             CFDictionaryRef  NetworkServiceRef = (CFDictionaryRef)SCPreferencesGetValue(PrefsRef, kSCPrefNetworkServices);
@@ -1896,7 +1897,7 @@ int main(int argc, char **argv)
          * Network services interfaces in the current config.
          */
         RTPrintf("Preferences: Network Service Interfaces\n");
-        SCPreferencesRef PrefsRef = SCPreferencesCreate(kCFAllocatorDefault, CFSTR("org.virtualbox.VBoxSVC"), NULL);
+        SCPreferencesRef PrefsRef = SCPreferencesCreate(kCFAllocatorDefault, CFSTR("org.vboxnameplaceholder.VBoxSVC"), NULL);
         if (PrefsRef)
         {
             SCNetworkSetRef SetRef = SCNetworkSetCopyCurrent(PrefsRef);

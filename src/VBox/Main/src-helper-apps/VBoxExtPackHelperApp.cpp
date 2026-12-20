@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1391,7 +1392,7 @@ static RTEXITCODE RelaunchElevatedNative(const char *pszExecPath, const char **p
     char szIconName[RTPATH_MAX];
     int vrc = RTPathAppPrivateArch(szIconName, sizeof(szIconName));
     if (RT_SUCCESS(vrc))
-        vrc = RTPathAppend(szIconName, sizeof(szIconName), "../Resources/virtualbox.png");
+        vrc = RTPathAppend(szIconName, sizeof(szIconName), "../Resources/vboxnameplaceholder.png");
     if (RT_FAILURE(vrc))
         return RTMsgErrorExit(RTEXITCODE_FAILURE, "Failed to construct icon path: %Rrc", vrc);
 
@@ -1406,7 +1407,7 @@ static RTEXITCODE RelaunchElevatedNative(const char *pszExecPath, const char **p
         AuthorizationRights AuthRights      = { 1, &AuthItem };
 
         NOREF(iCmd);
-        static char         s_szPrompt[]    = "VirtualBox needs further rights to make changes to your installation.\n\n";
+        static char         s_szPrompt[]    = "VBoxNamePlaceholder needs further rights to make changes to your installation.\n\n";
         AuthorizationItem   aAuthEnvItems[] =
         {
             { kAuthorizationEnvironmentPrompt, strlen(s_szPrompt), s_szPrompt, 0 },
@@ -1496,10 +1497,10 @@ static RTEXITCODE RelaunchElevatedNative(const char *pszExecPath, const char **p
         papszArgs[cSuArgs - 4] = szExecTool;
         papszArgs[cSuArgs - 3] = "--comment";
         papszArgs[cSuArgs - 2] = iCmd == CMD_INSTALL
-                               ? "VirtualBox extension pack installer"
+                               ? "VBoxNamePlaceholder extension pack installer"
                                : iCmd == CMD_UNINSTALL
-                               ? "VirtualBox extension pack uninstaller"
-                               : "VirtualBox extension pack maintainer";
+                               ? "VBoxNamePlaceholder extension pack uninstaller"
+                               : "VBoxNamePlaceholder extension pack maintainer";
         papszArgs[cSuArgs - 1] = "--";
     }
     /*
@@ -1512,10 +1513,10 @@ static RTEXITCODE RelaunchElevatedNative(const char *pszExecPath, const char **p
         papszArgs[cSuArgs - 4] = szExecTool;
         papszArgs[cSuArgs - 3] = "--description";
         papszArgs[cSuArgs - 2] = iCmd == CMD_INSTALL
-                               ? "VirtualBox extension pack installer"
+                               ? "VBoxNamePlaceholder extension pack installer"
                                : iCmd == CMD_UNINSTALL
-                               ? "VirtualBox extension pack uninstaller"
-                               : "VirtualBox extension pack maintainer";
+                               ? "VBoxNamePlaceholder extension pack uninstaller"
+                               : "VBoxNamePlaceholder extension pack maintainer";
         papszArgs[cSuArgs - 1] = "--";
 #elif defined(RT_OS_SOLARIS) /* Force it not to use pfexec as it won't wait then. */
         iSuArg = cSuArgs - 4;
@@ -1553,10 +1554,10 @@ static RTEXITCODE RelaunchElevatedNative(const char *pszExecPath, const char **p
         papszArgs[cSuArgs - 9] = szXterm;
         papszArgs[cSuArgs - 8] = "-T";
         papszArgs[cSuArgs - 7] = iCmd == CMD_INSTALL
-                               ? "VirtualBox extension pack installer - su"
+                               ? "VBoxNamePlaceholder extension pack installer - su"
                                : iCmd == CMD_UNINSTALL
-                               ? "VirtualBox extension pack uninstaller - su"
-                               : "VirtualBox extension pack maintainer - su";
+                               ? "VBoxNamePlaceholder extension pack uninstaller - su"
+                               : "VBoxNamePlaceholder extension pack maintainer - su";
         papszArgs[cSuArgs - 6] = "-e";
         papszArgs[cSuArgs - 5] = szExecTool;
         papszArgs[cSuArgs - 4] = "-";

@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1689,10 +1690,10 @@ HRESULT SystemProperties::i_setDefaultMachineFolder(const Utf8Str &strPath)
                                     // has not changed the default machine folder
        )
     {
-        // new default with VirtualBox 4.0: "$HOME/VirtualBox VMs"
+        // new default with VBoxNamePlaceholder x.x: "$HOME/VBoxNamePlaceholder VMs"
         HRESULT hrc = i_getUserHomeDirectory(path);
         if (FAILED(hrc)) return hrc;
-        path += RTPATH_SLASH_STR "VirtualBox VMs";
+        path += RTPATH_SLASH_STR "VBoxNamePlaceholder VMs";
     }
 
     if (!RTPathStartsWithRoot(path.c_str()))

@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2015-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -226,13 +227,13 @@ HRESULT VirtualBoxSDS::FinalConstruct()
         if (pwszFilename)
         {
             m_offNtPathSDSFilename = (size_t)(pwszFilename - m_wszNtPathSDS);
-            LogRel(("VirtualBoxSDS init: directory length %d, SDS path \"%ls\"\n", m_offNtPathSDSFilename, m_wszNtPathSDS));
+            LogRel(("VBoxNamePlaceholderSDS init: directory length %d, SDS path \"%ls\"\n", m_offNtPathSDSFilename, m_wszNtPathSDS));
         }
         else /** @todo this is actually fatal. */
-            LogRel(("ERROR! VirtualBoxSDS init: client path \"%ls\" could not be split!\n", m_wszNtPathSDS));
+            LogRel(("ERROR! VBoxNamePlaceholderSDS init: client path \"%ls\" could not be split!\n", m_wszNtPathSDS));
     }
     else /** @todo this is actually fatal. */
-        LogRel(("ERROR! VirtualBoxSDS init: unexpected status from GetProcessImageFileNameW %d (%#x), \"%ls\"\n",
+        LogRel(("ERROR! VBoxNamePlaceholderSDS init: unexpected status from GetProcessImageFileNameW %d (%#x), \"%ls\"\n",
                 dwErr, dwErr, m_wszNtPathSDS));
 
     LogRelFlowThisFuncLeave();
@@ -268,7 +269,7 @@ void VirtualBoxSDS::FinalRelease()
 bool VirtualBoxSDS::i_isFeatureEnabled(wchar_t const *a_pwszFeature)
 {
     HKEY    hKey;
-    LSTATUS lrc = RegOpenKeyExW(HKEY_LOCAL_MACHINE, L"Software\\Oracle\\VirtualBox\\VBoxSDS", 0, KEY_READ, &hKey);
+    LSTATUS lrc = RegOpenKeyExW(HKEY_LOCAL_MACHINE, L"Software\\VBoxNamePlaceholder\\VBoxSDS", 0, KEY_READ, &hKey);
     /* Treat any errors as the feature is off. Because the actual error value doesn't matter. */
     if (lrc != ERROR_SUCCESS)
         return false;

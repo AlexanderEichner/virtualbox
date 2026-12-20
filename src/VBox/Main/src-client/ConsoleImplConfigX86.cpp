@@ -10,6 +10,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1490,7 +1491,7 @@ int Console::i_configConstructorX86(PUVM pUVM, PVM pVM, PCVMMR3VTABLE pVMM, Auto
             InsertConfigInteger(pBiosCfg,  "UuidLe",               fUuidLe);
             BOOL fAutoSerialNumGen;
             hrc = firmwareSettings->COMGETTER(AutoSerialNumGen)(&fAutoSerialNumGen);            H();
-            if (fAutoSerialNumGen)
+            if (fAutoSerialNumGen) /** @todo Compatibility? */
                 InsertConfigString(pBiosCfg,  "DmiSystemSerial", "VirtualBox-<DmiSystemUuid>");
             InsertConfigNode(pBiosCfg,     "NetBoot", &pNetBootCfg);
             InsertConfigInteger(pBiosCfg,  "McfgBase",   uMcfgBase);
@@ -1637,7 +1638,7 @@ int Console::i_configConstructorX86(PUVM pUVM, PVM pVM, PCVMMR3VTABLE pVMM, Auto
             InsertConfigInteger(pCfg,  "APIC",        uFwAPIC);
             InsertConfigBytes(pCfg,    "UUID", &HardwareUuid,sizeof(HardwareUuid));
             InsertConfigInteger(pCfg,  "UuidLe",      fUuidLe);
-            if (fAutoSerialNumGen)
+            if (fAutoSerialNumGen) /** @todo Compatibility? */
                 InsertConfigString(pCfg,  "DmiSystemSerial", "VirtualBox-<DmiSystemUuid>");
             InsertConfigInteger(pCfg,  "64BitEntry",  f64BitEntry); /* boolean */
             InsertConfigString(pCfg,   "NvramFile",   strNvram);

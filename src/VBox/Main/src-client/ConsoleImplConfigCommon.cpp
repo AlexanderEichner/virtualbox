@@ -10,6 +10,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -2538,7 +2539,7 @@ int Console::i_configNetwork(const char *pszDevice,
                 ComPtr<INetCfgComponent> pAdaptorComponent;
                 LPWSTR pszApp;
 
-                hrc = VBoxNetCfgWinQueryINetCfg(&pNc, FALSE, L"VirtualBox", 10, &pszApp);
+                hrc = VBoxNetCfgWinQueryINetCfg(&pNc, FALSE, L"VBoxNamePlaceholder", 10, &pszApp);
                 Assert(hrc == S_OK);
                 if (hrc != S_OK)
                 {
@@ -2968,7 +2969,7 @@ int Console::i_configNetwork(const char *pszDevice,
                 INetCfg *pNc;
                 ComPtr<INetCfgComponent> pAdaptorComponent;
                 LPWSTR pszApp;
-                hrc = VBoxNetCfgWinQueryINetCfg(&pNc, FALSE, L"VirtualBox", 10, &pszApp);
+                hrc = VBoxNetCfgWinQueryINetCfg(&pNc, FALSE, L"VBoxNamePlaceholder", 10, &pszApp);
                 Assert(hrc == S_OK);
                 if (hrc != S_OK)
                 {
@@ -2994,7 +2995,7 @@ int Console::i_configNetwork(const char *pszDevice,
                 if (hrc == S_OK)
                 {
                     Log(("help-text=%ls\n", pwszHelpText));
-                    if (!wcscmp(pwszHelpText, L"VirtualBox NDIS 6.0 Miniport Driver"))
+                    if (!wcscmp(pwszHelpText, L"VBoxNamePlaceholder NDIS 6.0 Miniport Driver"))
                         fNdis6 = true;
                     CoTaskMemFree(pwszHelpText);
                 }
@@ -3178,7 +3179,7 @@ int Console::i_configNetwork(const char *pszDevice,
                  * Cloud network attachments do not work wihout installed extpack.
                  * Without extpack support they won't work either.
                  */
-# ifdef VBOX_WITH_EXTPACK
+# ifdef VBOX_WITH_EXTPACK /** @todo How to handle? */
                 if (   !mptrExtPackManager->i_isExtPackUsable(s_pszCloudExtPackName)
                     && !mptrExtPackManager->i_isExtPackUsable("Oracle VM VirtualBox Extension Pack")) /* Legacy name -- see @bugref{10690}. */
 # endif
@@ -3200,7 +3201,7 @@ int Console::i_configNetwork(const char *pszDevice,
                     if (hrc == E_NOTIMPL)
                         return pVMM->pfnVMR3SetError(pUVM, VERR_NOT_FOUND, RT_SRC_POS,
                                                      N_("Failed to generate a key pair due to missing libssh\n"
-                                                        "To fix this problem, either build VirtualBox with libssh "
+                                                        "To fix this problem, either build VBoxNamePlaceholder with libssh "
                                                         "support or switch to another network attachment type in "
                                                         "the VM settings."));
                     return pVMM->pfnVMR3SetError(pUVM, VERR_INTERNAL_ERROR, RT_SRC_POS,
@@ -3234,14 +3235,14 @@ int Console::i_configNetwork(const char *pszDevice,
                     {
                         return pVMM->pfnVMR3SetError(pUVM, hrc, RT_SRC_POS,
                                                     N_("Failed to configure proxy for accessing cloud gateway instance via primary VNIC.\n"
-                                                        "Check VirtualBox.log for details."));
+                                                        "Check VBoxNamePlaceholder.log for details."));
                     }
                     hrc = i_configProxy(virtualBox, pCfg, "Secondary", mGateway.mCloudSecondaryPublicIp);
                     if (FAILED(hrc))
                     {
                         return pVMM->pfnVMR3SetError(pUVM, hrc, RT_SRC_POS,
                                                     N_("Failed to configure proxy for accessing cloud gateway instance via secondary VNIC.\n"
-                                                        "Check VirtualBox.log for details."));
+                                                        "Check VBoxNamePlaceholder.log for details."));
                     }
                     networkName = bstr;
                     trunkType = Bstr(TRUNKTYPE_WHATEVER);

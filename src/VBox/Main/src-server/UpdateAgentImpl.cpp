@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2020-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -989,7 +990,7 @@ HRESULT HostUpdateAgent::init(VirtualBox *aVirtualBox)
     unconst(mData.m_enmChannels).assign(aChannels, aChannels + RT_ELEMENTS(aChannels));
 
     /* Set default repository. */
-    m->strRepoUrl = "https://update.virtualbox.org";
+    m->strRepoUrl = "https://update.urlcreate.todo";
 
     HRESULT hrc = UpdateAgent::init(aVirtualBox);
     if (SUCCEEDED(hrc))
@@ -1125,7 +1126,7 @@ DECLCALLBACK(HRESULT) HostUpdateAgent::i_checkForUpdateTask(UpdateAgentTask *pTa
     hrc = m_VirtualBox->COMGETTER(Version)(version.asOutParam()); // e.g. 6.1.0_RC1
     AssertComRCReturn(hrc, hrc);
 
-    Utf8StrFmt strUserAgent("VirtualBox %ls <", version.raw());
+    Utf8StrFmt strUserAgent("VBoxNamePlaceholder %ls <", version.raw());
     i_appendPlatformInfo(strUserAgent);
     strUserAgent.append('>');
     Assert(strUserAgent.length() <= UA_MAX_LENGTH); /* Note! The load balancer imposes severe length limits. */

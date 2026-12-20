@@ -64,7 +64,7 @@ static SHCLFORMAT consoleClipboardMimeTypeToFormat(const com::Utf8Str &aMimeType
         return VBOX_SHCL_FMT_BITMAP;
 #ifdef VBOX_WITH_SHARED_CLIPBOARD_TRANSFERS
     if (   !RTStrICmp(pszMimeType, "text/uri-list")
-        || !RTStrICmp(pszMimeType, "application/x-virtualbox-shared-clipboard-uri-list"))
+        || !RTStrICmp(pszMimeType, "application/x-vboxnameplaceholder-shared-clipboard-uri-list"))
         return VBOX_SHCL_FMT_URI_LIST;
 #endif
     return VBOX_SHCL_FMT_NONE;

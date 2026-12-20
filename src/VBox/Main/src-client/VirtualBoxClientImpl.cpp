@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -259,7 +260,7 @@ HRESULT VirtualBoxClient::init()
         char szNlsPath[RTPATH_MAX];
         vrc = RTPathAppPrivateNoArch(szNlsPath, sizeof(szNlsPath));
         if (RT_SUCCESS(vrc))
-            vrc = RTPathAppend(szNlsPath, sizeof(szNlsPath), "nls" RTPATH_SLASH_STR "VirtualBoxAPI");
+            vrc = RTPathAppend(szNlsPath, sizeof(szNlsPath), "nls" RTPATH_SLASH_STR "VBoxNamePlaceholderAPI");
 
         if (RT_SUCCESS(vrc))
         {
@@ -345,19 +346,19 @@ HRESULT VirtualBoxClient::i_investigateVirtualBoxObjectCreationFailure(HRESULT h
         if (RTUtf16Cmp(wszBuffer, L"LocalSystem") != 0)
             return setError(hrcCaller,
                             tr("VBoxSDS is misconfigured to run under the '%ls' account instead of the SYSTEM one.\n"
-                               "Reinstall VirtualBox to fix it.  Alternatively you can fix it using the Windows Service Control "
+                               "Reinstall VBoxNamePlaceholder to fix it.  Alternatively you can fix it using the Windows Service Control "
                                "Manager or by running 'sc config VBoxSDS obj=LocalSystem' on a command line."), wszBuffer);
         if (uStartType == SERVICE_DISABLED)
             return setError(hrcCaller,
                             tr("The VBoxSDS windows service is disabled.\n"
-                               "Reinstall VirtualBox to fix it.  Alternatively try reenable the service by setting it to "
+                               "Reinstall VBoxNamePlaceholder to fix it.  Alternatively try reenable the service by setting it to "
                                " 'Manual' startup type in the Windows Service management console, or by runing "
                                "'sc config VBoxSDS start=demand' on the command line."));
     }
     else if (vrc == VERR_NOT_FOUND)
         return setError(hrcCaller,
                         tr("The VBoxSDS windows service was not found.\n"
-                           "Reinstall VirtualBox to fix it.  Alternatively you can try start VirtualBox as Administrator, this "
+                           "Reinstall VBoxNamePlaceholder to fix it.  Alternatively you can try start VBoxNamePlaceholder as Administrator, this "
                            "should automatically reinstall the service, or you can run "
                            "'VBoxSDS.exe --regservice' command from an elevated Administrator command line."));
     else
@@ -849,7 +850,7 @@ HRESULT VirtualBoxClient::i_registerEventListener()
         }
     }
     else
-        hrc = setError(hrc, tr("Failed to get event source from VirtualBox"));
+        hrc = setError(hrc, tr("Failed to get event source from VBoxNamePlaceholder"));
     return hrc;
 }
 

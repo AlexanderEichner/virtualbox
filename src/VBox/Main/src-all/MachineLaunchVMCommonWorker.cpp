@@ -146,9 +146,9 @@ int MachineLaunchVMCommonWorker(const Utf8Str &aNameOrId,
     {
 # ifdef RT_OS_DARWIN /* Avoid Launch Services confusing this with the selector by using a helper app. */
 
-#  define OSX_APP_NAME           "VirtualBoxVM"
-#  define OSX_APP_PATH_FMT       "/Resources/%s.app/Contents/MacOS/VirtualBoxVM"
-#  define OSX_APP_PATH_WITH_NAME "/Resources/VirtualBoxVM.app/Contents/MacOS/VirtualBoxVM"
+#  define OSX_APP_NAME           "VBoxNamePlaceholderVM"
+#  define OSX_APP_PATH_FMT       "/Resources/%s.app/Contents/MacOS/VBoxNamePlaceholderVM"
+#  define OSX_APP_PATH_WITH_NAME "/Resources/VBoxNamePlaceholderVM.app/Contents/MacOS/VBoxNamePlaceholderVM"
 
         /* Modify the base path so that we don't need to use ".." below. */
         RTPathStripTrailingSlash(szPath);
@@ -171,7 +171,7 @@ int MachineLaunchVMCommonWorker(const Utf8Str &aNameOrId,
             AssertRCReturn(vrc, vrc);
         }
 # else
-        static const char s_szVirtualBox_exe[] = "VirtualBoxVM" HOSTSUFF_EXE;
+        static const char s_szVirtualBox_exe[] = "VBoxNamePlaceholderVM" HOSTSUFF_EXE;
         vrc = RTStrCopy(pszNamePart, cbBufLeft, s_szVirtualBox_exe);
         AssertRCReturn(vrc, vrc);
 # endif

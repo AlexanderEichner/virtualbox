@@ -228,37 +228,37 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with %u CPUs however VirtualBox supports a maximum of %u CPUs. Setting the CPU count to %u.</source>
+        <source>Virtual appliance &quot;%s&quot; was configured with %u CPUs however VBoxNamePlaceholder supports a maximum of %u CPUs. Setting the CPU count to %u.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with %RU64 MB of memory (RAM) however VirtualBox supports a minimum of %u MB and a maximum of %u MB of memory.</source>
+        <source>Virtual appliance &quot;%s&quot; was configured with %RU64 MB of memory (RAM) however VBoxNamePlaceholder supports a minimum of %u MB and a maximum of %u MB of memory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <source>Virtual appliance &quot;%s&quot; was configured with %zu network adapters however VirtualBox supports a maximum of %u network adapters.</source>
+        <source>Virtual appliance &quot;%s&quot; was configured with %zu network adapters however VBoxNamePlaceholder supports a maximum of %u network adapters.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
         </translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than two IDE controllers however VirtualBox supports a maximum of two IDE controllers.</source>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than two IDE controllers however VBoxNamePlaceholder supports a maximum of two IDE controllers.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than one SATA controller however VirtualBox supports a maximum of one SATA controller.</source>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than one SATA controller however VBoxNamePlaceholder supports a maximum of one SATA controller.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than one SCSI controller of type &quot;%s&quot; with ID %s however VirtualBox supports a maximum of one SCSI controller for each type.</source>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than one SCSI controller of type &quot;%s&quot; with ID %s however VBoxNamePlaceholder supports a maximum of one SCSI controller for each type.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than one VirtioSCSI controller however VirtualBox supports a maximum of one VirtioSCSI controller.</source>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than one VirtioSCSI controller however VBoxNamePlaceholder supports a maximum of one VirtioSCSI controller.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Virtual appliance &quot;%s&quot; was configured with more than one NVMe controller however VirtualBox supports a maximum of one NVMe controller.</source>
+        <source>Virtual appliance &quot;%s&quot; was configured with more than one NVMe controller however VBoxNamePlaceholder supports a maximum of one NVMe controller.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -660,7 +660,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Failed to create task for importing appliance into VirtualBox</source>
+        <source>Failed to create task for importing appliance into VBoxNamePlaceholder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -672,7 +672,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Failed to start thread for importing appliance into VirtualBox</source>
+        <source>Failed to start thread for importing appliance into VBoxNamePlaceholder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -716,7 +716,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <source>Too many network adapters: OVF requests %d network adapters, but VirtualBox only supports %d</source>
+        <source>Too many network adapters: OVF requests %d network adapters, but VBoxNamePlaceholder only supports %d</source>
         <translation type="unfinished">
             <numerusform></numerusform>
         </translation>
@@ -1261,15 +1261,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>VirtualBox Remote Desktop Extension server can&apos;t bind to the port(s): %s</source>
+        <source>VBoxNamePlaceholder Remote Desktop Extension server can&apos;t bind to the port(s): %s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>VirtualBox Remote Desktop Extension is not available</source>
+        <source>VBoxNamePlaceholder Remote Desktop Extension is not available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Could not find the VirtualBox Remote Desktop Extension library</source>
+        <source>Could not find the VBoxNamePlaceholder Remote Desktop Extension library</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4630,7 +4630,7 @@ Guest offers: %s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The given USB device filter is not created within this VirtualBox instance</source>
+        <source>The given USB device filter is not created within this VBoxNamePlaceholder instance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4674,11 +4674,11 @@ Guest offers: %s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>VirtualBox is not currently allowed to access USB devices.  You can change this by adding your user to the &apos;vboxusers&apos; group.  Please see the user manual for a more detailed explanation</source>
+        <source>VBoxNamePlaceholder is not currently allowed to access USB devices.  You can change this by adding your user to the &apos;vboxusers&apos; group.  Please see the user manual for a more detailed explanation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>VirtualBox is not currently allowed to access USB devices.  You can change this by allowing your user to access the &apos;usbfs&apos; folder and files.  Please see the user manual for a more detailed explanation</source>
+        <source>VBoxNamePlaceholder is not currently allowed to access USB devices.  You can change this by allowing your user to access the &apos;usbfs&apos; folder and files.  Please see the user manual for a more detailed explanation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8275,7 +8275,7 @@ Guest offers: %s</source>
 <context>
     <name>VirtualBox</name>
     <message>
-        <source>Could not create the VirtualBox home directory &apos;%s&apos; (%Rrc)</source>
+        <source>Could not create the VBoxNamePlaceholder home directory &apos;%s&apos; (%Rrc)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8662,17 +8662,17 @@ Please contact the product vendor!</source>
     </message>
     <message>
         <source>VBoxSDS is misconfigured to run under the &apos;%ls&apos; account instead of the SYSTEM one.
-Reinstall VirtualBox to fix it.  Alternatively you can fix it using the Windows Service Control Manager or by running &apos;sc config VBoxSDS obj=LocalSystem&apos; on a command line.</source>
+Reinstall VBoxNamePlaceholder to fix it.  Alternatively you can fix it using the Windows Service Control Manager or by running &apos;sc config VBoxSDS obj=LocalSystem&apos; on a command line.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>The VBoxSDS windows service is disabled.
-Reinstall VirtualBox to fix it.  Alternatively try reenable the service by setting it to  &apos;Manual&apos; startup type in the Windows Service management console, or by runing &apos;sc config VBoxSDS start=demand&apos; on the command line.</source>
+Reinstall VBoxNamePlaceholder to fix it.  Alternatively try reenable the service by setting it to  &apos;Manual&apos; startup type in the Windows Service management console, or by runing &apos;sc config VBoxSDS start=demand&apos; on the command line.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>The VBoxSDS windows service was not found.
-Reinstall VirtualBox to fix it.  Alternatively you can try start VirtualBox as Administrator, this should automatically reinstall the service, or you can run &apos;VBoxSDS.exe --regservice&apos; command from an elevated Administrator command line.</source>
+Reinstall VBoxNamePlaceholder to fix it.  Alternatively you can try start VBoxNamePlaceholder as Administrator, this should automatically reinstall the service, or you can run &apos;VBoxSDS.exe --regservice&apos; command from an elevated Administrator command line.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8737,7 +8737,7 @@ Checking out PSDispatch registration ended with error: %u (%#x)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Failed to get event source from VirtualBox</source>
+        <source>Failed to get event source from VBoxNamePlaceholder</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

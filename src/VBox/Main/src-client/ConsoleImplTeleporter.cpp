@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -189,7 +190,7 @@ typedef struct TELEPORTERTCPHDR
 /*********************************************************************************************************************************
 *   Global Variables                                                                                                             *
 *********************************************************************************************************************************/
-static const char g_szWelcome[] = "VirtualBox-Teleporter-1.0\n";
+static const char g_szWelcome[] = "VBoxNamePlaceholder-Teleporter-1.0\n";
 
 
 /**

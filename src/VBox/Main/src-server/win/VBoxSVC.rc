@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -43,7 +44,7 @@ BEGIN
   BEGIN
     BLOCK "040904E4" // Lang=US English, CharSet=Windows Multilingual
     BEGIN
-      VALUE "FileDescription",  "VirtualBox Interface\0"
+      VALUE "FileDescription",  "VBoxNamePlaceholder Interface\0"
       VALUE "InternalName",     "VBoxSVC\0"
       VALUE "OriginalFilename", "VBoxSVC.exe\0"
       VALUE "CompanyName",      VBOX_RC_COMPANY_NAME
@@ -75,4 +76,4 @@ END
 IDR_VIRTUALBOX REGISTRY "VBoxSVC.rgs"
 #endif
 
-1 TYPELIB "VirtualBox.tlb"
+1 TYPELIB "VBoxNamePlaceholder.tlb"
