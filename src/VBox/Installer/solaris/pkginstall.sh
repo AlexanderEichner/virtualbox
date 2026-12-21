@@ -2,14 +2,15 @@
 # $Id: pkginstall.sh 112403 2026-01-11 19:29:08Z knut.osmundsen@oracle.com $
 ## @file
 #
-# VirtualBox postinstall script for Solaris.
+# VBoxNamePlaceholder postinstall script for Solaris.
 #
-# If you just installed VirtualBox using IPS/pkg(5), you should run this
-# script once to avoid rebooting the system before using VirtualBox.
+# If you just installed VBoxNamePlaceholder using IPS/pkg(5), you should run this
+# script once to avoid rebooting the system before using VBoxNamePlaceholder.
 #
 
 #
 # Copyright (C) 2009-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -47,11 +48,11 @@ fi
 DEBUGOPT=`set -o 2>/dev/null | sed -ne 's/^xtrace *on$/--sh-trace/p'` # propagate pkgadd -v
 
 # If PKG_INSTALL_ROOT is undefined or NULL, redefine to '/' and carry on.
-${PKG_INSTALL_ROOT:=/}/opt/VirtualBox/vboxconfig.sh --preremove --fatal ${ISIPS} ${DEBUGOPT}
+${PKG_INSTALL_ROOT:=/}/opt/VBoxNamePlaceholder/vboxconfig.sh --preremove --fatal ${ISIPS} ${DEBUGOPT}
 
 if test "$?" -eq 0; then
     echo "Installing new ones..."
-    $PKG_INSTALL_ROOT/opt/VirtualBox/vboxconfig.sh --postinstall ${DEBUGOPT}
+    $PKG_INSTALL_ROOT/opt/VBoxNamePlaceholder/vboxconfig.sh --postinstall ${DEBUGOPT}
     rc=$?
     if test "$rc" -ne 0; then
         echo 1>&2 "## Completed but with errors."

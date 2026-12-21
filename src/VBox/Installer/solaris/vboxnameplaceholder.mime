@@ -1,0 +1,23 @@
+application/x-vboxnameplaceholder-vbox:
+    ext: vbox
+
+application/x-vboxnameplaceholder-vbox-extpack:
+    ext: vbox-extpack
+
+application/x-vboxnameplaceholder-ovf:
+    ext: ovf
+
+application/x-vboxnameplaceholder-ova:
+    ext: ova
+
+application/x-vboxnameplaceholder-vdi:
+    ext: vdi
+
+application/x-vboxnameplaceholder-vmdk:
+    ext: vmdk
+
+application/x-vboxnameplaceholder-vhd:
+    ext: vhd
+
+application/x-vboxnameplaceholder-hdd:
+    ext: hdd

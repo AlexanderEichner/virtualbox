@@ -1,11 +1,12 @@
 <?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <!--
-# Solaris SMF service manifest for VirtualBox webservice server.
-# $Id: virtualbox-webservice.xml 112403 2026-01-11 19:29:08Z knut.osmundsen@oracle.com $
+# Solaris SMF service manifest for VirtualBox autostart service.
+# $Id: virtualbox-autostart.xml 112403 2026-01-11 19:29:08Z knut.osmundsen@oracle.com $
 -->
 <!--
-    Copyright (C) 2008-2026 Oracle and/or its affiliates.
+    Copyright (C) 2012-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -26,10 +27,10 @@
     SPDX-License-Identifier: GPL-3.0-only
 -->
 
-<service_bundle type='manifest' name='SUNWvbox:webservice'>
+<service_bundle type='manifest' name='SUNWvbox:autostart'>
 
 <service
-    name='application/virtualbox/webservice'
+    name='application/vboxnameplaceholder/autostart'
     type='service'
     version='1'>
 
@@ -70,7 +71,7 @@
     <instance name='default' enabled='false'>
 
         <dependent
-            name='virtualbox-webservice_multi-user'
+            name='vboxnameplaceholder-autostart_multi-user'
             grouping='optional_all'
             restart_on='none'>
                 <service_fmri value='svc:/milestone/multi-user' />
@@ -79,7 +80,7 @@
         <exec_method
             type='method'
             name='start'
-            exec='/opt/VirtualBox/smf-vboxwebsrv.sh %m'
+            exec='/opt/VBoxNamePlaceholder/smf-vboxautostart.sh %m'
             timeout_seconds='15'>
             <method_context>
                 <method_credential user='root' group='root' />
@@ -89,8 +90,8 @@
         <exec_method
             type='method'
             name='stop'
-            exec=':kill'
-            timeout_seconds='15'>
+            exec='/opt/VBoxNamePlaceholder/smf-vboxautostart.sh %m'
+            timeout_seconds='0'>
             <method_context>
                 <method_credential user='root' group='root' />
             </method_context>
@@ -99,19 +100,18 @@
         <property_group name='startd' type='framework'>
             <!-- sub-process core dumps/signals shouldn't restart session -->
             <propval name='ignore_error' type='astring' value='core,signal' />
+            <propval name='duration' type='astring' value='transient' />
         </property_group>
 
         <property_group name='config' type='application'>
-            <propval name='user' type='astring' value='root' />
-            <propval name='host' type='astring' value='localhost' />
-            <propval name='port' type='integer' value='18083' />
-            <propval name='keyfile' type='astring' value='' />
+            <propval name='config' type='astring' value='/etc/vbox/autostart.cfg' />
+            <propval name='vboxgroup' type='astring' value='staff' />
         </property_group>
 
         <template>
             <common_name>
                 <loctext xml:lang='C'>
-                    VirtualBox Webservice
+                    VBoxNamePlaceholder Autostart
                 </loctext>
             </common_name>
         </template>

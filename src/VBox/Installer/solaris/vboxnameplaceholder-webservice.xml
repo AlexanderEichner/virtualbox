@@ -1,11 +1,12 @@
 <?xml version="1.0"?>
 <!DOCTYPE service_bundle SYSTEM "/usr/share/lib/xml/dtd/service_bundle.dtd.1">
 <!--
-# Solaris SMF service manifest for VirtualBox balloon control service.
-# $Id: virtualbox-balloonctrl.xml 112403 2026-01-11 19:29:08Z knut.osmundsen@oracle.com $
+# Solaris SMF service manifest for VirtualBox webservice server.
+# $Id: virtualbox-webservice.xml 112403 2026-01-11 19:29:08Z knut.osmundsen@oracle.com $
 -->
 <!--
     Copyright (C) 2008-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -26,10 +27,10 @@
     SPDX-License-Identifier: GPL-3.0-only
 -->
 
-<service_bundle type='manifest' name='SUNWvbox:balloonctrl'>
+<service_bundle type='manifest' name='SUNWvbox:webservice'>
 
 <service
-    name='application/virtualbox/balloonctrl'
+    name='application/vboxnameplaceholder/webservice'
     type='service'
     version='1'>
 
@@ -70,7 +71,7 @@
     <instance name='default' enabled='false'>
 
         <dependent
-            name='virtualbox-balloonctrl_multi-user'
+            name='vboxnameplaceholder-webservice_multi-user'
             grouping='optional_all'
             restart_on='none'>
                 <service_fmri value='svc:/milestone/multi-user' />
@@ -79,7 +80,7 @@
         <exec_method
             type='method'
             name='start'
-            exec='/opt/VirtualBox/smf-vboxballoonctrl.sh %m'
+            exec='/opt/VBoxNamePlaceholder/smf-vboxwebsrv.sh %m'
             timeout_seconds='15'>
             <method_context>
                 <method_credential user='root' group='root' />
@@ -105,12 +106,13 @@
             <propval name='user' type='astring' value='root' />
             <propval name='host' type='astring' value='localhost' />
             <propval name='port' type='integer' value='18083' />
+            <propval name='keyfile' type='astring' value='' />
         </property_group>
 
         <template>
             <common_name>
                 <loctext xml:lang='C'>
-                    VirtualBox Webservice
+                    VBoxNamePlaceholder Webservice
                 </loctext>
             </common_name>
         </template>

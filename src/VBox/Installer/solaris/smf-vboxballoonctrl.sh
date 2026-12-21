@@ -3,6 +3,7 @@
 
 #
 # Copyright (C) 2008-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -35,13 +36,13 @@ VW_EXIT=0
 
 case $VW_OPT in
     start)
-        if [ ! -f /opt/VirtualBox/VBoxBalloonCtrl ]; then
-            echo "ERROR: /opt/VirtualBox/VBoxBalloonCtrl does not exist."
+        if [ ! -f /opt/VBoxNamePlaceholder/VBoxBalloonCtrl ]; then
+            echo "ERROR: /opt/VBoxNamePlaceholder/VBoxBalloonCtrl does not exist."
             return $SMF_EXIT_ERR_CONFIG
         fi
 
-        if [ ! -x /opt/VirtualBox/VBoxBalloonCtrl ]; then
-            echo "ERROR: /opt/VirtualBox/VBoxBalloonCtrl is not executable."
+        if [ ! -x /opt/VBoxNamePlaceholder/VBoxBalloonCtrl ]; then
+            echo "ERROR: /opt/VBoxNamePlaceholder/VBoxBalloonCtrl is not executable."
             return $SMF_EXIT_ERR_CONFIG
         fi
 
@@ -101,7 +102,7 @@ case $VW_OPT in
         [ -n "$VBOXWATCHDOG_LOGSIZE" ]      && PARAMS="$PARAMS -S \"$VBOXWATCHDOG_LOGSIZE\""
         [ -n "$VBOXWATCHDOG_LOGINTERVAL" ]  && PARAMS="$PARAMS -I \"$VBOXWATCHDOG_LOGINTERVAL\""
 
-        exec su - "$VBOXWATCHDOG_USER" -c "/opt/VirtualBox/VBoxBalloonCtrl $PARAMS"
+        exec su - "$VBOXWATCHDOG_USER" -c "/opt/VBoxNamePlaceholder/VBoxBalloonCtrl $PARAMS"
 
         VW_EXIT=$?
         if [ $VW_EXIT != 0 ]; then

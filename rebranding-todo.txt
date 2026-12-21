@@ -1026,6 +1026,27 @@ src/VBox/Installer/win/VirtualBox.wxs
 src/VBox/Installer/win/VirtualBox_TypeLib.xsl
 src/VBox/Installer/win/VirtualBox_TypeLibWithInterfaces.xsl
 
+src/VBox/Installer/solaris/Makefile.kmk
+src/VBox/Installer/solaris/VBox.sh
+src/VBox/Installer/solaris/checkinstall.sh
+src/VBox/Installer/solaris/makepackage.sh
+src/VBox/Installer/solaris/pkginstall.sh
+src/VBox/Installer/solaris/postinstall.sh
+src/VBox/Installer/solaris/preremove.sh
+src/VBox/Installer/solaris/smf-vboxautostart.sh
+src/VBox/Installer/solaris/smf-vboxballoonctrl.sh
+src/VBox/Installer/solaris/smf-vboxwebsrv.sh
+src/VBox/Installer/solaris/vbox-ips.mog
+src/VBox/Installer/solaris/vbox.pkginfo
+src/VBox/Installer/solaris/vboxconfig.sh
+src/VBox/Installer/solaris/virtualbox-autostart.xml
+src/VBox/Installer/solaris/virtualbox-balloonctrl.xml
+src/VBox/Installer/solaris/virtualbox-webservice.xml
+src/VBox/Installer/solaris/virtualbox-zoneaccess.xml
+src/VBox/Installer/solaris/virtualbox.applications.in
+src/VBox/Installer/solaris/virtualbox.keys
+src/VBox/Installer/solaris/virtualbox.mime
+
 doc/manual/en_US/man_VBoxManage-checkmediumpwd.xml
 doc/manual/en_US/man_VBoxManage-common.xml
 doc/manual/en_US/man_VBoxManage-createvm.xml
@@ -1042,12 +1063,6 @@ doc/manual/en_US/man_VBoxManage-showvminfo.xml
 doc/manual/en_US/man_VBoxManage-snapshot.xml
 doc/manual/en_US/man_VBoxManage-storageattach.xml
 doc/manual/en_US/man_VBoxManage-unattended.xml
-
-== Unshure how to handle ==
-
-src/VBox/Devices/EFI/Firmware/VBoxPkg/VBoxVgaDxe/ComponentName.c
-src/VBox/Devices/GIMDev/GIMDev.cpp
-src/VBox/Devices/VMMDev/VMMDev.cpp
 
 == Check later, not part of a released build ==
 
@@ -1225,27 +1240,6 @@ doc/technical/Resizing.wiki
 doc/tools/darwin.arm64/llvm/readme.tool
 doc/tools/patches/qt/qt-r456.patch
 doc/tools/patches/qt/qt-r457.patch
-
-src/VBox/Installer/solaris/Makefile.kmk
-src/VBox/Installer/solaris/VBox.sh
-src/VBox/Installer/solaris/checkinstall.sh
-src/VBox/Installer/solaris/makepackage.sh
-src/VBox/Installer/solaris/pkginstall.sh
-src/VBox/Installer/solaris/postinstall.sh
-src/VBox/Installer/solaris/preremove.sh
-src/VBox/Installer/solaris/smf-vboxautostart.sh
-src/VBox/Installer/solaris/smf-vboxballoonctrl.sh
-src/VBox/Installer/solaris/smf-vboxwebsrv.sh
-src/VBox/Installer/solaris/vbox-ips.mog
-src/VBox/Installer/solaris/vbox.pkginfo
-src/VBox/Installer/solaris/vboxconfig.sh
-src/VBox/Installer/solaris/virtualbox-autostart.xml
-src/VBox/Installer/solaris/virtualbox-balloonctrl.xml
-src/VBox/Installer/solaris/virtualbox-webservice.xml
-src/VBox/Installer/solaris/virtualbox-zoneaccess.xml
-src/VBox/Installer/solaris/virtualbox.applications.in
-src/VBox/Installer/solaris/virtualbox.keys
-src/VBox/Installer/solaris/virtualbox.mime
 
 src/VBox/Main/webservice/MANIFEST.MF.in
 src/VBox/Main/webservice/Makefile.kmk

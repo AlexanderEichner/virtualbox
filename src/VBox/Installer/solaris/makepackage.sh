@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2007-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -49,7 +50,7 @@ do
             ;;
         --ips)
             IPS_PACKAGE=1
-            PACKAGE_SPEC="virtualbox.p5m"
+            PACKAGE_SPEC="vboxnameplaceholder.p5m"
             ;;
         --without-VBoxBugReport)
             OPT_WITHOUT_VBoxBugReport="yes"
@@ -72,13 +73,13 @@ done
 
 if [ -z "$4" ]; then
     echo "Usage: $0 installdir packagename x86|amd64 svnrev"
-    echo "-- packagename must not have any extension (e.g. VirtualBox-SunOS-amd64-r28899)"
+    echo "-- packagename must not have any extension (e.g. VBoxNamePlaceholder-SunOS-amd64-r28899)"
     exit 1
 fi
 
 PKG_BASE_DIR="$1"
 PACKAGE_SPEC="$PKG_BASE_DIR/$PACKAGE_SPEC"
-VBOX_INSTALLED_DIR=/opt/VirtualBox
+VBOX_INSTALLED_DIR=/opt/VBoxNamePlaceholder
 if [ -n "$IPS_PACKAGE" ]; then
     VBOX_PKGFILE="$2".p5p
 else
@@ -89,7 +90,7 @@ VBOX_PKG_ARCH="$3"
 VBOX_SVN_REV="$4"
 
 if [ -n "$IPS_PACKAGE" ] ; then
-    VBOX_PKGNAME=system/virtualbox
+    VBOX_PKGNAME=system/vboxnameplaceholder
 else
     VBOX_PKGNAME=SUNWvbox
 fi
@@ -149,7 +150,7 @@ package_create()
     #pkglint "$PACKAGE_SPEC.2.res"
 
     pkgrepo create "$1/vbox-repo"
-    pkgrepo -s "$1/vbox-repo" set publisher/prefix=virtualbox
+    pkgrepo -s "$1/vbox-repo" set publisher/prefix=vboxnameplaceholder
 
     # Create package in local file repository
     pkgsend -s "$1/vbox-repo" publish -d "$1" "$PACKAGE_SPEC.2.res"
@@ -190,7 +191,7 @@ package_spec_append_content()
     cd "$1"
     # Exclude directories to not cause install-time conflicts with existing system directories.
     # Also exclude various unpackaged files as well as two unnecessary GTK2 shared objects.
-    find . ! -type d | "$VBOX_EGREP" -v '^\./(LICENSE|prototype|makepackage\.sh|vbox\.pkginfo|postinstall\.sh|checkinstall\.sh|preremove\.sh|vbox\.space|vbox-ips.mog|virtualbox\.p5m.*)$|libqgtk2styleVBox\.so|libqgtk2VBox\.so' | LC_COLLATE=C sort | pkgproto >> "$PACKAGE_SPEC"
+    find . ! -type d | "$VBOX_EGREP" -v '^\./(LICENSE|prototype|makepackage\.sh|vbox\.pkginfo|postinstall\.sh|checkinstall\.sh|preremove\.sh|vbox\.space|vbox-ips.mog|vboxnameplaceholder\.p5m.*)$|libqgtk2styleVBox\.so|libqgtk2VBox\.so' | LC_COLLATE=C sort | pkgproto >> "$PACKAGE_SPEC"
     cd -
     "$VBOX_AWK" 'NF == 3 && $1 == "s" && $2 == "none" { $3="/"$3 } { print }' "$PACKAGE_SPEC" > "$PACKAGE_SPEC.tmp"
     mv -f "$PACKAGE_SPEC.tmp" "$PACKAGE_SPEC"
@@ -198,9 +199,9 @@ package_spec_append_content()
     mv -f "$PACKAGE_SPEC.tmp" "$PACKAGE_SPEC"
 
     cd "$1"
-    # Include opt/VirtualBox and subdirectories as we want uninstall to clean up directory structure.
+    # Include opt/VBoxNamePlaceholder and subdirectories as we want uninstall to clean up directory structure.
     # Include var/svc for manifest class action script does not create them.
-    find . -type d | "$VBOX_EGREP" 'opt/VirtualBox|var/svc/manifest/application/virtualbox' | LC_COLLATE=C sort | pkgproto >> "$PACKAGE_SPEC"
+    find . -type d | "$VBOX_EGREP" 'opt/VBoxNamePlaceholder|var/svc/manifest/application/vboxnameplaceholder' | LC_COLLATE=C sort | pkgproto >> "$PACKAGE_SPEC"
     cd -
     "$VBOX_AWK" 'NF == 6 && $1 == "d" && $2 == "none" { $3="/"$3 } { print }' "$PACKAGE_SPEC" > "$PACKAGE_SPEC.tmp"
     mv -f "$PACKAGE_SPEC.tmp" "$PACKAGE_SPEC"
@@ -258,33 +259,33 @@ package_spec_fixup_content()
     package_spec_fixup_filelist '$3 == "/platform/i86pc/kernel/drv/amd64/vboxusb"'                              '$6 = "sys"'
 
     # Manifest class action scripts
-    package_spec_fixup_filelist '$3 == "/var/svc/manifest/application/virtualbox/virtualbox-webservice.xml"'    '$2 = "manifest";$6 = "sys"'
+    package_spec_fixup_filelist '$3 == "/var/svc/manifest/application/vboxnameplaceholder/vboxnameplaceholder-webservice.xml"'    '$2 = "manifest";$6 = "sys"'
     if [ -z "${OPT_WITHOUT_VBoxBalloonCtrl}" ]; then
-        package_spec_fixup_filelist '$3 == "/var/svc/manifest/application/virtualbox/virtualbox-balloonctrl.xml"'   '$2 = "manifest";$6 = "sys"'
+        package_spec_fixup_filelist '$3 == "/var/svc/manifest/application/vboxnameplaceholder/vboxnameplaceholder-balloonctrl.xml"'   '$2 = "manifest";$6 = "sys"'
     fi
-    package_spec_fixup_filelist '$3 == "/var/svc/manifest/application/virtualbox/virtualbox-zoneaccess.xml"'    '$2 = "manifest";$6 = "sys"'
+    package_spec_fixup_filelist '$3 == "/var/svc/manifest/application/vboxnameplaceholder/vboxnameplaceholder-zoneaccess.xml"'    '$2 = "manifest";$6 = "sys"'
 
     # Use 'root' as group so as to match attributes with the previous installation and prevent a conflict. Otherwise pkgadd bails out thinking
     # we're violating directory attributes of another (non existing) package
-    package_spec_fixup_dirlist '$3 == "/var/svc/manifest/application/virtualbox"'                               '$6 = "root"'
+    package_spec_fixup_dirlist '$3 == "/var/svc/manifest/application/vboxnameplaceholder"'                               '$6 = "root"'
 
     # Hardening requires some executables to be marked setuid.
     if [ -n "$HARDENED" ]; then
-        package_spec_fixup_filelist '(   $3 == "/opt/VirtualBox/amd64/VirtualBoxVM" \
-                                      || $3 == "/opt/VirtualBox/amd64/VBoxHeadless" \
-                                      || $3 == "/opt/VirtualBox/amd64/VBoxSDL" \
-                                      || $3 == "/opt/VirtualBox/i386/VirtualBox" \
-                                      || $3 == "/opt/VirtualBox/i386/VBoxHeadless" \
-                                      || $3 == "/opt/VirtualBox/i386/VBoxSDL" )'                                '$4 = "4755"'
+        package_spec_fixup_filelist '(   $3 == "/opt/VBoxNamePlaceholder/amd64/VBoxNamePlaceholderVM" \
+                                      || $3 == "/opt/VBoxNamePlaceholder/amd64/VBoxHeadless" \
+                                      || $3 == "/opt/VBoxNamePlaceholder/amd64/VBoxSDL" \
+                                      || $3 == "/opt/VBoxNamePlaceholder/i386/VBoxNamePlaceholder" \
+                                      || $3 == "/opt/VBoxNamePlaceholder/i386/VBoxHeadless" \
+                                      || $3 == "/opt/VBoxNamePlaceholder/i386/VBoxSDL" )'                                '$4 = "4755"'
     fi
 
     # Other executables that need setuid root (hardened or otherwise)
-    package_spec_fixup_filelist '(   $3 == "/opt/VirtualBox/amd64/VBoxNetAdpCtl" \
-                                  || $3 == "/opt/VirtualBox/i386/VBoxNetAdpCtl" \
-                                  || $3 == "/opt/VirtualBox/amd64/VBoxNetDHCP" \
-                                  || $3 == "/opt/VirtualBox/i386/VBoxNetDHCP" \
-                                  || $3 == "/opt/VirtualBox/amd64/VBoxNetNAT" \
-                                  || $3 == "/opt/VirtualBox/i386/VBoxNetNAT" )'                                 '$4 = "4755"'
+    package_spec_fixup_filelist '(   $3 == "/opt/VBoxNamePlaceholder/amd64/VBoxNetAdpCtl" \
+                                  || $3 == "/opt/VBoxNamePlaceholder/i386/VBoxNetAdpCtl" \
+                                  || $3 == "/opt/VBoxNamePlaceholder/amd64/VBoxNetDHCP" \
+                                  || $3 == "/opt/VBoxNamePlaceholder/i386/VBoxNetDHCP" \
+                                  || $3 == "/opt/VBoxNamePlaceholder/amd64/VBoxNetNAT" \
+                                  || $3 == "/opt/VBoxNamePlaceholder/i386/VBoxNetNAT" )'                                 '$4 = "4755"'
 
     echo " --- start of $PACKAGE_SPEC  ---"
     cat "$PACKAGE_SPEC"
@@ -315,7 +316,7 @@ package_spec_append_info "$PKG_BASE_DIR"
 package_spec_append_content "$PKG_BASE_DIR"
 
 # Add hardlinks for executables to launch the 32-bit or 64-bit executable
-for f in VBoxManage VBoxSDL VBoxZoneAccess VBoxSVC VirtualBox VirtualBoxVM vbox-img VBoxHeadless; do
+for f in VBoxManage VBoxSDL VBoxZoneAccess VBoxSVC VBoxNamePlaceholder VBoxNamePlaceholderVM vbox-img VBoxHeadless; do
     package_spec_append_hardlink VBoxISAExec $f "$PKG_BASE_DIR" "$VBOX_INSTALLED_DIR"
 done
 if [ -z "${OPT_WITHOUT_VBoxBugReport}" ]; then

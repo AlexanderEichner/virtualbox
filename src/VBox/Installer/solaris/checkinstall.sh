@@ -7,6 +7,7 @@
 
 #
 # Copyright (C) 2009-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -39,7 +40,7 @@ errorprint()
 
 abort_error()
 {
-    errorprint "Please close all VirtualBox processes and re-run this installer."
+    errorprint "Please close all VBoxNamePlaceholder processes and re-run this installer."
     exit 1
 }
 
@@ -259,7 +260,7 @@ if test "x$PKG_MISSING_IPS" != "x"; then
     fi
     errorprint "Missing packages: $PKG_MISSING_IPS"
     errorprint ""
-    errorprint "Please install these packages before installing VirtualBox."
+    errorprint "Please install these packages before installing VBoxNamePlaceholder."
     exit 1
 else
     infoprint "Done."
@@ -271,29 +272,29 @@ if test "$REMOTE_INST" -eq 1; then
 fi
 
 # Check & disable running services
-disable_service "svc:/application/virtualbox/zoneaccess"  "VirtualBox zone access service"
-disable_service "svc:/application/virtualbox/webservice"  "VirtualBox web service"
-disable_service "svc:/application/virtualbox/autostart"   "VirtualBox auto-start service"
-disable_service "svc:/application/virtualbox/balloonctrl" "VirtualBox balloon-control service"
+disable_service "svc:/application/vboxnameplaceholder/zoneaccess"  "VBoxNamePlaceholder zone access service"
+disable_service "svc:/application/vboxnameplaceholder/webservice"  "VBoxNamePlaceholder web service"
+disable_service "svc:/application/vboxnameplaceholder/autostart"   "VBoxNamePlaceholder auto-start service"
+disable_service "svc:/application/vboxnameplaceholder/balloonctrl" "VBoxNamePlaceholder balloon-control service"
 
 # Check if VBoxSVC is currently running
 VBOXSVC_PID=`ps -eo pid,fname | grep VBoxSVC | grep -v grep | awk '{ print $1 }'`
 if test ! -z "$VBOXSVC_PID" && test "$VBOXSVC_PID" -ge 0; then
-    errorprint "VirtualBox's VBoxSVC (pid $VBOXSVC_PID) still appears to be running."
+    errorprint "VBoxNamePlaceholder's VBoxSVC (pid $VBOXSVC_PID) still appears to be running."
     abort_error
 fi
 
 # Check if VBoxNetDHCP is currently running
 VBOXNETDHCP_PID=`ps -eo pid,fname | grep VBoxNetDHCP | grep -v grep | awk '{ print $1 }'`
 if test ! -z "$VBOXNETDHCP_PID" && test "$VBOXNETDHCP_PID" -ge 0; then
-    errorprint "VirtualBox's VBoxNetDHCP (pid $VBOXNETDHCP_PID) still appears to be running."
+    errorprint "VBoxNamePlaceholder's VBoxNetDHCP (pid $VBOXNETDHCP_PID) still appears to be running."
     abort_error
 fi
 
 # Check if VBoxNetNAT is currently running
 VBOXNETNAT_PID=`ps -eo pid,fname | grep VBoxNetNAT | grep -v grep | awk '{ print $1 }'`
 if test ! -z "$VBOXNETNAT_PID" && test "$VBOXNETNAT_PID" -ge 0; then
-    errorprint "VirtualBox's VBoxNetNAT (pid $VBOXNETNAT_PID) still appears to be running."
+    errorprint "VBoxNamePlaceholder's VBoxNetNAT (pid $VBOXNETNAT_PID) still appears to be running."
     abort_error
 fi
 
@@ -302,21 +303,21 @@ BIN_IFCONFIG=`which ifconfig 2> /dev/null`
 if test -x "$BIN_IFCONFIG"; then
     vboxnetup=`$BIN_IFCONFIG vboxnet0 >/dev/null 2>&1`
     if test "$?" -eq 0; then
-        infoprint "VirtualBox NetAdapter is still plumbed"
+        infoprint "VBoxNamePlaceholder NetAdapter is still plumbed"
         infoprint "Trying to remove old NetAdapter..."
         $BIN_IFCONFIG vboxnet0 unplumb
         if test "$?" -ne 0; then
-            errorprint "VirtualBox NetAdapter 'vboxnet0' couldn't be unplumbed (probably in use)."
+            errorprint "VBoxNamePlaceholder NetAdapter 'vboxnet0' couldn't be unplumbed (probably in use)."
             abort_error
         fi
     fi
     vboxnetup=`$BIN_IFCONFIG vboxnet0 inet6 >/dev/null 2>&1`
     if test "$?" -eq 0; then
-        infoprint "VirtualBox NetAdapter (Ipv6) is still plumbed"
+        infoprint "VBoxNamePlaceholder NetAdapter (Ipv6) is still plumbed"
         infoprint "Trying to remove old NetAdapter..."
         $BIN_IFCONFIG vboxnet0 inet6 unplumb
         if test "$?" -ne 0; then
-            errorprint "VirtualBox NetAdapter 'vboxnet0' IPv6 couldn't be unplumbed (probably in use)."
+            errorprint "VBoxNamePlaceholder NetAdapter 'vboxnet0' IPv6 couldn't be unplumbed (probably in use)."
             abort_error
         fi
     fi
@@ -329,10 +330,10 @@ fi
 # See BugDB 14838646 for the original problem and @bugref{7866} for
 # follow up fixes.
 for i in 1 2 3 4 5 6 7 8 9 10; do
-    $BIN_SVCS -H "svc:/application/virtualbox/autostart"   >/dev/null 2>&1 ||
-    $BIN_SVCS -H "svc:/application/virtualbox/webservice"  >/dev/null 2>&1 ||
-    $BIN_SVCS -H "svc:/application/virtualbox/zoneaccess"  >/dev/null 2>&1 ||
-    $BIN_SVCS -H "svc:/application/virtualbox/balloonctrl" >/dev/null 2>&1 || break
+    $BIN_SVCS -H "svc:/application/vboxnameplaceholder/autostart"   >/dev/null 2>&1 ||
+    $BIN_SVCS -H "svc:/application/vboxnameplaceholder/webservice"  >/dev/null 2>&1 ||
+    $BIN_SVCS -H "svc:/application/vboxnameplaceholder/zoneaccess"  >/dev/null 2>&1 ||
+    $BIN_SVCS -H "svc:/application/vboxnameplaceholder/balloonctrl" >/dev/null 2>&1 || break
     if test "${i}" = "1"; then
         printf "Waiting for services from previous installation to be removed."
     elif test "${i}" = "10"; then

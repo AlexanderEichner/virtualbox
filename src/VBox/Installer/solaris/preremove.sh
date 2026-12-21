@@ -1,11 +1,12 @@
 #!/bin/sh
 # $Id: preremove.sh 112403 2026-01-11 19:29:08Z knut.osmundsen@oracle.com $
 ## @file
-# VirtualBox preremove script for Solaris.
+# VBoxNamePlaceholder preremove script for Solaris.
 #
 
 #
 # Copyright (C) 2007-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -28,8 +29,8 @@
 
 currentzone=`zonename`
 if test "x$currentzone" = "xglobal"; then
-    echo "Removing VirtualBox services and drivers..."
-    ${PKG_INSTALL_ROOT:=/}/opt/VirtualBox/vboxconfig.sh --preremove
+    echo "Removing VBoxNamePlaceholder services and drivers..."
+    ${PKG_INSTALL_ROOT:=/}/opt/VBoxNamePlaceholder/vboxconfig.sh --preremove
     if test "$?" -eq 0; then
         echo "Done."
         exit 0

@@ -1,11 +1,12 @@
 #!/bin/sh
 # $Id: vboxconfig.sh 112403 2026-01-11 19:29:08Z knut.osmundsen@oracle.com $
 ## @file
-# VirtualBox Configuration Script, Solaris host.
+# VBoxNamePlaceholder Configuration Script, Solaris host.
 #
 
 #
 # Copyright (C) 2009-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -36,7 +37,7 @@ export LC_ALL
 LANG=C
 export LANG
 
-VBOX_INSTALL_PATH="$PKG_INSTALL_ROOT/opt/VirtualBox"
+VBOX_INSTALL_PATH="$PKG_INSTALL_ROOT/opt/VBoxNamePlaceholder"
 CONFIG_DIR=/etc/vbox
 CONFIG_FILES=filelist
 DIR_CONF="$PKG_INSTALL_ROOT/platform/i86pc/kernel/drv"
@@ -123,7 +124,7 @@ helpprint()
 
 printusage()
 {
-    helpprint "VirtualBox Configuration Script"
+    helpprint "VBoxNamePlaceholder Configuration Script"
     helpprint "usage: $0 <operation> [options]"
     helpprint
     helpprint "<operation> must be one of the following:"
@@ -417,7 +418,7 @@ check_isa()
 {
     currentisa=`uname -i`
     if test "x$currentisa" = "xi86xpv"; then
-        errorprint "VirtualBox cannot run under xVM Dom0! Fatal Error, Aborting installation!"
+        errorprint "VBoxNamePlaceholder cannot run under xVM Dom0! Fatal Error, Aborting installation!"
         exit 1
     fi
 }
@@ -428,7 +429,7 @@ check_module_arch()
 {
     cputype=`isainfo -k`
     if test "x$cputype" != "xamd64" && test "x$cputype" != "xi386"; then
-        errorprint "VirtualBox works only on i386/amd64 hosts, not $cputype"
+        errorprint "VBoxNamePlaceholder works only on i386/amd64 hosts, not $cputype"
         exit 1
     fi
 }
@@ -690,7 +691,7 @@ install_drivers()
     group=sys
     if [ -f "$PKG_INSTALL_ROOT/etc/dev/reserved_devnames" ]; then
         # Solaris 11 SRU6 and later use group root (check a file which isn't
-        # tainted by VirtualBox install scripts and allow no other group)
+        # tainted by VBoxNamePlaceholder install scripts and allow no other group)
         refgroup=`LC_ALL=C /usr/bin/ls -lL "$PKG_INSTALL_ROOT/etc/dev/reserved_devnames" | awk '{ print $4 }' 2>/dev/null`
         if [ $? -eq 0 -a "x$refgroup" = "xroot" ]; then
             group=root
@@ -891,7 +892,7 @@ remove_drivers()
     fi
     nmaskbackupfile=$nmaskfile.vbox
     if test -f "$nmaskfile"; then
-        sed -e '/#VirtualBox_SectionStart/,/#VirtualBox_SectionEnd/d' $nmaskfile > $nmaskbackupfile
+        sed -e '/#VBoxNamePlaceholder_SectionStart/,/#VBoxNamePlaceholder_SectionEnd/d' $nmaskfile > $nmaskbackupfile
         mv -f $nmaskbackupfile $nmaskfile
     fi
 
@@ -1172,7 +1173,7 @@ plumb_net()
             # add the netmask to stay persistent across host reboots
             nmaskbackupfile=$nmaskfile.vbox
             if test -f $nmaskfile; then
-                sed -e '/#VirtualBox_SectionStart/,/#VirtualBox_SectionEnd/d' $nmaskfile > $nmaskbackupfile
+                sed -e '/#VBoxNamePlaceholder_SectionStart/,/#VBoxNamePlaceholder_SectionEnd/d' $nmaskfile > $nmaskbackupfile
 
                 if test "$recreatelink" -eq 1; then
                     # Check after removing our settings if /etc/netmasks is identifcal to /etc/inet/netmasks
@@ -1183,7 +1184,7 @@ plumb_net()
                     fi
                 fi
 
-                echo "#VirtualBox_SectionStart" >> $nmaskbackupfile
+                echo "#VBoxNamePlaceholder_SectionStart" >> $nmaskbackupfile
                 inst=0
                 networkn=56
                 while test "$inst" -ne 1; do
@@ -1191,7 +1192,7 @@ plumb_net()
                     inst=`expr $inst + 1`
                     networkn=`expr $networkn + 1`
                 done
-                echo "#VirtualBox_SectionEnd" >> $nmaskbackupfile
+                echo "#VBoxNamePlaceholder_SectionEnd" >> $nmaskbackupfile
                 mv -f $nmaskbackupfile $nmaskfile
 
                 # Recreate /etc/netmasks as a link if necessary
@@ -1200,9 +1201,9 @@ plumb_net()
                     ln -sf ./inet/netmasks "$PKG_INSTALL_ROOT/etc/netmasks"
                 elif test "$recreatelink" -eq 2; then
                     warnprint "/etc/netmasks is a symlink (to /etc/inet/netmasks) that older"
-                    warnprint "VirtualBox installers incorrectly overwrote. Now the contents"
+                    warnprint "VBoxNamePlaceholder installers incorrectly overwrote. Now the contents"
                     warnprint "of /etc/netmasks and /etc/inet/netmasks differ, therefore "
-                    warnprint "VirtualBox will not attempt to overwrite /etc/netmasks as a"
+                    warnprint "VBoxNamePlaceholder will not attempt to overwrite /etc/netmasks as a"
                     warnprint "symlink to /etc/inet/netmasks. Please resolve this manually"
                     warnprint "by updating /etc/inet/netmasks and creating /etc/netmasks as a"
                     warnprint "symlink to /etc/inet/netmasks"
@@ -1229,7 +1230,7 @@ unplumb_net()
                 $BIN_IPADM delete-addr vboxnet$inst/v4addr
                 $BIN_IPADM delete-ip vboxnet$inst
                 if test "$?" -ne 0; then
-                    errorprint "VirtualBox NetAdapter 'vboxnet$inst' couldn't be removed (probably in use)."
+                    errorprint "VBoxNamePlaceholder NetAdapter 'vboxnet$inst' couldn't be removed (probably in use)."
                     if test "x$fatal" = "x$FATALOP"; then
                         exit 1
                     fi
@@ -1245,7 +1246,7 @@ unplumb_net()
             if test "$?" -eq 0; then
                 $BIN_IFCONFIG vboxnet$inst unplumb
                 if test "$?" -ne 0; then
-                    errorprint "VirtualBox NetAdapter 'vboxnet$inst' couldn't be unplumbed (probably in use)."
+                    errorprint "VBoxNamePlaceholder NetAdapter 'vboxnet$inst' couldn't be unplumbed (probably in use)."
                     if test "x$fatal" = "x$FATALOP"; then
                         exit 1
                     fi
@@ -1257,7 +1258,7 @@ unplumb_net()
             if test "$?" -eq 0; then
                 $BIN_IFCONFIG vboxnet$inst inet6 unplumb
                 if test "$?" -ne 0; then
-                    errorprint "VirtualBox NetAdapter 'vboxnet$inst' IPv6 couldn't be unplumbed (probably in use)."
+                    errorprint "VBoxNamePlaceholder NetAdapter 'vboxnet$inst' IPv6 couldn't be unplumbed (probably in use)."
                     if test "x$fatal" = "x$FATALOP"; then
                         exit 1
                     fi
@@ -1282,10 +1283,10 @@ cleanup_install()
     fi
 
     # stop the services
-    stop_service "Web service" "virtualbox/webservice" "svc:/application/virtualbox/webservice:default"
-    stop_service "Balloon control service" "virtualbox/balloonctrl" "svc:/application/virtualbox/balloonctrl:default"
-    stop_service "Autostart service" "virtualbox/autostart" "svc:/application/virtualbox/autostart:default"
-    stop_service "Zone access service" "virtualbox/zoneaccess" "svc:/application/virtualbox/zoneaccess:default"
+    stop_service "Web service" "vboxnameplaceholder/webservice" "svc:/application/vboxnameplaceholder/webservice:default"
+    stop_service "Balloon control service" "vboxnameplaceholder/balloonctrl" "svc:/application/vboxnameplaceholder/balloonctrl:default"
+    stop_service "Autostart service" "vboxnameplaceholder/autostart" "svc:/application/vboxnameplaceholder/autostart:default"
+    stop_service "Zone access service" "vboxnameplaceholder/zoneaccess" "svc:/application/vboxnameplaceholder/zoneaccess:default"
 
     # DEBUG x4600b: verify that the ZoneAccess process is really gone
     is_process_running "VBoxZoneAccess"
@@ -1311,24 +1312,24 @@ cleanup_install()
         sleep 2
         is_process_running "VBoxSVC"
         if test "$?" -eq 1; then
-            errorprint "Cannot uninstall VirtualBox while VBoxSVC (pid $procpid) is still running."
-            errorprint "Please shutdown all VMs and VirtualBox frontends before uninstalling VirtualBox."
+            errorprint "Cannot uninstall VBoxNamePlaceholder while VBoxSVC (pid $procpid) is still running."
+            errorprint "Please shutdown all VMs and VBoxNamePlaceholder frontends before uninstalling VBoxNamePlaceholder."
             exit 1
         fi
 
         # Some VMs might still be alive after VBoxSVC as they poll less frequently before killing themselves
-        # Just check for VBoxHeadless & VirtualBox frontends for now.
+        # Just check for VBoxHeadless & VBoxNamePlaceholder frontends for now.
         is_process_running "VBoxHeadless"
         if test "$?" -eq 1; then
-            errorprint "Cannot uninstall VirtualBox while VBoxHeadless is still running."
-            errorprint "Please shutdown all VMs and VirtualBox frontends before uninstalling VirtualBox."
+            errorprint "Cannot uninstall VBoxNamePlaceholder while VBoxHeadless is still running."
+            errorprint "Please shutdown all VMs and VBoxNamePlaceholder frontends before uninstalling VBoxNamePlaceholder."
             exit 1
         fi
 
-        is_process_running "VirtualBox"
+        is_process_running "VBoxNamePlaceholder"
         if test "$?" -eq 1; then
-            errorprint "Cannot uninstall VirtualBox while any VM is still running."
-            errorprint "Please shutdown all VMs and VirtualBox frontends before uninstalling VirtualBox."
+            errorprint "Cannot uninstall VBoxNamePlaceholder while any VM is still running."
+            errorprint "Please shutdown all VMs and VBoxNamePlaceholder frontends before uninstalling VBoxNamePlaceholder."
             exit 1
         fi
     fi
@@ -1351,7 +1352,7 @@ postinstall()
     # Ensure XPCOM components are re-registered properly on first use.
     touch "$VBOX_INSTALL_PATH/.autoreg"
 
-    infoprint "Loading VirtualBox kernel modules..."
+    infoprint "Loading VBoxNamePlaceholder kernel modules..."
     install_drivers
 
     if test "$?" -eq 0; then
@@ -1379,10 +1380,10 @@ postinstall()
             fi
         fi
 
-        if     test -f "$PKG_INSTALL_ROOT/var/svc/manifest/application/virtualbox/virtualbox-webservice.xml" \
-            || test -f "$PKG_INSTALL_ROOT/var/svc/manifest/application/virtualbox/virtualbox-zoneaccess.xml" \
-            || test -f "$PKG_INSTALL_ROOT/var/svc/manifest/application/virtualbox/virtualbox-balloonctrl.xml"\
-            || test -f "$PKG_INSTALL_ROOT/var/svc/manifest/application/virtualbox/virtualbox-autostart.xml"; then
+        if     test -f "$PKG_INSTALL_ROOT/var/svc/manifest/application/vboxnameplaceholder/vboxnameplaceholder-webservice.xml" \
+            || test -f "$PKG_INSTALL_ROOT/var/svc/manifest/application/vboxnameplaceholder/vboxnameplaceholder-zoneaccess.xml" \
+            || test -f "$PKG_INSTALL_ROOT/var/svc/manifest/application/vboxnameplaceholder/vboxnameplaceholder-balloonctrl.xml"\
+            || test -f "$PKG_INSTALL_ROOT/var/svc/manifest/application/vboxnameplaceholder/vboxnameplaceholder-autostart.xml"; then
             infoprint "Configuring services..."
             if test "$REMOTEINST" -eq 1; then
                 subprint "Skipped for targeted installs."
@@ -1393,8 +1394,8 @@ postinstall()
                 $BIN_SVCADM restart svc:system/manifest-import:default
 
                 # Start ZoneAccess service, other services are disabled by default.
-                start_service "Zone access service" "virtualbox/zoneaccess" "svc:/application/virtualbox/zoneaccess:default" \
-                            "/var/svc/log/application-virtualbox-zoneaccess:default.log"
+                start_service "Zone access service" "vboxnameplaceholder/zoneaccess" "svc:/application/vboxnameplaceholder/zoneaccess:default" \
+                            "/var/svc/log/application-vboxnameplaceholder-zoneaccess:default.log"
             fi
         fi
 
@@ -1504,7 +1505,7 @@ case "$drvop" in
     ;;
 --setupdrivers)
     remove_drivers "$fatal"
-    infoprint "Installing VirtualBox drivers:"
+    infoprint "Installing VBoxNamePlaceholder drivers:"
     install_drivers
     ;;
 *)

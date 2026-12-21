@@ -1,11 +1,12 @@
 #!/bin/sh
 # $Id: postinstall.sh 112403 2026-01-11 19:29:08Z knut.osmundsen@oracle.com $
 ## @file
-# VirtualBox postinstall script for Solaris.
+# VBoxNamePlaceholder postinstall script for Solaris.
 #
 
 #
 # Copyright (C) 2007-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -30,7 +31,7 @@ rc=0
 currentzone=`zonename`
 if test "$currentzone" = "global"; then
     DEBUGOPT=`set -o 2>/dev/null | sed -ne 's/^xtrace *on$/--sh-trace/p'` # propagate pkgadd -v
-    ${PKG_INSTALL_ROOT:=/}/opt/VirtualBox/pkginstall.sh --srv4 ${DEBUGOPT}
+    ${PKG_INSTALL_ROOT:=/}/opt/VBoxNamePlaceholder/pkginstall.sh --srv4 ${DEBUGOPT}
     rc=$?
 fi
 

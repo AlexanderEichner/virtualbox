@@ -1,0 +1,79 @@
+application/x-vboxnameplaceholder-vbox
+    icon_filename=vboxnameplaceholder-vbox
+    description=Virtual Machine
+    default_action_type=application
+    short_list_application_ids_for_novice_user_level=vboxnameplaceholder
+    short_list_application_ids_for_intermediate_user_level=vboxnameplaceholder
+    short_list_application_ids_for_advanced_user_level=vboxnameplaceholder
+    category=System
+    use_category_default=no
+
+application/x-vboxnameplaceholder-vbox-extpack
+    icon_filename=vboxnameplaceholder-vbox-extpack
+    description=VirtualBox Extension Pack
+    default_action_type=application
+    short_list_application_ids_for_novice_user_level=vboxnameplaceholder
+    short_list_application_ids_for_intermediate_user_level=vboxnameplaceholder
+    short_list_application_ids_for_advanced_user_level=vboxnameplaceholder
+    category=System
+    use_category_default=no
+
+application/x-vboxnameplaceholder-ovf
+    icon_filename=vboxnameplaceholder-ovf
+    description=Open Virtualization Format
+    default_action_type=application
+    short_list_application_ids_for_novice_user_level=vboxnameplaceholder
+    short_list_application_ids_for_intermediate_user_level=vboxnameplaceholder
+    short_list_application_ids_for_advanced_user_level=vboxnameplaceholder
+    category=System
+    use_category_default=no
+
+application/x-vboxnameplaceholder-ovf
+    icon_filename=vboxnameplaceholder-ova
+    description=Open Virtualization Format Archive
+    default_action_type=application
+    short_list_application_ids_for_novice_user_level=vboxnameplaceholder
+    short_list_application_ids_for_intermediate_user_level=vboxnameplaceholder
+    short_list_application_ids_for_advanced_user_level=vboxnameplaceholder
+    category=System
+    use_category_default=no
+
+application/x-vboxnameplaceholder-vdi
+    icon_filename=vboxnameplaceholder-vdi
+    description=Virtual Disk Image
+    default_action_type=none
+    short_list_application_ids_for_novice_user_level=vboxnameplaceholder
+    short_list_application_ids_for_intermediate_user_level=vboxnameplaceholder
+    short_list_application_ids_for_advanced_user_level=vboxnameplaceholder
+    category=System
+    use_category_default=no
+
+application/x-vboxnameplaceholder-vmdk
+    icon_filename=vboxnameplaceholder-vmdk
+    description=Virtual Machine Disk Format
+    default_action_type=none
+    short_list_application_ids_for_novice_user_level=vboxnameplaceholder
+    short_list_application_ids_for_intermediate_user_level=vboxnameplaceholder
+    short_list_application_ids_for_advanced_user_level=vboxnameplaceholder
+    category=System
+    use_category_default=no
+
+application/x-vboxnameplaceholder-vhd
+    icon_filename=vboxnameplaceholder-vhd
+    description=Virtual Hard Disk
+    default_action_type=none
+    short_list_application_ids_for_novice_user_level=vboxnameplaceholder
+    short_list_application_ids_for_intermediate_user_level=vboxnameplaceholder
+    short_list_application_ids_for_advanced_user_level=vboxnameplaceholder
+    category=System
+    use_category_default=no
+
+application/x-vboxnameplaceholder-hdd
+    icon_filename=vboxnameplaceholder-hdd
+    description=Virtual Hard Disk
+    default_action_type=none
+    short_list_application_ids_for_novice_user_level=vboxnameplaceholder
+    short_list_application_ids_for_intermediate_user_level=vboxnameplaceholder
+    short_list_application_ids_for_advanced_user_level=vboxnameplaceholder
+    category=System
+    use_category_default=no

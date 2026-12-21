@@ -1,0 +1,8 @@
+vboxnameplaceholder
+    command=VBoxNamePlaceholder
+    requires_terminal=false
+    expects_uris=false
+    can_open_multiple_files=true
+    name=@VBOX_PRODUCT@
+    mime_types=application/x-vboxnameplaceholder-vbox;application/x-vboxnameplaceholder-vbox-extpack;application/x-vboxnameplaceholder-ovf;application/x-vboxnameplaceholder-ova;application/x-vboxnameplaceholder-vdi;application/x-vboxnameplaceholder-vmdk;application/x-vboxnameplaceholder-vhd;application/x-vboxnameplaceholder-hdd
+

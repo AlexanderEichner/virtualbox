@@ -3,6 +3,7 @@
 
 #
 # Copyright (C) 2012-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -35,13 +36,13 @@ VW_EXIT=0
 
 case $VW_OPT in
     start)
-        if [ ! -f /opt/VirtualBox/VBoxAutostart ]; then
-            echo "ERROR: /opt/VirtualBox/VBoxAutostart does not exist."
+        if [ ! -f /opt/VBoxNamePlaceholder/VBoxAutostart ]; then
+            echo "ERROR: /opt/VBoxNamePlaceholder/VBoxAutostart does not exist."
             return $SMF_EXIT_ERR_CONFIG
         fi
 
-        if [ ! -x /opt/VirtualBox/VBoxAutostart ]; then
-            echo "ERROR: /opt/VirtualBox/VBoxAutostart is not exectuable."
+        if [ ! -x /opt/VBoxNamePlaceholder/VBoxAutostart ]; then
+            echo "ERROR: /opt/VBoxNamePlaceholder/VBoxAutostart is not exectuable."
             return $SMF_EXIT_ERR_CONFIG
         fi
 
@@ -67,7 +68,7 @@ case $VW_OPT in
         # Get all users
         for VW_USER in `logins -g $VW_VBOXGROUP | cut -d' ' -f1`
         do
-            su - "$VW_USER" -c "/opt/VirtualBox/VBoxAutostart --background --start --config \"$VW_CONFIG\" --logrotate \"$VW_ROTATE\" --logsize \"$VW_LOGSIZE\" --loginterval \"$VW_LOGINTERVAL\""
+            su - "$VW_USER" -c "/opt/VBoxNamePlaceholder/VBoxAutostart --background --start --config \"$VW_CONFIG\" --logrotate \"$VW_ROTATE\" --logsize \"$VW_LOGSIZE\" --loginterval \"$VW_LOGINTERVAL\""
 
             VW_EXIT=$?
             if [ $VW_EXIT != 0 ]; then
@@ -78,13 +79,13 @@ case $VW_OPT in
         done
     ;;
     stop)
-        if [ ! -f /opt/VirtualBox/VBoxAutostart ]; then
-            echo "ERROR: /opt/VirtualBox/VBoxAutostart does not exist."
+        if [ ! -f /opt/VBoxNamePlaceholder/VBoxAutostart ]; then
+            echo "ERROR: /opt/VBoxNamePlaceholder/VBoxAutostart does not exist."
             return $SMF_EXIT_ERR_CONFIG
         fi
 
-        if [ ! -x /opt/VirtualBox/VBoxAutostart ]; then
-            echo "ERROR: /opt/VirtualBox/VBoxAutostart is not executable."
+        if [ ! -x /opt/VBoxNamePlaceholder/VBoxAutostart ]; then
+            echo "ERROR: /opt/VBoxNamePlaceholder/VBoxAutostart is not executable."
             return $SMF_EXIT_ERR_CONFIG
         fi
 
@@ -110,7 +111,7 @@ case $VW_OPT in
         # Get all users
         for VW_USER in `logins -g $VW_VBOXGROUP | cut -d' ' -f1`
         do
-            su - "$VW_USER" -c "/opt/VirtualBox/VBoxAutostart --stop --config \"$VW_CONFIG\" --logrotate \"$VW_ROTATE\" --logsize \"$VW_LOGSIZE\" --loginterval \"$VW_LOGINTERVAL\""
+            su - "$VW_USER" -c "/opt/VBoxNamePlaceholder/VBoxAutostart --stop --config \"$VW_CONFIG\" --logrotate \"$VW_ROTATE\" --logsize \"$VW_LOGSIZE\" --loginterval \"$VW_LOGINTERVAL\""
 
             VW_EXIT=$?
             if [ $VW_EXIT != 0 ]; then
