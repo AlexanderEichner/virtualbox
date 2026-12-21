@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2013-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1332,10 +1333,10 @@ int VBoxDnDWnd::OnGhIsDnDPending(void)
             char szTitle[64];
 
             /** @todo Add some i18l tr() macros here. */
-            RTStrPrintf(szTitle, sizeof(szTitle), "VirtualBox Guest Additions Drag and Drop");
+            RTStrPrintf(szTitle, sizeof(szTitle), "VBoxNamePlaceholder Guest Additions Drag and Drop");
             RTStrPrintf(szMsg, sizeof(szMsg), "Drag and drop to the host either is not supported or disabled. "
                                               "Please enable Guest to Host or Bidirectional drag and drop mode "
-                                              "or re-install the VirtualBox Guest Additions.");
+                                              "or re-install the VBoxNamePlaceholder Guest Additions.");
             switch (rc2)
             {
                 case VERR_ACCESS_DENIED:

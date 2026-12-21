@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2011-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -39,11 +40,11 @@ BEGIN
       BLOCK "040904b0"
       BEGIN
 #ifdef RT_ARCH_AMD64
-         VALUE "FileDescription",  "VirtualBox Video Usermode DirectX 64-bit Driver\0"
+         VALUE "FileDescription",  "VBoxNamePlaceholder Video Usermode DirectX 64-bit Driver\0"
          VALUE "InternalName",     "VBoxDX\0"
          VALUE "OriginalFilename", "VBoxDX.dll\0"
 #else
-         VALUE "FileDescription",  "VirtualBox Video Usermode DirectX Driver\0"
+         VALUE "FileDescription",  "VBoxNamePlaceholder Video Usermode DirectX Driver\0"
          VALUE "InternalName",     "VBoxDX\0"
 # ifdef VBOX_WDDM_WOW64
          VALUE "OriginalFilename", "VBoxDX-x86.dll\0"

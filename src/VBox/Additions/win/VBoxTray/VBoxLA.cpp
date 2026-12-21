@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2014-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1246,7 +1247,7 @@ DECLCALLBACK(int) vbtrLAInit(const PVBOXTRAYSVCENV pEnv, void **ppvInstance)
     pCtx->pEnv = pEnv;
 
     DWORD dwValue = 0;
-    if (   laGetRegistryDWORD(L"SOFTWARE\\Oracle\\VirtualBox Guest Additions", L"VBoxTrayLog", &dwValue)
+    if (   laGetRegistryDWORD(L"SOFTWARE\\VBoxNamePlaceHolderTeamShort\\VBoxNamePlaceholder Guest Additions", L"VBoxTrayLog", &dwValue)
         && (dwValue & 0x10) != 0)
          pCtx->fLogEnabled = true;
     else
@@ -1254,7 +1255,7 @@ DECLCALLBACK(int) vbtrLAInit(const PVBOXTRAYSVCENV pEnv, void **ppvInstance)
 
     /* DetachOnDisconnect is enabled by default. */
     dwValue = 0x02;
-    if (   laGetRegistryDWORD(L"SOFTWARE\\Oracle\\VirtualBox Guest Additions", L"VBoxTrayLA", &dwValue)
+    if (   laGetRegistryDWORD(L"SOFTWARE\\VBoxNamePlaceHolderTeamShort\\VBoxNamePlaceholder Guest Additions", L"VBoxTrayLA", &dwValue)
         && (dwValue & 0x02) == 0)
          pCtx->fDetachOnDisconnect = false;
     else

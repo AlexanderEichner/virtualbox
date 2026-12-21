@@ -5,6 +5,7 @@
 
 ;
 ; Copyright (C) 2013-2026 Oracle and/or its affiliates.
+; Copyright (C) 2026 VBoxNamePlaceHolderTeam
 ;
 ; This file is part of VirtualBox base platform packages, as
 ; available from https://www.virtualbox.org.
@@ -79,7 +80,7 @@
     ; - String: Title / Name of application
     ; - Integer: Type of message: 1 (Info), 2 (Warning), 3 (Error)
     ; - Integer: Time (in msec) to show the notification
-    VBoxGuestInstallHelper::VBoxTrayShowBallonMsg "${text}" "VirtualBox Guest Additions Setup" ${type} 5000
+    VBoxGuestInstallHelper::VBoxTrayShowBallonMsg "${text}" "VBoxNamePlaceholder Guest Additions Setup" ${type} 5000
     Pop $0 ; Get return value (ignored for now)
     Pop $0 ; Restore original $0 from stack
 !endif

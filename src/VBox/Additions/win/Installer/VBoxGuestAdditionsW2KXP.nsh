@@ -5,6 +5,7 @@
 
 ;
 ; Copyright (C) 2006-2026 Oracle and/or its affiliates.
+; Copyright (C) 2026 VBoxNamePlaceHolderTeam
 ;
 ; This file is part of VirtualBox base platform packages, as
 ; available from https://www.virtualbox.org.
@@ -80,8 +81,8 @@ Function ${un}W2K_SetVideoResolution
 !endif
     ${LogVerbose} "Detected video device: $dev_desc"
 
-    ${If} $dev_desc == "VirtualBox Graphics Adapter"
-      ${LogVerbose} "VirtualBox video device found!"
+    ${If} $dev_desc == "VBoxNamePlaceholder Graphics Adapter"
+      ${LogVerbose} "VBoxNamePlaceholder video device found!"
       Goto dev_found
     ${EndIf}
   ${Next}
@@ -109,7 +110,7 @@ dev_found_detect_id_loop:
   ${LogVerbose} "Got device ID: $dev_id"
 !endif
   ReadRegStr $dev_desc HKLM "SYSTEM\CurrentControlSet\Control\Video\$dev_id\0000" "Device Description" ; Try to read device name.
-  ${If} $dev_desc == "VirtualBox Graphics Adapter"
+  ${If} $dev_desc == "VBoxNamePlaceholder Graphics Adapter"
     ${LogVerbose} "Device ID of $dev_desc: $dev_id"
     Goto change_res
   ${EndIf}
@@ -119,7 +120,7 @@ dev_found_detect_id_loop:
 
 dev_not_found:
 
-  ${LogVerbose} "No VirtualBox video device (yet) detected! No custom mode set."
+  ${LogVerbose} "No VBoxNamePlaceholder video device (yet) detected! No custom mode set."
   Goto exit
 
 change_res:
@@ -553,7 +554,7 @@ Function W2K_CallbackInstall
   ; VBoxService.
   ;
   ${LogVerbose} "Installing VBoxService ..."
-  ${CmdExecute} "$\"$INSTDIR\Tools\VBoxGuestInstallHelper.exe$\" service create $\"VBoxService$\" $\"VirtualBox Guest Additions Service$\" 16 2 $\"%SystemRoot%\System32\VBoxService.exe$\" $\"Base$\"" 'non-zero-exitcode=abort'
+  ${CmdExecute} "$\"$INSTDIR\Tools\VBoxGuestInstallHelper.exe$\" service create $\"VBoxService$\" $\"VBoxNamePlaceholder Guest Additions Service$\" 16 2 $\"%SystemRoot%\System32\VBoxService.exe$\" $\"Base$\"" 'non-zero-exitcode=abort'
   SetOutPath "$g_strSystemDir"
   FILE "$%PATH_OUT%\bin\additions\VBoxService.exe"
   AccessControl::GrantOnFile "$g_strSystemDir\VBoxService.exe" "(BU)" "GenericRead"
@@ -588,11 +589,11 @@ Function W2K_CallbackInstall
 
   ; Create the Shared Folders service ...
   ; No need to stop/remove the service here! Do this only on uninstallation!
-  ${CmdExecute} "$\"$INSTDIR\Tools\VBoxGuestInstallHelper.exe$\" service create $\"VBoxSF$\" $\"VirtualBox Shared Folders$\" 2 1 $\"\SystemRoot\System32\drivers\VBoxSF.sys$\" $\"NetworkProvider$\"" 'non-zero-exitcode=abort'
+  ${CmdExecute} "$\"$INSTDIR\Tools\VBoxGuestInstallHelper.exe$\" service create $\"VBoxSF$\" $\"VBoxNamePlaceholder Shared Folders$\" 2 1 $\"\SystemRoot\System32\drivers\VBoxSF.sys$\" $\"NetworkProvider$\"" 'non-zero-exitcode=abort'
 
   ; ... and the link to the network provider
   WriteRegStr HKLM "SYSTEM\CurrentControlSet\Services\VBoxSF\NetworkProvider" "DeviceName" "\Device\VBoxMiniRdr"
-  WriteRegStr HKLM "SYSTEM\CurrentControlSet\Services\VBoxSF\NetworkProvider" "Name" "VirtualBox Shared Folders"
+  WriteRegStr HKLM "SYSTEM\CurrentControlSet\Services\VBoxSF\NetworkProvider" "Name" "VBoxNamePlaceholder Shared Folders"
   WriteRegStr HKLM "SYSTEM\CurrentControlSet\Services\VBoxSF\NetworkProvider" "ProviderPath" "$SYSDIR\VBoxMRXNP.dll"
 
   ; Add default network providers (if not present or corrupted)

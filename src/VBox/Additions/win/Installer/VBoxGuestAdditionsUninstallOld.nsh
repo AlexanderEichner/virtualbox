@@ -26,6 +26,8 @@
 ; SPDX-License-Identifier: GPL-3.0-only
 ;
 
+; @todo Uninstall exisiting Oracle guest additions
+
 !if $%KBUILD_TARGET_ARCH% != "arm64" ; Not needed for arm64.
 !macro Uninstall_WipeInstallationDirectory un
 ;;

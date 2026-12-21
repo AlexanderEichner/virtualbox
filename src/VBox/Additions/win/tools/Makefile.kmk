@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2012-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -39,7 +40,7 @@ VBoxCertUtil_LIBS = \
 	crypt32.lib
 VBoxCertUtil_VBOX_IMPORT_CHECKER.win.x86 = w2k
 
-$(call VBOX_SET_VER_INFO_EXE,VBoxCertUtil,VirtualBox Certificate Utility,$(VBOX_WINDOWS_ADDITIONS_ICON_FILE))
+$(call VBOX_SET_VER_INFO_EXE,VBoxCertUtil,VBoxNamePlaceholder Certificate Utility,$(VBOX_WINDOWS_ADDITIONS_ICON_FILE))
 
 
 #

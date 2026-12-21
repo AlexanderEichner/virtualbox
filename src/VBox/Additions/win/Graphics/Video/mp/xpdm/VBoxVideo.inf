@@ -5,6 +5,7 @@
 
 ;
 ; Copyright (C) 2011-2026 Oracle and/or its affiliates.
+; Copyright (C) 2026 VBoxNamePlaceHolderTeam
 ;
 ; This file is part of VirtualBox base platform packages, as
 ; available from https://www.virtualbox.org.
@@ -102,6 +103,6 @@ REG_EXPAND_SZ = 0x00020000
 REG_BINARY = 0x00000001
 REG_DWORD = 0x00010001
 
-ORACLE = "Oracle Corporation"
-VBoxVideo.Disk = "VirtualBox Video Driver Disk"
-VBoxVideo.SvcDesc = "VirtualBox Graphics Adapter"
+ORACLE = "VBoxNamePlaceHolderTeam"
+VBoxVideo.Disk = "VBoxNamePlaceholder Video Driver Disk"
+VBoxVideo.SvcDesc = "VBoxNamePlaceholder Graphics Adapter"

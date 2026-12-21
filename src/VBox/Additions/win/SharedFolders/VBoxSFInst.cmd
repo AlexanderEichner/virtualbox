@@ -6,6 +6,7 @@ rem
 
 rem
 rem Copyright (C) 2009-2026 Oracle and/or its affiliates.
+rem Copyright (C) 2026 VBoxNamePlaceHolderTeam
 rem
 rem This file is part of VirtualBox base platform packages, as
 rem available from https://www.virtualbox.org.
@@ -107,11 +108,11 @@ rem
 rem Register the service.
 rem
 echo "Installing service..."
-"%MY_VBOXDRVINST%" service create VBoxSF "VirtualBox Shared Folders" 2 1 "%SYSTEMROOT%\System32\drivers\VBoxSF.sys" NetworkProvider
+"%MY_VBOXDRVINST%" service create VBoxSF "VBoxNamePlaceholder Shared Folders" 2 1 "%SYSTEMROOT%\System32\drivers\VBoxSF.sys" NetworkProvider
 
 echo "Configuring network provider..."
 reg add "HKLM\SYSTEM\CurrentControlSet\Services\VBoxSF\NetworkProvider" /v "DeviceName"    /d "\Device\VBoxMiniRdr"
-reg add "HKLM\SYSTEM\CurrentControlSet\Services\VBoxSF\NetworkProvider" /v "Name"          /d "VirtualBox Shared Folders"
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\VBoxSF\NetworkProvider" /v "Name"          /d "VBoxNamePlaceholder Shared Folders"
 reg add "HKLM\SYSTEM\CurrentControlSet\Services\VBoxSF\NetworkProvider" /v "ProviderPath"  /d "%SYSTEMROOT%\System32\VBoxMRXNP.dll"
 
 "%MY_VBOXDRVINST%" netprovider add VBoxSF 0

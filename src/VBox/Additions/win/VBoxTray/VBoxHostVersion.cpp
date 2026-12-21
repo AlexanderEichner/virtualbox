@@ -6,6 +6,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -56,7 +57,7 @@ int VBoxCheckHostVersion(void)
                 char szTitle[64];
 
                 /** @todo Add some translation macros here. */
-                RTStrPrintf(szTitle, sizeof(szTitle), "VirtualBox Guest Additions update available!");
+                RTStrPrintf(szTitle, sizeof(szTitle), "VBoxNamePlaceholder Guest Additions update available!");
                 RTStrPrintf(szMsg, sizeof(szMsg),
                             "Your guest is currently running the Guest Additions version %s. "
                             "We recommend updating to the latest version (%s) by choosing the "

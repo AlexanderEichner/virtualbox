@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -234,11 +235,11 @@ static VBOXDISPLAY_DRIVER_TYPE getVBoxDisplayDriverType(PVBOXDISPLAYCONTEXT pCtx
                 LogFlowFunc(("getVBoxDisplayDriverType: Primary device\n"));
 
                 /* WDDM driver can now have multiple incarnations,
-                * if the driver name contains VirtualBox, and does NOT match the XPDM name,
+                * if the driver name contains VBoxNamePlaceholder, and does NOT match the XPDM name,
                 * assume it to be WDDM */
-                if (strcmp(&dispDevice.DeviceString[0], "VirtualBox Graphics Adapter") == 0)
+                if (strcmp(&dispDevice.DeviceString[0], "VBoxNamePlaceholder Graphics Adapter") == 0)
                     enmType = VBOXDISPLAY_DRIVER_TYPE_XPDM;
-                else if (strstr(&dispDevice.DeviceString[0], "VirtualBox"))
+                else if (strstr(&dispDevice.DeviceString[0], "VBoxNamePlaceholder"))
                     enmType = VBOXDISPLAY_DRIVER_TYPE_WDDM;
 
                 break;

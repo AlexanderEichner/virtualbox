@@ -5,6 +5,7 @@
 
 ;
 ; Copyright (C) 2012-2026 Oracle and/or its affiliates.
+; Copyright (C) 2026 VBoxNamePlaceHolderTeam
 ;
 ; This file is part of VirtualBox base platform packages, as
 ; available from https://www.virtualbox.org.
@@ -52,13 +53,13 @@
 !define PRODUCT_PUBLISHER           "$%VBOX_VENDOR%"
 !define PRODUCT_COPYRIGHT           "(C) $%VBOX_C_YEAR% $%VBOX_VENDOR%"
 !define PRODUCT_OUTPUT              "VBoxWindowsAdditions-$%KBUILD_TARGET_ARCH%.exe"
-!define PRODUCT_WEB_SITE            "https://www.virtualbox.org"
+!define PRODUCT_WEB_SITE            "https://www.urlcreate.todo"
 
 !define LICENSE_FILE_RTF            "license.rtf"
 
 ; Registry defines.
 !define REGISTRY_KEY_VENDOR_ROOT    "SOFTWARE\$%VBOX_VENDOR_SHORT%"
-!define REGISTRY_KEY_PRODUCT_ROOT   "${REGISTRY_KEY_VENDOR_ROOT}\VirtualBox Guest Additions"
+!define REGISTRY_KEY_PRODUCT_ROOT   "${REGISTRY_KEY_VENDOR_ROOT}\VBoxNamePlaceholder Guest Additions"
 !define REGISTRY_KEY_UNINST_ROOT    HKLM
 !define REGISTRY_KEY_UNINST_PRODUCT "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\${PRODUCT_NAME}"
 ; Holds the mouse driver path before install (NT4 only).
@@ -172,9 +173,9 @@ ${Using:StrFunc}   StrStrAdv
 
   ; Set branding text which appears on the horizontal line at the bottom.
 !ifdef _DEBUG
-  BrandingText "VirtualBox Windows Additions $%VBOX_VERSION_STRING% (r$%VBOX_SVN_REV% $%KBUILD_TARGET_ARCH%) - Debug Build"
+  BrandingText "VBoxNamePlaceholder Windows Additions $%VBOX_VERSION_STRING% (r$%VBOX_SVN_REV% $%KBUILD_TARGET_ARCH%) - Debug Build"
 !else
-  BrandingText "VirtualBox Windows Additions $%VBOX_VERSION_STRING% r$%VBOX_SVN_REV% ($%KBUILD_TARGET_ARCH%)"
+  BrandingText "VBoxNamePlaceholder Windows Additions $%VBOX_VERSION_STRING% r$%VBOX_SVN_REV% ($%KBUILD_TARGET_ARCH%)"
 !endif
 
 !ifdef VBOX_WITH_LICENSE_DISPLAY
@@ -226,9 +227,9 @@ Name "${PRODUCT_NAME} $%VBOX_VERSION_STRING%"
 
 ; Define default installation directory.
 !if $%KBUILD_TARGET_ARCH% == "x86" ; 32-bit
-  InstallDir  "$PROGRAMFILES32\$%VBOX_VENDOR_SHORT%\VirtualBox Guest Additions"
+  InstallDir  "$PROGRAMFILES32\$%VBOX_VENDOR_SHORT%\VBoxNamePlaceholder Guest Additions"
 !else       ; 64-bit
-  InstallDir  "$PROGRAMFILES64\$%VBOX_VENDOR_SHORT%\VirtualBox Guest Additions"
+  InstallDir  "$PROGRAMFILES64\$%VBOX_VENDOR_SHORT%\VBoxNamePlaceholder Guest Additions"
 !endif
 
 InstallDirRegKey HKLM "${PRODUCT_DIR_REGKEY}" ""
@@ -721,7 +722,7 @@ install:
   ${If} ${AtLeastWinVista}
 
     ; Use VBoxCredProv on Vista and up.
-    ${LogVerbose} "Installing VirtualBox credential provider ..."
+    ${LogVerbose} "Installing VBoxNamePlaceholder credential provider ..."
     !insertmacro InstallLib DLL NOTSHARED REBOOT_NOTPROTECTED "$%PATH_OUT%\bin\additions\VBoxCredProv.dll" "$g_strSystemDir\VBoxCredProv.dll" "$INSTDIR"
     WriteRegStr HKLM "SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers\{275D3BCC-22BB-4948-A7F6-3A3054EBA92B}" "" "VBoxCredProv" ; adding to (default) key
     WriteRegStr HKCR "CLSID\{275D3BCC-22BB-4948-A7F6-3A3054EBA92B}" "" "VBoxCredProv"                       ; adding to (Default) key
@@ -730,7 +731,7 @@ install:
 
   ${ElseIf} ${AtLeastWinNT4}
 
-      ${LogVerbose} "Installing VirtualBox GINA ..."
+      ${LogVerbose} "Installing VBoxNamePlaceholder GINA ..."
       !insertmacro InstallLib DLL NOTSHARED REBOOT_NOTPROTECTED "$%PATH_OUT%\bin\additions\VBoxGINA.dll" "$g_strSystemDir\VBoxGINA.dll" "$INSTDIR"
       WriteRegStr HKLM "SOFTWARE\Microsoft\Windows NT\CurrentVersion\WinLogon" "GinaDLL" "VBoxGINA.dll"
       ; Add Windows notification package callbacks for VBoxGINA

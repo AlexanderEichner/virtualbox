@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2011-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -59,7 +60,7 @@ static VIDEO_ACCESS_RANGE  g_aVBoxLegacyVGAResources[] =
 /* Card info for property dialog */
 static WCHAR g_wszVBoxChipType[]      = L"VBOX";
 static WCHAR g_wszVBoxDACType[]       = L"Integrated RAMDAC";
-static WCHAR g_wszVBoxAdapterString[] = L"VirtualBox Video Adapter";
+static WCHAR g_wszVBoxAdapterString[] = L"VBoxNamePlaceholder Video Adapter";
 static WCHAR g_wszVBoxBiosString[]    = L"Version 0xB0C2 or later";
 
 

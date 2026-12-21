@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2011-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -2269,7 +2270,7 @@ static int handleHelp(unsigned cArgs, wchar_t **papwszArgs)
 {
     /*       "0         1         2         3         4         5         6         7         8 */
     /*       "012345678901234567890123456789012345678901234567890123456789012345678901234567890 */
-    PrintStr("VirtualBox Guest Additions Installation Helper for Windows\r\n"
+    PrintStr("VBoxNamePlaceholder Guest Additions Installation Helper for Windows\r\n"
              "Version: " RT_XSTR(VBOX_VERSION_MAJOR) "." RT_XSTR(VBOX_VERSION_MINOR) "." RT_XSTR(VBOX_VERSION_BUILD) "r" RT_XSTR(VBOX_SVN_REV) "\r\n"
              "\r\n"
              "Syntax: VBoxGuestInstallHelper <command> <subcommand>\r\n"

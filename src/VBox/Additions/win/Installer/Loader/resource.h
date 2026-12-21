@@ -31,7 +31,7 @@
 # pragma once
 #endif
 
-#define IDI_VIRTUALBOX 101
+#define IDI_VBOXNAMEPLACEHOLDER 101
 
 #endif /* !GA_INCLUDED_SRC_WINNT_Installer_Loader_resource_h */
 

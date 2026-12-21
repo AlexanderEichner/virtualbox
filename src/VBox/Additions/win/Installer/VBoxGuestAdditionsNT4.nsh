@@ -5,6 +5,7 @@
 
 ;
 ; Copyright (C) 2006-2026 Oracle and/or its affiliates.
+; Copyright (C) 2026 VBoxNamePlaceHolderTeam
 ;
 ; This file is part of VirtualBox base platform packages, as
 ; available from https://www.virtualbox.org.
@@ -211,9 +212,9 @@ Function NT4_CallbackInstall
 
   ; Create the VBoxService service.
   ; No need to stop/remove the service here! Do this only on uninstallation!
-  ${LogVerbose} "Installing VirtualBox service ..."
+  ${LogVerbose} "Installing VBoxNamePlaceholder service ..."
   ${CmdExecute} "$\"$INSTDIR\Tools\VBoxGuestInstallHelper.exe$\" service create \
-                 $\"VBoxService$\" $\"VirtualBox Guest Additions Service$\" 16 2 $\"%SystemRoot%\system32\VBoxService.exe$\" $\"Base$\"" 'non-zero-exitcode=abort'
+                 $\"VBoxService$\" $\"VBoxNamePlaceholder Guest Additions Service$\" 16 2 $\"%SystemRoot%\system32\VBoxService.exe$\" $\"Base$\"" 'non-zero-exitcode=abort'
 
   ; Note: Shared Folders not available on NT4!
 

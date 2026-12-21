@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2020-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -83,12 +84,12 @@ struct
 {
     {
        "VBoxGuest",     kComp_VBoxGuest,    true, true,  L"VBoxGuest.sys",   L"VBoxGst.sys",
-        L"VBoxGuest",   L"VirtualBox Guest Additions Driver",   L"System",
+        L"VBoxGuest",   L"VBoxNamePlaceholder Guest Additions Driver",   L"System",
         kFile_NotFound, false, false, false, kFile_NotFound, {0},
     },
     {
         "VBoxService",  kComp_VBoxService,  true, false, L"VBoxService.exe", L"VBoxGaSv.exe",
-        L"VBoxService", L"VirtualBox Guest Additions Service",  L"Base",
+        L"VBoxService", L"VBoxNamePlaceholder Guest Additions Service",  L"Base",
         kFile_NotFound, false, false, false, kFile_NotFound, {0},
     },
     {
@@ -604,7 +605,7 @@ int usage(const char *argv0)
              "   or  %Rbn --help\n"
              "   or  %Rbn --version\n"
              "\n"
-             "VirtualBox Guest Additions installer for NT 3.x.\n"
+             "VBoxNamePlaceholder Guest Additions installer for NT 3.x.\n"
              "\n"
              "Options:\n"
              "  --status\n"

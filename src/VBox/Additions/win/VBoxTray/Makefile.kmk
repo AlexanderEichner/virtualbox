@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -110,6 +111,6 @@ VBoxTray.cpp_DEFS += VBOX_SVN_REV=$(VBOX_SVN_REV)
 VBoxTray.cpp_DEPS = $(VBOX_SVN_REV_KMK)
 
 # Version info / description + icon.
-$(call VBOX_SET_VER_INFO_EXE,VBoxTray,VirtualBox Guest Additions Tray Application,$(VBOX_WINDOWS_ADDITIONS_ICON_FILE))
+$(call VBOX_SET_VER_INFO_EXE,VBoxTray,VBoxNamePlaceholder Guest Additions Tray Application,$(VBOX_WINDOWS_ADDITIONS_ICON_FILE))
 
 include $(FILE_KBUILD_SUB_FOOTER)

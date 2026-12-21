@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2012-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -140,7 +141,7 @@ VBoxCredProvProvider::LoadConfiguration(void)
 {
     HKEY hKey;
     /** @todo Add some registry wrapper function(s) as soon as we got more values to retrieve. */
-    DWORD dwRet = RegOpenKeyEx(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Oracle\\VirtualBox Guest Additions\\AutoLogon",
+    DWORD dwRet = RegOpenKeyEx(HKEY_LOCAL_MACHINE, L"SOFTWARE\\VBoxNamePlaceHolderTeamShort\\VBoxNamePlaceholder Guest Additions\\AutoLogon",
                                0L, KEY_QUERY_VALUE, &hKey);
     if (dwRet == ERROR_SUCCESS)
     {

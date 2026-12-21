@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2012-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -32,7 +33,7 @@
 #endif
 
 /** The network provider name for shared folders. */
-#define MRX_VBOX_PROVIDER_NAME_U                L"VirtualBox Shared Folders"
+#define MRX_VBOX_PROVIDER_NAME_U                L"VBoxNamePlaceholder Shared Folders"
 
 /** The filesystem name for shared folders. */
 #define MRX_VBOX_FILESYS_NAME_U                 L"VBoxSharedFolderFS"

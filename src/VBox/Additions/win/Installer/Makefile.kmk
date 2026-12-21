@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -402,7 +403,7 @@ if defined(VBOX_WIN_ATTESTATION_SIGNING) && defined(VBOX_SIGNING_MODE) && define
 	$(RM_EXT) -f -- $(PATH_OUT)/repackadd/*.zip
 	cd $(PATH_OUT)/repackadd \
 		&& $(VBOX_RETRY) $(VBOX_WIN_ATTESTATION_SIGNING_EXE) \
-			"VirtualBox GA drivers $(KBUILD_TARGET_ARCH) $(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD)r$(VBOX_SVN_REV)" \
+			"VBoxNamePlaceholder GA drivers $(KBUILD_TARGET_ARCH) $(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD)r$(VBOX_SVN_REV)" \
 			"$(KBUILD_TARGET_ARCH)" \
 			"r$(VBOX_SVN_REV)" \
 			"$(VBOX_DRIVERS_PACK_NAME)"
@@ -475,8 +476,8 @@ RePackScriptsAddResources_INSTTYPE = stage
 RePackScriptsAddResources_DIRS = Languages
 RePackScriptsAddResources_SOURCES = \
 	welcome.bmp \
-	$(VBOX_WINDOWS_ADDITIONS_ICON_FILE)=>VirtualBoxGA-vista.ico \
-	$(VBOX_NSIS_ICON_FILE)=>VirtualBoxGA-nsis.ico \
+	$(VBOX_WINDOWS_ADDITIONS_ICON_FILE)=>VBoxNamePlaceholderGA-vista.ico \
+	$(VBOX_NSIS_ICON_FILE)=>VBoxNamePlaceholderGA-nsis.ico \
 	$(PATH_ROOT)/doc/License-gpl-3.0.rtf \
 	VBoxGuestAdditions.nsi \
 	dumplog.nsh \

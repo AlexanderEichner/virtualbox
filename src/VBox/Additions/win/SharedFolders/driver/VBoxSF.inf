@@ -5,6 +5,7 @@
 
 ;
 ; Copyright (C) 2006-2026 Oracle and/or its affiliates.
+; Copyright (C) 2026 VBoxNamePlaceHolderTeam
 ;
 ; This file is part of VirtualBox base platform packages, as
 ; available from https://www.virtualbox.org.
@@ -75,8 +76,8 @@ ServiceBinary  = %12%\VBoxSF.sys
 HKLM, SOFTWARE\Microsoft\Windows\CurrentVersion\Run, VBoxMRXNP, 0x00000000, %11%\VBoxMRXNP.exe
 
 [Strings]
-ORACLE = "Oracle Corporation"
-VBoxSF.DeviceDesc = "VirtualBox Device"
-VBoxSF_svcdesc = "VirtualBox Shared Folders Driver"
-VBoxMRXNP_svcdesc = "VirtualBox Network Provider Service"
+ORACLE = "VBoxNamePlaceHolderTeam"
+VBoxSF.DeviceDesc = "VBoxNamePlaceholder Device"
+VBoxSF_svcdesc = "VBoxNamePlaceholder Shared Folders Driver"
+VBoxMRXNP_svcdesc = "VBoxNamePlaceholder Network Provider Service"
 
