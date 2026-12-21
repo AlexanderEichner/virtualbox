@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -5404,7 +5405,7 @@ extern "C" const PDMDEVREG g_DeviceVMMDev =
     /* .cbInstanceRC = */           sizeof(VMMDEVRC),
     /* .cMaxPciDevices = */         1,
     /* .cMaxMsixVectors = */        0,
-    /* .pszDescription = */         "VirtualBox VMM Device\n",
+    /* .pszDescription = */         "VBoxNamePlaceholder VMM Device\n",
 #if defined(IN_RING3)
     /* .pszRCMod = */               "VBoxDDRC.rc",
     /* .pszR0Mod = */               "VBoxDDR0.r0",

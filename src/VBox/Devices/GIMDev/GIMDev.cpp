@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2014-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -439,7 +440,7 @@ const PDMDEVREG g_DeviceGIMDev =
     /* .cbInstanceRC = */           0,
     /* .cMaxPciDevices = */         0,
     /* .cMaxMsixVectors = */        0,
-    /* .pszDescription = */         "VirtualBox GIM Device",
+    /* .pszDescription = */         "VBoxNamePlaceholder GIM Device",
 #if defined(IN_RING3)
     /* .pszRCMod = */               "VBoxDDRC.rc",
     /* .pszR0Mod = */               "VBoxDDR0.r0",

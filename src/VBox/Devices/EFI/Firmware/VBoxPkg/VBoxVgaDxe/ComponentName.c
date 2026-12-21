@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2009-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -70,12 +71,12 @@ GLOBAL_REMOVE_IF_UNREFERENCED EFI_COMPONENT_NAME2_PROTOCOL gVBoxVgaComponentName
 
 
 GLOBAL_REMOVE_IF_UNREFERENCED EFI_UNICODE_STRING_TABLE mVBoxVgaDriverNameTable[] = {
-  { "eng;en", L"VirtualBox SVGA Driver" },
+  { "eng;en", L"VBoxNamePlaceholder SVGA Driver" },
   { NULL , NULL }
 };
 
 GLOBAL_REMOVE_IF_UNREFERENCED EFI_UNICODE_STRING_TABLE mVBoxVgaControllerNameTable[] = {
-  { "eng;en", L"VirtualBox SVGA PCI Adapter" },
+  { "eng;en", L"VBoxNamePlaceholder SVGA PCI Adapter" },
   { NULL , NULL }
 };
 
