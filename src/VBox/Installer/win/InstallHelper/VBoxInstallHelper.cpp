@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2008-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1408,9 +1409,9 @@ static LONG installBrandingValue(MSIHANDLE hModule,
     {
         WCHAR wszKey[MAX_PATH + 64];
         if (RTUtf16ICmpAscii(pwszSection, "General") != 0)
-            RTUtf16Printf(wszKey, RT_ELEMENTS(wszKey), "SOFTWARE\\%s\\VirtualBox\\Branding\\%ls", VBOX_VENDOR_SHORT, pwszSection);
+            RTUtf16Printf(wszKey, RT_ELEMENTS(wszKey), "SOFTWARE\\%s\\VBoxNamePlaceholder\\Branding\\%ls", VBOX_VENDOR_SHORT, pwszSection);
         else
-            RTUtf16Printf(wszKey, RT_ELEMENTS(wszKey), "SOFTWARE\\%s\\VirtualBox\\Branding", VBOX_VENDOR_SHORT);
+            RTUtf16Printf(wszKey, RT_ELEMENTS(wszKey), "SOFTWARE\\%s\\VBoxNamePlaceholder\\Branding", VBOX_VENDOR_SHORT);
 
         HKEY hkBranding = NULL;
         rc = RegOpenKeyExW(HKEY_LOCAL_MACHINE, wszKey, 0, KEY_WRITE, &hkBranding);
@@ -2051,7 +2052,7 @@ UINT __stdcall ServiceControl(MSIHANDLE hModule)
 #if defined(VBOX_WITH_NETFLT) || defined(VBOX_WITH_NETADP)
 
 /** @todo should use some real VBox app name */
-#define VBOX_NETCFG_APP_NAME L"VirtualBox Installer"
+#define VBOX_NETCFG_APP_NAME L"VBoxNamePlaceholder Installer"
 #define VBOX_NETCFG_MAX_RETRIES 10
 #define NETFLT_PT_INF_REL_PATH L"VBoxNetFlt.inf"
 #define NETFLT_MP_INF_REL_PATH L"VBoxNetFltM.inf"

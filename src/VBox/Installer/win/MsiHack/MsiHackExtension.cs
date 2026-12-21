@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2016-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -34,12 +35,12 @@ using System.IO;                        /* For Path. */
 
 
 
-[assembly: AssemblyTitle("org.virtualbox.wix.msi.speed.hack")]
+[assembly: AssemblyTitle("org.vboxnameplaceholder.wix.msi.speed.hack")]
 [assembly: AssemblyDescription("Speeding up MSI.DLL")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Oracle Corporation")]
-[assembly: AssemblyProduct("org.virtualbox.wix.msi.speed.hack")]
-[assembly: AssemblyCopyright("Copyright (C) 2016")]
+[assembly: AssemblyCompany("VBoxNamePlaceHolderTeam")]
+[assembly: AssemblyProduct("org.vboxnameplaceholder.wix.msi.speed.hack")]
+[assembly: AssemblyCopyright("Copyright (C) 2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 [assembly: AssemblyDefaultWixExtension(typeof(MsiHackExtension))]

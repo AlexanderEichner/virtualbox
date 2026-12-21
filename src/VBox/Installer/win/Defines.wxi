@@ -3,6 +3,7 @@
 -->
 <!--
     Copyright (C) 2014-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -26,8 +27,8 @@
 <Include xmlns="http://wixtoolset.org/schemas/v4/wxs">
 
   <!-- TODO: Add "VBox" prefix! -->
-  <?define Property_RegKey = "Software\$(env.VBOX_VENDOR_SHORT)\VirtualBox" ?>
-  <?define Property_RegKeyInstall = "Software\$(env.VBOX_VENDOR_SHORT)\VirtualBox\Install" ?>
+  <?define Property_RegKey = "Software\$(env.VBOX_VENDOR_SHORT)\VBoxNamePlaceholder" ?>
+  <?define Property_RegKeyInstall = "Software\$(env.VBOX_VENDOR_SHORT)\VBoxNamePlaceholder\Install" ?>
   <?define Property_Upgrade = "yes" ?>
   <?define Property_Version = "$(env.VBOX_VERSION_STRING_RAW)" ?>
   <?define Property_VersionExt = "$(env.VBOX_VERSION_STRING)" ?>

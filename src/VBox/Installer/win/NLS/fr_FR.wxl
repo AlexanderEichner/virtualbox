@@ -3,6 +3,7 @@
 -->
 <!--
     Copyright (C) 2011-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -60,17 +61,17 @@
     <String Id="VB_Network" Value="Pilotes [ProductName] pour le support réseau." />
     <String Id="VB_NetLwfDriver" Value="[ProductName] driver for NDIS6 Bridged Networking." />
     <String Id="VB_NetAdp6Driver" Value="[ProductName] virtual network adapter driver for NDIS6 Host-Only Networking." />
-    <String Id="VB_Python" Value="Python support for VirtualBox." />
+    <String Id="VB_Python" Value="Python support for VBoxNamePlaceholder." />
 
     <!---->
 
-    <String Id="UsedByOtherApp" Value="Il a été détecté une application qui utilise la version de VirtualBox actuellement installée. Vous devez supprimer cette application avant de poursuivre l'installation. Voir le fichier dependency.dep dans le répertoire d'installation de VirtualBox pour plus de détails." />
+    <String Id="UsedByOtherApp" Value="Il a été détecté une application qui utilise la version de VBoxNamePlaceholder actuellement installée. Vous devez supprimer cette application avant de poursuivre l'installation. Voir le fichier dependency.dep dans le répertoire d'installation de VBoxNamePlaceholder pour plus de détails." />
     <String Id="NeedAdmin" Value="Vous ne pouvez pas (dés)installer [ProductName] sans droits d'administrateur! Ce programme d'installation terminera maintenant." />
     <String Id="NeedMSCRT" Value="[ProductName] needs the Microsoft Visual C++ 2019 Redistributable Package being installed first. Please install and restart the installation of [ProductName]." />
     <String Id="WrongOS" Value="[ProductName] nécéssite Windows 10 ou plus récent." />
     <String Id="Only64Bit" Value="[ProductName] ne marche que sur des systèmes Windows 64-bit." />
     <String Id="WrongPlatformArch" Value="This version of [ProductName] was developed for a different platform architecture and therefore cannot be installed. Please install a matching version of [ProductName]!" />
-    <String Id="NewerVersionDetected" Value="A newer version of VirtualBox is already installed. Please uninstall it first before installing older versions of VirtualBox." />
+    <String Id="NewerVersionDetected" Value="A newer version of VBoxNamePlaceholder is already installed. Please uninstall it first before installing older versions of VBoxNamePlaceholder." />
     <String Id="InvalidTargetDir" Value="Invalid installation directory specified! Please use another installation directory to install [ProductName]. Refer to the [ProductName] manual for more information." />
 
     <!---->
@@ -98,7 +99,7 @@
     <!---->
 
     <String Id="CheckSerialDlg_Header" Value="Numéro de série" />
-    <String Id="CheckSerialDlg_Body" Value="Veulliez entrer votre numéro de série dans les champs ci-dessous. Vous le trouverez sur l'autocollant à l'intérieur du boîtier du CD de VirtualBox." />
+    <String Id="CheckSerialDlg_Body" Value="Veulliez entrer votre numéro de série dans les champs ci-dessous. Vous le trouverez sur l'autocollant à l'intérieur du boîtier du CD de VBoxNamePlaceholder." />
     <String Id="CheckSerialDlg_Footer" Value="Quand vous avez fini d'entrer le numéro de série, appuyez sur le bouton Vérifier ci-dessous." />
 
     <!---->

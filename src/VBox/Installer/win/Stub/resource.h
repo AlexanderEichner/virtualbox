@@ -31,7 +31,7 @@
 # pragma once
 #endif
 
-#define IDI_VIRTUALBOX 101
+#define IDI_VBOXNAMEPLACEHOLDER 101
 
 #ifndef RT_MANIFEST
 # define RT_MANIFEST 24

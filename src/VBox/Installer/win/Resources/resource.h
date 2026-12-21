@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -31,7 +32,7 @@
 # pragma once
 #endif
 
-#define IDI_VIRTUALBOX              101
+#define IDI_VBOXNAMEPLACEHOLDER     101
 
 #define IDI_FILETYPE_VBOX           201
 #define IDI_FILETYPE_VBOX_EXTPACK   202

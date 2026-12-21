@@ -3,6 +3,7 @@
 -->
 <!--
     Copyright (C) 2006-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -97,7 +98,7 @@
         <File Id="VBoxC" Name="VBoxC.dll" Source="$(env.PATH_OUT)\bin\VBoxC.dll" KeyPath="$(var.Property_VBoxCDllAsTypelib)" />
 <?endif?>
         <!-- Include the auto-generated TypeLib block -->
-        <?include $(env.PATH_TARGET)\VirtualBox_TypeLib.wxi ?>
+        <?include $(env.PATH_TARGET)\VBoxNamePlaceholder_TypeLib.wxi ?>
 
 <?if $(env.VBOX_WITH_SDS) = "yes" ?>
         <File Id="VBoxSDS" Name="VBoxSDS.exe" Vital="yes" Source="$(env.PATH_OUT)\bin\VBoxSDS.exe" KeyPath="yes" />
@@ -107,8 +108,8 @@
                - VirtualBox.idl (module name),
                - VBoxSDS.cpp and VBoxProxyStub.cpp -->
         <ServiceInstall Id="VBoxSDSInstall" Account="LocalSystem" Type="ownProcess"
-                        Name="VBoxSDS" DisplayName="VirtualBox system service"
-                        Description="Used as a COM server for VirtualBox API."
+                        Name="VBoxSDS" DisplayName="VBoxNamePlaceholder system service"
+                        Description="Used as a COM server for VBoxNamePlaceholder API."
                         Start="demand" Interactive="no" ErrorControl="normal" Vital="yes">
             <ServiceDependency Id="RPCSS" />
         </ServiceInstall>
@@ -234,11 +235,11 @@
 
 <?if $(env.VBOX_WITH_QTGUI) = "yes" ?>
         <!-- Qt frontend -->
-        <File Id="file_VirtualBox.exe" Name="VirtualBox.exe" Source="$(env.PATH_OUT)\bin\VirtualBox.exe" />
-        <File Id="file_VirtualBoxVM.exe" Name="VirtualBoxVM.exe" Source="$(env.PATH_OUT)\bin\VirtualBoxVM.exe" />
+        <File Id="file_VBoxNamePlaceholder.exe" Name="VBoxNamePlaceholder.exe" Source="$(env.PATH_OUT)\bin\VBoxNamePlaceholder.exe" />
+        <File Id="file_VBoxNamePlaceholderVM.exe" Name="VBoxNamePlaceholderVM.exe" Source="$(env.PATH_OUT)\bin\VBoxNamePlaceholderVM.exe" />
         <File Id="file_UICommon.dll" Name="UICommon.dll" Source="$(env.PATH_OUT)\bin\UICommon.dll" />
     <?if $(env.VBOX_WITH_HARDENING) = "yes" ?>
-        <File Id="file_VirtualBoxVM.dll" Name="VirtualBoxVM.dll" Source="$(env.PATH_OUT)\bin\VirtualBoxVM.dll" />
+        <File Id="file_VBoxNamePlaceholderVM.dll" Name="VBoxNamePlaceholderVM.dll" Source="$(env.PATH_OUT)\bin\VBoxNamePlaceholderVM.dll" />
     <?endif?>
     <?if $(env.VBOX_WITH_ORACLE_QT) = "yes" ?>
         <File Id="file_Qt6Core$(var.VBOX_QT_INFIX).dll" Name="Qt6Core$(var.VBOX_QT_INFIX).dll" Source="$(env.PATH_OUT)\bin\Qt6Core$(var.VBOX_QT_INFIX).dll" />
@@ -250,46 +251,46 @@
         <!-- @todo r=bird: why file_vSql* and not file_Qt6Sql* like the 6 files above? -->
         <File Id="file_vSql$(var.VBOX_QT_INFIX).dll" Name="Qt6Sql$(var.VBOX_QT_INFIX).dll" Source="$(env.PATH_OUT)\bin\Qt6Sql$(var.VBOX_QT_INFIX).dll" />
     <?endif?>
-        <File Id="file_VirtualBox.VisualElementsManifest.xml" Name="VirtualBox.VisualElementsManifest.xml" Source="$(env.PATH_OUT)\bin\VirtualBox.VisualElementsManifest.xml" />
-        <File Id="file_VirtualBox_70px.png" Name="VirtualBox_70px.png" Source="$(env.PATH_OUT)\bin\VirtualBox_70px.png" />
-        <File Id="file_VirtualBox_150px.png" Name="VirtualBox_150px.png" Source="$(env.PATH_OUT)\bin\VirtualBox_150px.png" />
+        <File Id="file_VBoxNamePlaceholder.VisualElementsManifest.xml" Name="VBoxNamePlaceholder.VisualElementsManifest.xml" Source="$(env.PATH_OUT)\bin\VBoxNamePlaceholder.VisualElementsManifest.xml" />
+        <File Id="file_VBoxNamePlaceholder_70px.png" Name="VBoxNamePlaceholder_70px.png" Source="$(env.PATH_OUT)\bin\VBoxNamePlaceholder_70px.png" />
+        <File Id="file_VBoxNamePlaceholder_150px.png" Name="VBoxNamePlaceholder_150px.png" Source="$(env.PATH_OUT)\bin\VBoxNamePlaceholder_150px.png" />
     <!-- Register file extensions. Note: Extension IDs *must not* be changed! These specify the actual
          file extension to handle. Also, here would be the place to add more fancy DDE stuff later.
          Important: The IDs in "IconIndex" *must* be matching "Resources\resource.h"
 
          Note! Registering the file extensions must be done in the same component where the binaries of FE/Qt live.
                Otherwise the MSI validation will fail.  -->
-    <ProgId Id="progId_VirtualBox.Shell.vbox" Description="VirtualBox Machine Definition" Icon="file_VBoxRes.dll" IconIndex="-201">
-        <Extension Id="vbox" ContentType="application/x-virtualbox-vbox">
-            <Verb Id="open" Command="Open" TargetFile="file_VirtualBox.exe" Argument="&quot;%1&quot;" />
+    <ProgId Id="progId_VBoxNamePlaceholder.Shell.vbox" Description="VBoxNamePlaceholder Machine Definition" Icon="file_VBoxRes.dll" IconIndex="-201">
+        <Extension Id="vbox" ContentType="application/x-vboxnameplaceholder-vbox">
+            <Verb Id="open" Command="Open" TargetFile="file_VBoxNamePlaceholder.exe" Argument="&quot;%1&quot;" />
         </Extension>
     </ProgId>
-    <ProgId Id="progId_VirtualBox.Shell.vbox-extpack" Description="VirtualBox Extension Pack" Icon="file_VBoxRes.dll" IconIndex="-202">
-        <Extension Id="vbox-extpack" ContentType="application/x-virtualbox-vbox-extpack">
-            <Verb Id="open" Command="Open" TargetFile="file_VirtualBox.exe" Argument="&quot;%1&quot;" />
+    <ProgId Id="progId_VBoxNamePlaceholder.Shell.vbox-extpack" Description="VBoxNamePlaceholder Extension Pack" Icon="file_VBoxRes.dll" IconIndex="-202">
+        <Extension Id="vbox-extpack" ContentType="application/x-vboxnameplaceholder-vbox-extpack">
+            <Verb Id="open" Command="Open" TargetFile="file_VBoxNamePlaceholder.exe" Argument="&quot;%1&quot;" />
         </Extension>
     </ProgId>
-    <ProgId Id="progId_VirtualBox.Shell.ovf" Description="Open Virtualization Format" Icon="file_VBoxRes.dll" IconIndex="-301">
-        <Extension Id="ovf" ContentType="application/x-virtualbox-ovf">
-            <Verb Id="open" Command="Open" TargetFile="file_VirtualBox.exe" Argument="&quot;%1&quot;" />
+    <ProgId Id="progId_VBoxNamePlaceholder.Shell.ovf" Description="Open Virtualization Format" Icon="file_VBoxRes.dll" IconIndex="-301">
+        <Extension Id="ovf" ContentType="application/x-vboxnameplaceholder-ovf">
+            <Verb Id="open" Command="Open" TargetFile="file_VBoxNamePlaceholder.exe" Argument="&quot;%1&quot;" />
         </Extension>
     </ProgId>
-    <ProgId Id="progId_VirtualBox.Shell.ova" Description="Open Virtualization Format Archive" Icon="file_VBoxRes.dll" IconIndex="-302">
-        <Extension Id="ova" ContentType="application/x-virtualbox-ova">
-            <Verb Id="open" Command="Open" TargetFile="file_VirtualBox.exe" Argument="&quot;%1&quot;" />
+    <ProgId Id="progId_VBoxNamePlaceholder.Shell.ova" Description="Open Virtualization Format Archive" Icon="file_VBoxRes.dll" IconIndex="-302">
+        <Extension Id="ova" ContentType="application/x-vboxnameplaceholder-ova">
+            <Verb Id="open" Command="Open" TargetFile="file_VBoxNamePlaceholder.exe" Argument="&quot;%1&quot;" />
         </Extension>
     </ProgId>
-    <ProgId Id="progId_VirtualBox.Shell.vdi" Description="Virtual Disk Image" Icon="file_VBoxRes.dll" IconIndex="-303">
-        <Extension Id="vdi" ContentType="application/x-virtualbox-vdi" />
+    <ProgId Id="progId_VBoxNamePlaceholder.Shell.vdi" Description="Virtual Disk Image" Icon="file_VBoxRes.dll" IconIndex="-303">
+        <Extension Id="vdi" ContentType="application/x-vboxnameplaceholder-vdi" />
     </ProgId>
-    <ProgId Id="progId_VirtualBox.Shell.vmdk" Description="Virtual Machine Disk Format" Icon="file_VBoxRes.dll" IconIndex="-304">
-        <Extension Id="vmdk" ContentType="application/x-virtualbox-vmdk" />
+    <ProgId Id="progId_VBoxNamePlaceholder.Shell.vmdk" Description="Virtual Machine Disk Format" Icon="file_VBoxRes.dll" IconIndex="-304">
+        <Extension Id="vmdk" ContentType="application/x-vboxnameplaceholder-vmdk" />
     </ProgId>
-    <ProgId Id="progId_VirtualBox.Shell.vhd" Description="Virtual Hard Disk" Icon="file_VBoxRes.dll" IconIndex="-305">
-        <Extension Id="vhd" ContentType="application/x-virtualbox-vhd" />
+    <ProgId Id="progId_VBoxNamePlaceholder.Shell.vhd" Description="Virtual Hard Disk" Icon="file_VBoxRes.dll" IconIndex="-305">
+        <Extension Id="vhd" ContentType="application/x-vboxnameplaceholder-vhd" />
     </ProgId>
-    <ProgId Id="progId_VirtualBox.Shell.hdd" Description="Virtual Hard Disk" Icon="file_VBoxRes.dll" IconIndex="-306">
-        <Extension Id="hdd" ContentType="application/x-virtualbox-hdd" />
+    <ProgId Id="progId_VBoxNamePlaceholder.Shell.hdd" Description="Virtual Hard Disk" Icon="file_VBoxRes.dll" IconIndex="-306">
+        <Extension Id="hdd" ContentType="application/x-vboxnameplaceholder-hdd" />
     </ProgId>
     <!-- Debugger UI. -->
     <?if $(env.VBOX_WITH_DEBUGGER_GUI) = "yes" ?>

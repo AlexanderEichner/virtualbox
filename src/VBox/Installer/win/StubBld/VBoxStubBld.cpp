@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2009-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -147,7 +148,7 @@ int main(int argc, char* argv[])
      * Parse arguments.
      */
     const char *pszSetupStub = "VBoxStub.exe";
-    const char *pszOutput    = "VirtualBox-MultiArch.exe";
+    const char *pszOutput    = "VBoxNamePlaceholder-MultiArch.exe";
 
     printf(VBOX_PRODUCT " Stub Builder v%d.%d.%d.%d\n",
            VBOX_VERSION_MAJOR, VBOX_VERSION_MINOR, VBOX_VERSION_BUILD, VBOX_SVN_REV);

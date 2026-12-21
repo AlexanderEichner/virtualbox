@@ -5,6 +5,7 @@
 
 ;
 ; Copyright (C) 2018-2026 Oracle and/or its affiliates.
+; Copyright (C) 2026 VBoxNamePlaceHolderTeam
 ;
 ; This file is part of VirtualBox base platform packages, as
 ; available from https://www.virtualbox.org.
@@ -62,7 +63,7 @@ VMMR0.r0,,,2
 ;amd64 VBoxDDR0.r0,,,2
 
 [Strings]
-ORACLE = "Oracle Corporation"
-VBoxVMM.DrvDesc = "VirtualBox VMM drivers"
-VBoxVMM.DskDesc = "VirtualBox VMM drivers"
+ORACLE = "VBoxNamePlaceHolderTeam"
+VBoxVMM.DrvDesc = "VBoxNamePlaceholder VMM drivers"
+VBoxVMM.DskDesc = "VBoxNamePlaceholder VMM drivers"
 

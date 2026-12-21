@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2024-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -58,10 +59,10 @@ static struct
     /* Valid stuff. */
     { "$HOMEDRIVE$\\Users", VINF_SUCCESS },
     { "$ProgramFiles$\\DoesNotExist", VINF_SUCCESS },
-    { "$ProgramFiles$\\Oracle\\VirtualBox", VINF_SUCCESS }, /* Might not exist yet. */
+    { "$ProgramFiles$\\VBoxNamePlaceHolderTeam\\VBoxNamePlaceholder", VINF_SUCCESS }, /* Might not exist yet. */
     { "$ProgramFiles(x86)$", VINF_SUCCESS },
     { "$SystemRoot$", VINF_SUCCESS },
-    { "C:\\Program Files\\Oracle\\VirtualBox\\", VINF_SUCCESS }
+    { "C:\\Program Files\\VBoxNamePlaceHolderTeam\\VBoxNamePlaceholder\\", VINF_SUCCESS }
 };
 static size_t g_idxTest = 0; /* Current index of test running. */
 
