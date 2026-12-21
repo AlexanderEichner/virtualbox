@@ -1873,7 +1873,7 @@ ifeq ($(KBUILD_TARGET),darwin)
  VBoxNamePlaceholder.app_MODE = 644
  VBoxNamePlaceholder.app_SOURCES = \
  	src/platform/darwin/PkgInfo \
- 	$(VirtualBox.app_0_OUTDIR)/Info.plist \
+ 	$(VBoxNamePlaceholder.app_0_OUTDIR)/Info.plist \
  	$(VBOX_MACOSX_ICON_FILE)=>Resources/virtualbox.icns \
  	$(VBOX_BRAND_GUI_VBOX_64PX_PNG)=>Resources/virtualbox.png \
  	$(PATH_ROOT)/src/VBox/Artwork/darwin/virtualbox-vbox.icns=>Resources/virtualbox-vbox.icns \
