@@ -1,11 +1,12 @@
 #!/bin/sh
 ## @file
 #
-# VirtualBox postinstall script for FreeBSD.
+# VBoxNamePlaceholder postinstall script for FreeBSD.
 #
 
 #
 # Copyright (C) 2007-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -27,13 +28,13 @@
 #
 
 PATH_TMP="/tmp"
-PATH_INST="/usr/local/lib/virtualbox"
+PATH_INST="/usr/local/lib/vboxnameplaceholder"
 PATH_KERN_SRC="/usr/src/sys"
 FILE_VBOXDRV="$PATH_INST/vboxdrv.tar.gz"
 
 
 if [ ! -f $PATH_KERN_SRC/Makefile ]; then
-    echo "Kernel sources are not installed. Please install them and reinstall VirtualBox"
+    echo "Kernel sources are not installed. Please install them and reinstall VBoxNamePlaceholder"
     exit 1
 fi
 
