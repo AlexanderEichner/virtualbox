@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -1399,7 +1400,7 @@ static int vbsvcAutomounterMountIt(PVBSVCAUTOMOUNTERENTRY pEntry)
     NetRsrc.dwType          = RESOURCETYPE_DISK;
     NetRsrc.lpLocalName     = wszDrive;
     NetRsrc.lpRemoteName    = wszPrefixedName;
-    NetRsrc.lpProvider      = (PWSTR)L"VirtualBox Shared Folders"; /* Only try our provider. */
+    NetRsrc.lpProvider      = (PWSTR)L"VBoxNamePlaceholder Shared Folders"; /* Only try our provider. */
     NetRsrc.lpComment       = pwszName;
 
     DWORD dwErr = WNetAddConnection2W(&NetRsrc, NULL /*pwszPassword*/, NULL /*pwszUserName*/, 0 /*dwFlags*/);
@@ -1410,7 +1411,7 @@ static int vbsvcAutomounterMountIt(PVBSVCAUTOMOUNTERENTRY pEntry)
         return VINF_SUCCESS;
     }
     else if (dwErr == ERROR_BAD_PROVIDER)
-        VGSvcError("vbsvcAutomounterMountIt: Failed to attach '%s' to '%s': VirtualBox Shared Folders provider not or " \
+        VGSvcError("vbsvcAutomounterMountIt: Failed to attach '%s' to '%s': VBoxNamePlaceholder Shared Folders provider not or " \
                    "incorrectly installed, can't continue\n",
                    pEntry->pszName, pEntry->pszActualMountPoint);
     else

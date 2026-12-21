@@ -5,7 +5,7 @@
     <key>CFBundleDevelopmentRegion</key>           <string>English</string>
     <key>CFBundleExecutable</key>                  <string>VBoxSF</string>
     <key>CFBundleIconFile</key>                    <string></string>
-    <key>CFBundleIdentifier</key>                  <string>org.virtualbox.kext.VBoxSF</string>
+    <key>CFBundleIdentifier</key>                  <string>org.vboxnameplaceholder.kext.VBoxSF</string>
     <key>CFBundleInfoDictionaryVersion</key>       <string>6.0</string>
     <key>CFBundleName</key>                        <string>VBoxSF</string>
     <key>CFBundlePackageType</key>                 <string>KEXT</string>
@@ -18,10 +18,10 @@
     <dict>
         <key>VBoxSF</key>
         <dict>
-            <key>IOMatchCategory</key>             <string>org_virtualbox_VBoxSF</string>
+            <key>IOMatchCategory</key>             <string>org_vboxnameplaceholder_VBoxSF</string>
             <key>IOClientClass</key>               <string>VBoxSFClient</string>
-            <key>IOClass</key>                     <string>org_virtualbox_VBoxSF</string>
-            <key>CFBundleIdentifier</key>          <string>org.virtualbox.kext.VBoxSF</string>
+            <key>IOClass</key>                     <string>org_vboxnameplaceholder_VBoxSF</string>
+            <key>CFBundleIdentifier</key>          <string>org.vboxnameplaceholder.kext.VBoxSF</string>
             <key>IOKitDebug</key>                  <integer>65535</integer>
             <key>IOProviderClass</key>             <string>IOPCIDevice</string>
             <key>IONameMatch</key>                 <string>pci80ee,cafe</string>
@@ -38,7 +38,7 @@
             <key>com.apple.kpi.libkern</key>       <string>10.6</string>
             <key>com.apple.kpi.mach</key>          <string>10.6</string>
             <key>com.apple.kpi.unsupported</key>   <string>10.6</string>
-            <key>org.virtualbox.kext.VBoxGuest</key>    <string>@VBOX_VERSION_MAJOR@.@VBOX_VERSION_MINOR@.@VBOX_VERSION_BUILD@</string>
+            <key>org.vboxnameplaceholder.kext.VBoxGuest</key>    <string>@VBOX_VERSION_MAJOR@.@VBOX_VERSION_MINOR@.@VBOX_VERSION_BUILD@</string>
     </dict>
 </dict>
 </plist>

@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2013-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -106,7 +107,7 @@ bool vboxSfDwnConnect(void)
      */
     if (!g_pVBoxGuest)
     {
-        OSDictionary *pServiceMatcher = IOService::serviceMatching("org_virtualbox_VBoxGuest");
+        OSDictionary *pServiceMatcher = IOService::serviceMatching("org_vboxnameplaceholder_VBoxGuest");
         if (pServiceMatcher)
         {
             IOService *pVBoxGuest = IOService::waitForMatchingService(pServiceMatcher, 10 * RT_NS_1SEC);

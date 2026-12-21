@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2008-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -50,7 +51,7 @@ if test "$ostype" != "Linux" && test "$ostype" != "SunOS" ; then
 fi
 
 VBOX_BASEPKG_DIR=$1
-VBOX_INSTALLED_DIR="$VBOX_BASEPKG_DIR"/opt/VirtualBoxAdditions
+VBOX_INSTALLED_DIR="$VBOX_BASEPKG_DIR"/opt/VBoxNamePlaceholderAdditions
 VBOX_PKGFILENAME=$2
 VBOX_SVN_REV=$3
 
@@ -112,8 +113,8 @@ fi
 # Exclude directory entries to not cause conflicts (owner,group) with existing directories in the system
 find . ! -type d | $VBOX_GGREP -v -E 'prototype|makepackage.sh|vboxguest.pkginfo|postinstall.sh|preremove.sh|vboxguest.space|vboxguest.depend|vboxguest.copyright' | pkgproto >> prototype
 
-# Include opt/VirtualBoxAdditions and subdirectories as we want uninstall to clean up directory structure as well
-find . -type d | $VBOX_GGREP -E 'opt/VirtualBoxAdditions|var/svc/manifest/application/virtualbox' | pkgproto >> prototype
+# Include opt/VBoxNamePlaceholderAdditions and subdirectories as we want uninstall to clean up directory structure as well
+find . -type d | $VBOX_GGREP -E 'opt/VBoxNamePlaceholderAdditions|var/svc/manifest/application/vboxnameplaceholder' | pkgproto >> prototype
 
 # Include /etc/fs/vboxfs (as we need to create the subdirectory)
 find . -type d | $VBOX_GGREP -E 'etc/fs/vboxfs' | pkgproto >> prototype
@@ -123,12 +124,12 @@ find . -type d | $VBOX_GGREP -E 'etc/fs/vboxfs' | pkgproto >> prototype
 filelist_fixup prototype '$2 == "none"'                                                                      '$5 = "root"; $6 = "bin"'
 
 # VBoxService requires suid
-filelist_fixup prototype '$3 == "opt/VirtualBoxAdditions/VBoxService"'                                       '$4 = "4755"'
-filelist_fixup prototype '$3 == "opt/VirtualBoxAdditions/amd64/VBoxService"'                                 '$4 = "4755"'
+filelist_fixup prototype '$3 == "opt/VBoxNamePlaceholderAdditions/VBoxService"'                                       '$4 = "4755"'
+filelist_fixup prototype '$3 == "opt/VBoxNamePlaceholderAdditions/amd64/VBoxService"'                                 '$4 = "4755"'
 
 # Manifest class action scripts
-filelist_fixup prototype '$3 == "var/svc/manifest/application/virtualbox/vboxservice.xml"'                   '$2 = "manifest";$6 = "sys"'
-filelist_fixup prototype '$3 == "var/svc/manifest/application/virtualbox/vboxmslnk.xml"'                     '$2 = "manifest";$6 = "sys"'
+filelist_fixup prototype '$3 == "var/svc/manifest/application/vboxnameplaceholder/vboxservice.xml"'                   '$2 = "manifest";$6 = "sys"'
+filelist_fixup prototype '$3 == "var/svc/manifest/application/vboxnameplaceholder/vboxmslnk.xml"'                     '$2 = "manifest";$6 = "sys"'
 
 # vboxguest
 filelist_fixup prototype '$3 == "usr/kernel/drv/vboxguest"'                                                  '$6="sys"'
@@ -140,7 +141,7 @@ filelist_fixup prototype '$3 == "usr/kernel/drv/amd64/vboxms"'                  
 
 # Use 'root' as group so as to match attributes with the previous installation and prevent a conflict. Otherwise pkgadd bails out thinking
 # we're violating directory attributes of another (non existing) package
-dirlist_fixup prototype  '$3 == "var/svc/manifest/application/virtualbox"'                                   '$6 = "root"'
+dirlist_fixup prototype  '$3 == "var/svc/manifest/application/vboxnameplaceholder"'                                   '$6 = "root"'
 
 echo " --- start of prototype  ---"
 cat prototype

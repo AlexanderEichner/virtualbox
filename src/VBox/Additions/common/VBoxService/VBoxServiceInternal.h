@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -190,7 +191,7 @@ typedef enum VBSVCOPT
 
 #ifdef RT_OS_WINDOWS
 /** The friendly service name. */
-# define VBOXSERVICE_FRIENDLY_NAME  "VirtualBox Guest Additions Service"
+# define VBOXSERVICE_FRIENDLY_NAME  "VBoxNamePlaceholder Guest Additions Service"
 /** The service description (only W2K+ atm) */
 # define VBOXSERVICE_DESCRIPTION    "Manages VM runtime information, time synchronization, guest control execution and miscellaneous utilities for guest operating systems."
 /** The following constant may be defined by including NtStatus.h. */

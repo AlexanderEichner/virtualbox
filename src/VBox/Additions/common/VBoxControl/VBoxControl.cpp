@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2008-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -667,7 +668,7 @@ static int checkVBoxVideoKey(HKEY hkeyVideo)
     if (status == ERROR_SUCCESS)
     {
         /* WDDM has additional chars after "Adapter" */
-        static char s_szDeviceDescription[] = "VirtualBox Graphics Adapter";
+        static char s_szDeviceDescription[] = "VBoxNamePlaceholder Graphics Adapter";
         wszValue[sizeof(s_szDeviceDescription) - 1] = '\0';
         if (RTUtf16ICmpAscii(wszValue, s_szDeviceDescription) == 0)
             return VINF_SUCCESS;
@@ -2210,7 +2211,7 @@ int main(int argc, char **argv)
                         if (RT_FAILURE(rc))
                         {
                             rcExit = VBoxControlError("Could not contact the host system.  Make sure that you are running this\n"
-                                                      "application inside a VirtualBox guest system, and that you have sufficient\n"
+                                                      "application inside a VBoxNamePlaceholder guest system, and that you have sufficient\n"
                                                       "user permissions.\n");
                             break;
                         }

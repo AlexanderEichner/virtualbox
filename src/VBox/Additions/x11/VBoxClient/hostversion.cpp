@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2011-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -86,7 +87,7 @@ static DECLCALLBACK(int) vbclHostVerWorker(bool volatile *pfShutdown)
             char szTitle[64];
 
             /** @todo add some translation macros here */
-            RTStrPrintf(szTitle, sizeof(szTitle), "VirtualBox Guest Additions update available!");
+            RTStrPrintf(szTitle, sizeof(szTitle), "VBoxNamePlaceholder Guest Additions update available!");
 # ifndef VBOX_OSE
             RTStrPrintf(szMsg, sizeof(szMsg), "Your guest is currently running the Guest Additions version %s. "
                                               "We recommend updating to the latest version (%s) by choosing the "
@@ -119,7 +120,7 @@ static DECLCALLBACK(int) vbclHostVerWorker(bool volatile *pfShutdown)
 VBCLSERVICE const g_SvcHostVersion =
 {
     "hostversion",                   /* szName */
-    "VirtualBox host version check", /* pszDescription */
+    "VBoxNamePlaceholder host version check", /* pszDescription */
     ".vboxclient-hostversion",       /* pszPidFilePathTemplate */
     NULL,                            /* pszUsage */
     NULL,                            /* pszOptions */

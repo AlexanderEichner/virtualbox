@@ -6,6 +6,7 @@
 -->
 <!--
     Copyright (C) 2012-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -39,7 +40,7 @@
 <service_bundle type='manifest' name='SUNWvboxguest:vboxmslnk'>
 
 <service
-    name='application/virtualbox/vboxmslnk'
+    name='application/vboxnameplaceholder/vboxmslnk'
     type='service'
     version='1'>
 
@@ -83,7 +84,7 @@
 
     <template>
         <common_name>
-            <loctext xml:lang='C'>VirtualBox Mouse module link.</loctext>
+            <loctext xml:lang='C'>VBoxNamePlaceholder Mouse module link.</loctext>
         </common_name>
     </template>
 </service>

@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2008-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -81,7 +82,7 @@ uncompress_files()
 
 solaris64dir="amd64"
 solaris32dir="i386"
-vboxadditions_path="${PKG_INSTALL_ROOT}/opt/VirtualBoxAdditions"
+vboxadditions_path="${PKG_INSTALL_ROOT}/opt/VBoxNamePlaceholderAdditions"
 vboxadditions32_path=$vboxadditions_path/$solaris32dir
 vboxadditions64_path=$vboxadditions_path/$solaris64dir
 
@@ -112,7 +113,7 @@ fi
 
 if test "$currentzone" = "global"; then
     # vboxguest.sh would've been installed, we just need to call it.
-    echo "Configuring VirtualBox guest kernel module..."
+    echo "Configuring VBoxNamePlaceholder guest kernel module..."
     # stop all previous modules (vboxguest, vboxfs) and load vboxguest
     # ('vboxguest.sh start' only starts vboxguest).
     if test "$REMOTE_INST" -eq 0; then
@@ -125,7 +126,7 @@ if test "$currentzone" = "global"; then
     group=sys
     if [ -f /etc/dev/reserved_devnames ]; then
         # Solaris 11 SRU6 and later use group root (check a file which isn't
-        # tainted by VirtualBox install scripts and allow no other group)
+        # tainted by VBoxNamePlaceholder install scripts and allow no other group)
         refgroup=`LC_ALL=C /usr/bin/ls -lL /etc/dev/reserved_devnames | awk '{ print $4 }' 2>/dev/null`
         if [ $? -eq 0 -a "x$refgroup" = "xroot" ]; then
             group=root
@@ -190,7 +191,7 @@ if test ! -z "$xorgbin"; then
     retval=0
     if test -z "$vboxvideo_src"; then
         echo "*** Unknown version of the X Window System installed."
-        echo "*** Failed to install the VirtualBox X Window System drivers."
+        echo "*** Failed to install the VBoxNamePlaceholder X Window System drivers."
 
         # Exit as partially failed installation
         retval=2
@@ -199,7 +200,7 @@ if test ! -z "$xorgbin"; then
             # Xorg 1.19 and later (delivered first in st_006) already contain a driver
             # for vboxvideo so advise users to install the required package if it isn't
             # already present.
-            echo "As of X.Org Server 1.19, the VirtualBox graphics driver (vboxvideo) is part"
+            echo "As of X.Org Server 1.19, the VBoxNamePlaceholder graphics driver (vboxvideo) is part"
             echo "of Solaris.  Please install the package pkg:/x11/server/xorg/driver/xorg-video-vboxvideo"
             echo "from the package repository for the vboxvideo_drv.so graphics driver."
         fi
@@ -233,7 +234,7 @@ if test ! -z "$xorgbin"; then
         # Make sure destination path exists
         if test ! -d $vboxvideo64_dest_base; then
             echo "*** Missing destination paths for video module. Aborting."
-            echo "*** Failed to install the VirtualBox X Window System driver."
+            echo "*** Failed to install the VBoxNamePlaceholder X Window System driver."
 
             # Exit as partially failed installation
             retval=2
@@ -282,7 +283,7 @@ if test ! -z "$xorgbin"; then
                 rm -f $vboxadditions_path/$xorgconf_unfit
             fi
 
-            # Check for VirtualBox graphics card
+            # Check for VBoxNamePlaceholder graphics card
             # S10u10's prtconf doesn't support the '-d' option, so let's use -v even though it's slower.
             is_vboxgraphics=`${PKG_INSTALL_ROOT}/usr/sbin/prtconf -v | grep -i pci80ee,beef`
             if test "$?" -eq 0; then
@@ -398,7 +399,7 @@ if test "$currentzone" = "global"; then
         # take a while to complete, using disable/enable -s doesn't work either. So we restart it, and poll in
         # 1 second intervals to see if our service has been successfully imported and timeout after 'cmax' seconds.
         /usr/sbin/svcadm restart svc:system/manifest-import:default
-        /usr/bin/svcs virtualbox/vboxservice >/dev/null 2>&1 && /usr/bin/svcs virtualbox/vboxmslnk >/dev/null 2>&1
+        /usr/bin/svcs vboxnameplaceholder/vboxservice >/dev/null 2>&1 && /usr/bin/svcs vboxnameplaceholder/vboxmslnk >/dev/null 2>&1
         while test "$?" -ne 0;
         do
             sleep 1
@@ -407,12 +408,12 @@ if test "$currentzone" = "global"; then
                 success=1
                 break
             fi
-            /usr/bin/svcs virtualbox/vboxservice >/dev/null 2>&1 && /usr/bin/svcs virtualbox/vboxmslnk >/dev/null 2>&1
+            /usr/bin/svcs vboxnameplaceholder/vboxservice >/dev/null 2>&1 && /usr/bin/svcs vboxnameplaceholder/vboxmslnk >/dev/null 2>&1
         done
         if test "$success" -eq 0; then
             echo "Enabling services..."
-            /usr/sbin/svcadm enable -s virtualbox/vboxservice
-            /usr/sbin/svcadm enable -s virtualbox/vboxmslnk
+            /usr/sbin/svcadm enable -s vboxnameplaceholder/vboxservice
+            /usr/sbin/svcadm enable -s vboxnameplaceholder/vboxmslnk
         else
             echo "## Service import failed."
             echo "## See /var/svc/log/system-manifest-import:default.log for details."

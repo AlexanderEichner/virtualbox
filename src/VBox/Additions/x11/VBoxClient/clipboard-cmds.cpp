@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -622,7 +623,7 @@ static DECLCALLBACK(RTEXITCODE) vbclCmdClipboardGet(void)
                 if (State.Wl.enmProtocol == SHCLWAYLANDPROTO_WL)
                 {
                     rc = VbghWaylandPopupShow(&State.Wl.Popup, State.Wl.pSeatEntry, "VBoxClient-clipboard-get",
-                                              "org.virtualbox.VBoxClient.clipboard.get", NULL, 0, RTErrInfoInitStatic(&ErrInfo));
+                                              "org.vboxnameplaceholder.VBoxClient.clipboard.get", NULL, 0, RTErrInfoInitStatic(&ErrInfo));
                     if (RT_FAILURE(rc))
                         VBClLogError("VbghWaylandPopupShow failed: %Rrc%#RTeim\n", rc, &ErrInfo.Core);
                 }

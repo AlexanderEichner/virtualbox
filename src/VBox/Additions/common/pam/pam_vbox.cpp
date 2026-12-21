@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2008-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -841,7 +842,7 @@ DECLEXPORT(int) pam_sm_open_session(pam_handle_t *hPAM, int iFlags, int argc, co
 {
     RT_NOREF3(iFlags, argc, argv);
     pam_vbox_log(hPAM, "pam_vbox_open_session called\n");
-    RTPrintf("This session was provided by VirtualBox Guest Additions. Have a lot of fun!\n");
+    RTPrintf("This session was provided by VBoxNamePlaceholder Guest Additions. Have a lot of fun!\n");
     return PAM_SUCCESS;
 }
 

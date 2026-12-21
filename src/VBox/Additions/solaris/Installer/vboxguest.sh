@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2008-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -71,7 +72,7 @@ check_if_installed()
     if test -f "$modulepath"; then
         return 0
     fi
-    abort "VirtualBox kernel module ($MODNAME) NOT installed."
+    abort "VBoxNamePlaceholder kernel module ($MODNAME) NOT installed."
 }
 
 module_loaded()
@@ -127,34 +128,34 @@ start_module()
 {
     if test "$REMOTE_INST" -eq 1; then
         /usr/sbin/add_drv $BASEDIR_OPT -i'pci80ee,cafe' -m'* 0666 root sys' $MODNAME 2>/dev/null || \
-            abort "Failed to install VirtualBox guest kernel module into ${PKG_INSTALL_ROOT}."
-        info "VirtualBox guest kernel module installed."
+            abort "Failed to install VBoxNamePlaceholder guest kernel module into ${PKG_INSTALL_ROOT}."
+        info "VBoxNamePlaceholder guest kernel module installed."
         return
     fi
 
     /usr/sbin/add_drv -i'pci80ee,cafe' -m'* 0666 root sys' $MODNAME
     if test ! vboxguest_loaded; then
-        abort "Failed to load VirtualBox guest kernel module."
+        abort "Failed to load VBoxNamePlaceholder guest kernel module."
     elif test -c "/devices/pci@0,0/pci80ee,cafe@4:$MODNAME"; then
-        info "VirtualBox guest kernel module loaded."
+        info "VBoxNamePlaceholder guest kernel module loaded."
     else
-        info "VirtualBox guest kernel module failed to attach."
+        info "VBoxNamePlaceholder guest kernel module failed to attach."
     fi
 }
 
 stop_module()
 {
     if test "$REMOTE_INST" -eq 1; then
-        /usr/sbin/rem_drv $BASEDIR_OPT $MODNAME || abort "Failed to uninstall VirtualBox guest kernel module."
-        info "VirtualBox guest kernel module uninstalled."
+        /usr/sbin/rem_drv $BASEDIR_OPT $MODNAME || abort "Failed to uninstall VBoxNamePlaceholder guest kernel module."
+        info "VBoxNamePlaceholder guest kernel module uninstalled."
         return
     fi
 
     if vboxguest_loaded; then
-        /usr/sbin/rem_drv $MODNAME || abort "Failed to unload VirtualBox guest kernel module."
-        info "VirtualBox guest kernel module unloaded."
+        /usr/sbin/rem_drv $MODNAME || abort "Failed to unload VBoxNamePlaceholder guest kernel module."
+        info "VBoxNamePlaceholder guest kernel module unloaded."
     elif test -z "$SILENTUNLOAD"; then
-        info "VirtualBox guest kernel module not loaded."
+        info "VBoxNamePlaceholder guest kernel module not loaded."
     fi
 }
 
@@ -165,13 +166,13 @@ start_vboxfs()
     fi
 
     if vboxfs_loaded; then
-        info "VirtualBox FileSystem kernel module already loaded."
+        info "VBoxNamePlaceholder FileSystem kernel module already loaded."
     else
-        /usr/sbin/modload -p fs/$VFSMODNAME || abort "Failed to load VirtualBox FileSystem kernel module."
+        /usr/sbin/modload -p fs/$VFSMODNAME || abort "Failed to load VBoxNamePlaceholder FileSystem kernel module."
         if test ! vboxfs_loaded; then
-            info "Failed to load VirtualBox FileSystem kernel module."
+            info "Failed to load VBoxNamePlaceholder FileSystem kernel module."
         else
-            info "VirtualBox FileSystem kernel module loaded."
+            info "VBoxNamePlaceholder FileSystem kernel module loaded."
         fi
     fi
 }
@@ -185,11 +186,11 @@ stop_vboxfs()
     if vboxfs_loaded; then
         vboxfs_mod_id=`/usr/sbin/modinfo | grep $VFSMODNAME | cut -f 1 -d ' ' `
         if test -n "$vboxfs_mod_id"; then
-            /usr/sbin/modunload -i $vboxfs_mod_id || abort "Failed to unload VirtualBox FileSystem module."
-            info "VirtualBox FileSystem kernel module unloaded."
+            /usr/sbin/modunload -i $vboxfs_mod_id || abort "Failed to unload VBoxNamePlaceholder FileSystem module."
+            info "VBoxNamePlaceholder FileSystem kernel module unloaded."
         fi
     elif test -z "$SILENTUNLOAD"; then
-        info "VirtualBox FileSystem kernel module not loaded."
+        info "VBoxNamePlaceholder FileSystem kernel module not loaded."
     fi
 }
 
@@ -197,8 +198,8 @@ start_vboxms()
 {
     if test "$REMOTE_INST" -eq 1; then
         /usr/sbin/add_drv $BASEDIR_OPT -m'* 0666 root sys' $VMSMODNAME 2>/dev/null ||
-            abort "Failed to install VirtualBox pointer integration module."
-        info "VirtualBox pointer integration module installed."
+            abort "Failed to install VBoxNamePlaceholder pointer integration module."
+        info "VBoxNamePlaceholder pointer integration module installed."
         return
     fi
 
@@ -206,25 +207,25 @@ start_vboxms()
     if test ! vboxms_loaded; then
         abort "Failed to load VirtualBox pointer integration module."
     elif test -c "/devices/pseudo/$VMSMODNAME@0:$VMSMODNAME"; then
-        info "VirtualBox pointer integration module loaded."
+        info "VBoxNamePlaceholder pointer integration module loaded."
     else
-        info "VirtualBox pointer integration module failed to attach."
+        info "VBoxNamePlaceholder pointer integration module failed to attach."
     fi
 }
 
 stop_vboxms()
 {
     if test "$REMOTE_INST" -eq 1; then
-        /usr/sbin/rem_drv $BASEDIR_OPT $VMSMODNAME || abort "Failed to uninstall VirtualBox pointer integration module."
-        info "VirtualBox pointer integration module uninstalled."
+        /usr/sbin/rem_drv $BASEDIR_OPT $VMSMODNAME || abort "Failed to uninstall VBoxNamePlaceholder pointer integration module."
+        info "VBoxNamePlaceholder pointer integration module uninstalled."
         return
     fi
 
     if vboxms_loaded; then
-        /usr/sbin/rem_drv $VMSMODNAME || abort "Failed to unload VirtualBox pointer integration module."
-        info "VirtualBox pointer integration module unloaded."
+        /usr/sbin/rem_drv $VMSMODNAME || abort "Failed to unload VBoxNamePlaceholder pointer integration module."
+        info "VBoxNamePlaceholder pointer integration module unloaded."
     elif test -z "$SILENTUNLOAD"; then
-        info "VirtualBox pointer integration module not loaded."
+        info "VBoxNamePlaceholder pointer integration module not loaded."
     fi
 }
 

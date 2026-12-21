@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -73,7 +74,7 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    printf("VirtualBox timesync tool. Sync interval: %d seconds.\n", secInterval);
+    printf("VBoxNamePlaceholder timesync tool. Sync interval: %d seconds.\n", secInterval);
 
     if (fDaemonize)
         daemon(1, 0);

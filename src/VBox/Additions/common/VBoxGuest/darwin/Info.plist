@@ -4,7 +4,7 @@
 <dict>
     <key>CFBundleDevelopmentRegion</key>        <string>English</string>
     <key>CFBundleExecutable</key>               <string>VBoxGuest</string>
-    <key>CFBundleIdentifier</key>               <string>org.virtualbox.kext.VBoxGuest</string>
+    <key>CFBundleIdentifier</key>               <string>org.vboxnameplaceholder.kext.VBoxGuest</string>
     <key>CFBundleInfoDictionaryVersion</key>    <string>6.0</string>
     <key>CFBundleName</key>                     <string>VBoxGuest</string>
     <key>CFBundlePackageType</key>              <string>KEXT</string>
@@ -18,10 +18,10 @@
     <dict>
         <key>VBoxGuest</key>
         <dict>
-            <key>CFBundleIdentifier</key>       <string>org.virtualbox.kext.VBoxGuest</string>
-            <key>IOClass</key>                  <string>org_virtualbox_VBoxGuest</string>
-            <key>IOMatchCategory</key>          <string>org_virtualbox_VBoxGuest</string>
-            <key>IOUserClientClass</key>        <string>org_virtualbox_VBoxGuestClient</string>
+            <key>CFBundleIdentifier</key>       <string>org.vboxnameplaceholder.kext.VBoxGuest</string>
+            <key>IOClass</key>                  <string>org_vboxnameplaceholder_VBoxGuest</string>
+            <key>IOMatchCategory</key>          <string>org_vboxnameplaceholder_VBoxGuest</string>
+            <key>IOUserClientClass</key>        <string>org_vboxnameplaceholder_VBoxGuestClient</string>
             <key>IOKitDebug</key>               <integer>65535</integer>
             <key>IOProviderClass</key>          <string>IOPCIDevice</string>
             <key>IOPCIPrimaryMatch</key>        <string>0xcafe80ee</string>

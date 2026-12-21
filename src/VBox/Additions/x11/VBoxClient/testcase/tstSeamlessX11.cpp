@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -164,7 +165,7 @@ int main( int argc, char **argv)
     int rc = VINF_SUCCESS;
 
     RTR3InitExe(argc, &argv, 0);
-    RTPrintf("VirtualBox guest additions X11 seamless mode testcase\n");
+    RTPrintf("VBoxNamePlaceholder guest additions X11 seamless mode testcase\n");
     if (0 == XInitThreads())
     {
         RTPrintf("Failed to initialise X11 threading, exiting.\n");

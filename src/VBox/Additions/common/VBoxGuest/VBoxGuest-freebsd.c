@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -142,7 +143,7 @@ static int  vgdrvFreeBSDISR(void *pvState);
 /*********************************************************************************************************************************
 *   Global Variables                                                                                                             *
 *********************************************************************************************************************************/
-static MALLOC_DEFINE(M_VBOXGUEST, "vboxguest", "VirtualBox Guest Device Driver");
+static MALLOC_DEFINE(M_VBOXGUEST, "vboxguest", "VBoxNamePlaceholder Guest Device Driver");
 
 #ifndef D_NEEDMINOR
 # define D_NEEDMINOR 0

@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -38,7 +39,7 @@ PATH=$PATH:/bin:/sbin:/usr/sbin
 
 # Note: These variable names must *not* clash with variables in $CONFIG_DIR/$CONFIG!
 PACKAGE="VBoxGuestAdditions"
-PACKAGE_NAME="VirtualBox Guest Additions"
+PACKAGE_NAME="VBoxNamePlaceholder Guest Additions"
 UNINSTALL="uninstall.sh"
 PUBLIC_UNINSTALL_HOOK="/usr/sbin/vbox-uninstall-guest-additions"
 ROUTINES="routines.sh"
@@ -153,7 +154,7 @@ def_uninstall()
         VBoxControl guestproperty delete \
             /VirtualBox/GuestAdd/HostVerLastChecked 2>&1 > /dev/null
         cat 1>&2 << EOF
-This system appears to have a version of the VirtualBox Guest Additions
+This system appears to have a version of the VBoxNamePlaceholder Guest Additions
 already installed.  If it is part of the operating system and kept up-to-date,
 there is most likely no need to replace it.  If it is not up-to-date, you
 should get a notification when you start the system.  If you wish to replace
@@ -597,13 +598,13 @@ test -n "$REMOVE_INSTALLATION_DIR" &&
 
 cat > "${PUBLIC_UNINSTALL_HOOK}" << EOF
 #!/bin/sh
-# This executable provides a well-known way to uninstall VirtualBox Guest
+# This executable provides a well-known way to uninstall VBoxNamePlaceholder Guest
 # Additions in order to re-install them from a different source.  A common case
 # is uninstalling distribution-provide Additions to install the version provided
-# by VirtualBox.  Distributions should put the right command in here to do the
-# removal, e.g. "dnf remove VirtualBox-guest-additions".  Leaving kernel modules
+# by VBoxNamePlaceholder.  Distributions should put the right command in here to do the
+# removal, e.g. "dnf remove VBoxNamePlaceholder-guest-additions".  Leaving kernel modules
 # provided by the distribution kernel package in place is acceptable if the
-# location does not clash with the VirtualBox-provided module location (misc).
+# location does not clash with the VBoxNamePlaceholder-provided module location (misc).
 $INSTALLATION_DIR/$UNINSTALL
 EOF
 chmod 0755 "${PUBLIC_UNINSTALL_HOOK}"
@@ -617,7 +618,7 @@ if ldconfig -p | grep -q "libGL.so.1.*Linux 2.4"; then
     gl_with_abi=`ldconfig -p | grep "libGL.so.1.*Linux 2.4" | sed 's/.*=> //'`
     cat >&2 << EOF
 This system appears to be running a version of Mesa with a known problem
-which will prevent VirtualBox 3D pass-through from working.  See
+which will prevent VBoxNamePlaceholder 3D pass-through from working.  See
   https://bugs.freedesktop.org/show_bug.cgi?id=26663
 The following, run as root should fix this, though you will have to run it
 again if the system version of Mesa is updated:

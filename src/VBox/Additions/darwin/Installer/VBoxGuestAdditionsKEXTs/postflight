@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2007-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -55,20 +56,20 @@ load_service()
     sudo -u "$FORCED_USER" launchctl load -F "$ITEM_PATH/$ITEM_ID.plist"
 }
 
-unload_service "org.virtualbox.additions.vboxservice" "/Library/LaunchDaemons" "root"
+unload_service "org.vboxnameplaceholder.additions.vboxservice" "/Library/LaunchDaemons" "root"
 
 # Remove the old service for all users
 for user in $(dscl . -list /Users | grep -v -e'^_' -e'root'); do
     system_user="YES"
     test -n "$(dscl . -read /Users/$user NFSHomeDirectory | grep '/Users')" && system_user="NO"
     if [ "$system_user" = "NO" ]; then
-        unload_service "org.virtualbox.additions.vboxclient" "/Library/LaunchAgents" "$user"
+        unload_service "org.vboxnameplaceholder.additions.vboxclient" "/Library/LaunchAgents" "$user"
     fi
 done
 
 items="VBoxGuest"
 for item in $items; do
-    kext_item="org.virtualbox.kext.$item"
+    kext_item="org.vboxnameplaceholder.kext.$item"
 
     loaded="NO"
     test -n "$(kextstat | grep $kext_item)" && loaded="YES"
@@ -88,13 +89,13 @@ if [[ ${MACOS_VERS} != 11.* ]] && [[ ${MACOS_VERS} != 10.15.* ]]; then
 fi
 kextcache -update-volume / || true
 
-load_service "org.virtualbox.additions.vboxservice" "/Library/LaunchDaemons" "root"
+load_service "org.vboxnameplaceholder.additions.vboxservice" "/Library/LaunchDaemons" "root"
 # Add VBoxClient for all currently defined users
 for user in $(dscl . -list /Users | grep -v -e'^_' -e'root'); do
     system_user="YES"
     test -n "$(dscl . -read /Users/$user NFSHomeDirectory | grep '/Users')" && system_user="NO"
     if [ "$system_user" = "NO" ]; then
-        load_service "org.virtualbox.additions.vboxclient" "/Library/LaunchAgents" "$user"
+        load_service "org.vboxnameplaceholder.additions.vboxclient" "/Library/LaunchAgents" "$user"
     fi
 done
 

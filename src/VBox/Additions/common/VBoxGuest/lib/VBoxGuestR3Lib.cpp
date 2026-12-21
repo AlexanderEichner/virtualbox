@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -240,10 +241,10 @@ static int vbglR3Init(const char *pszDeviceName)
         return VERR_GENERAL_FAILURE;
     }
 
-    CFDictionaryRef ClassToMatch = IOServiceMatching("org_virtualbox_VBoxGuest");
+    CFDictionaryRef ClassToMatch = IOServiceMatching("org_vboxnameplaceholder_VBoxGuest");
     if (!ClassToMatch)
     {
-        LogRel(("IOServiceMatching(\"org_virtualbox_VBoxGuest\") failed.\n"));
+        LogRel(("IOServiceMatching(\"org_vboxnameplaceholder_VBoxGuest\") failed.\n"));
         return VERR_GENERAL_FAILURE;
     }
 

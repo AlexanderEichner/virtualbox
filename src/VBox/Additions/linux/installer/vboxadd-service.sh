@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -30,7 +31,7 @@
 # a systemd unit.
 
 # chkconfig: 345 35 65
-# description: VirtualBox Additions service
+# description: VBoxNamePlaceholder Additions service
 #
 ### BEGIN INIT INFO
 # Provides:       vboxadd-service
@@ -39,7 +40,7 @@
 # Default-Start:  2 3 4 5
 # Default-Stop:   0 1 6
 # X-Conflicts-With: systemd-timesyncd.service
-# Description:    VirtualBox Additions Service
+# Description:    VBoxNamePlaceholder Additions Service
 ### END INIT INFO
 
 PATH=$PATH:/bin:/sbin:/usr/sbin
@@ -111,29 +112,29 @@ vboxaddrunning() {
 
 start() {
     if ! test -f $PIDFILE; then
-        begin "Starting VirtualBox Guest Addition service" console;
+        begin "Starting VBoxNamePlaceholder Guest Addition service" console;
         vboxaddrunning || {
-            echo "VirtualBox Additions module not loaded!"
+            echo "VBoxNamePlaceholder Additions module not loaded!"
             exit 1
         }
         testbinary
         daemon $binary --pidfile $PIDFILE > /dev/null
         RETVAL=$?
-        succ_msg "VirtualBox Guest Addition service started"
+        succ_msg "VBoxNamePlaceholder Guest Addition service started"
     fi
     return $RETVAL
 }
 
 stop() {
     if test -f $PIDFILE; then
-        begin "Stopping VirtualBox Guest Addition service" console;
+        begin "Stopping VBoxNamePlaceholder Guest Addition service" console;
         killproc $binary
         RETVAL=$?
         if ! pidof VBoxService > /dev/null 2>&1; then
             rm -f $PIDFILE
-            succ_msg "VirtualBox Guest Addition service stopped"
+            succ_msg "VBoxNamePlaceholder Guest Addition service stopped"
         else
-            fail_msg "VirtualBox Guest Addition service failed to stop"
+            fail_msg "VBoxNamePlaceholder Guest Addition service failed to stop"
         fi
     fi
     return $RETVAL

@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2012-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -57,7 +58,7 @@
 
 #define MODULE_NAME     "file_systems/vboxsf"
 #define FS_NAME         "vboxsf"
-#define FS_PRETTY_NAME  "VirtualBox Shared Folders"
+#define FS_PRETTY_NAME  "VBoxNamePlaceholder Shared Folders"
 
 VBGLSFCLIENT g_clientHandle;
 static fs_volume_ops vboxsf_volume_ops;

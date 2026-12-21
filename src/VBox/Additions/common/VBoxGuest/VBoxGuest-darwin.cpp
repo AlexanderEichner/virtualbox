@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -133,9 +134,9 @@ RT_C_DECLS_END
  *
  * Instantiated when the module is loaded (and on PCI hotplugging?).
  */
-class org_virtualbox_VBoxGuest : public IOService
+class org_vboxnameplaceholder_VBoxGuest : public IOService
 {
-    OSDeclareDefaultStructors(org_virtualbox_VBoxGuest);
+    OSDeclareDefaultStructors(org_vboxnameplaceholder_VBoxGuest);
 
 private:
     RT_GCC_NO_WARN_DEPRECATED_BEGIN
@@ -164,7 +165,7 @@ public:
     static void  vgdrvDarwinIrqHandler(OSObject *pTarget, void *pvRefCon, IOService *pNub, int iSrc);
 };
 
-OSDefineMetaClassAndStructors(org_virtualbox_VBoxGuest, IOService);
+OSDefineMetaClassAndStructors(org_vboxnameplaceholder_VBoxGuest, IOService);
 
 
 /**
@@ -174,17 +175,17 @@ OSDefineMetaClassAndStructors(org_virtualbox_VBoxGuest, IOService);
  *
  * Instantiated when userland does IOServiceOpen().
  */
-class org_virtualbox_VBoxGuestClient : public IOUserClient
+class org_vboxnameplaceholder_VBoxGuestClient : public IOUserClient
 {
-    OSDeclareDefaultStructors(org_virtualbox_VBoxGuestClient);
+    OSDeclareDefaultStructors(org_vboxnameplaceholder_VBoxGuestClient);
 
 private:
     /** Guard against the parent class growing and us using outdated headers. */
     uint8_t m_abSafetyPadding[256];
 
-    PVBOXGUESTSESSION           m_pSession;     /**< The session. */
-    task_t                      m_Task;         /**< The client task. */
-    org_virtualbox_VBoxGuest   *m_pProvider;    /**< The service provider. */
+    PVBOXGUESTSESSION                    m_pSession;     /**< The session. */
+    task_t                               m_Task;         /**< The client task. */
+    org_vboxnameplaceholder_VBoxGuest   *m_pProvider;    /**< The service provider. */
 
 public:
     virtual bool initWithTask(task_t OwningTask, void *pvSecurityId, UInt32 u32Type);
@@ -199,7 +200,7 @@ public:
     RTR0MEMEF_NEW_AND_DELETE_OPERATORS_IOKIT();
 };
 
-OSDefineMetaClassAndStructors(org_virtualbox_VBoxGuestClient, IOUserClient);
+OSDefineMetaClassAndStructors(org_vboxnameplaceholder_VBoxGuestClient, IOUserClient);
 
 
 
@@ -266,7 +267,7 @@ static PVBOXGUESTSESSION    g_apSessionHashTab[19];
 #define SESSION_HASH(pid)   ((pid) % RT_ELEMENTS(g_apSessionHashTab))
 /** The number of open sessions. */
 static int32_t volatile     g_cSessions = 0;
-/** Makes sure there is only one org_virtualbox_VBoxGuest instance. */
+/** Makes sure there is only one org_vboxnameplaceholder_VBoxGuest instance. */
 static bool volatile        g_fInstantiated = 0;
 /** The notifier handle for the sleep callback handler. */
 static IONotifier          *g_pSleepNotifier = NULL;
@@ -432,7 +433,7 @@ static int vgdrvDarwinOpen(dev_t Dev, int fFlags, int fDevType, struct proc *pPr
         return EIO;
 
     /*
-     * Find the session created by org_virtualbox_VBoxGuestClient, fail
+     * Find the session created by org_vboxnameplaceholder_VBoxGuestClient, fail
      * if no such session, and mark it as opened. We set the uid & gid
      * here too, since that is more straight forward at this point.
      */
@@ -505,9 +506,9 @@ static int vgdrvDarwinClose(dev_t Dev, int fFlags, int fDevType, struct proc *pP
     Assert(proc_pid(pProcess) == (int)RTProcSelf());
 
     /*
-     * Hand the session closing to org_virtualbox_VBoxGuestClient.
+     * Hand the session closing to org_vboxnameplaceholder_VBoxGuestClient.
      */
-    org_virtualbox_VBoxGuestClient::sessionClose(RTProcSelf());
+    org_vboxnameplaceholder_VBoxGuestClient::sessionClose(RTProcSelf());
     return 0;
 }
 
@@ -823,7 +824,7 @@ static int vgdrvDarwinErr2DarwinErr(int rc)
 
 /*
  *
- * org_virtualbox_VBoxGuest
+ * org_vboxnameplaceholder_VBoxGuest
  *
  * - IOService diff resync -
  * - IOService diff resync -
@@ -835,7 +836,7 @@ static int vgdrvDarwinErr2DarwinErr(int rc)
 /**
  * Initialize the object.
  */
-bool org_virtualbox_VBoxGuest::init(OSDictionary *pDictionary)
+bool org_vboxnameplaceholder_VBoxGuest::init(OSDictionary *pDictionary)
 {
     LogFlow(("IOService::init([%p], %p)\n", this, pDictionary));
     if (IOService::init(pDictionary))
@@ -850,7 +851,7 @@ bool org_virtualbox_VBoxGuest::init(OSDictionary *pDictionary)
 /**
  * Free the object.
  */
-void org_virtualbox_VBoxGuest::free(void)
+void org_vboxnameplaceholder_VBoxGuest::free(void)
 {
     RTLogBackdoorPrintf("IOService::free([%p])\n", this); /* might go sideways if we use LogFlow() here. weird. */
     IOService::free();
@@ -861,7 +862,7 @@ void org_virtualbox_VBoxGuest::free(void)
  * Check if it's ok to start this service.
  * It's always ok by us, so it's up to IOService to decide really.
  */
-IOService *org_virtualbox_VBoxGuest::probe(IOService *pProvider, SInt32 *pi32Score)
+IOService *org_vboxnameplaceholder_VBoxGuest::probe(IOService *pProvider, SInt32 *pi32Score)
 {
     LogFlow(("IOService::probe([%p])\n", this));
     IOService *pRet = IOService::probe(pProvider, pi32Score);
@@ -873,7 +874,7 @@ IOService *org_virtualbox_VBoxGuest::probe(IOService *pProvider, SInt32 *pi32Sco
 /**
  * Start this service.
  */
-bool org_virtualbox_VBoxGuest::start(IOService *pProvider)
+bool org_vboxnameplaceholder_VBoxGuest::start(IOService *pProvider)
 {
     LogFlow(("IOService::start([%p])\n", this));
 
@@ -1000,10 +1001,10 @@ bool org_virtualbox_VBoxGuest::start(IOService *pProvider)
 /**
  * Stop this service.
  */
-void org_virtualbox_VBoxGuest::stop(IOService *pProvider)
+void org_vboxnameplaceholder_VBoxGuest::stop(IOService *pProvider)
 {
 #ifdef LOG_ENABLED
-    RTLogBackdoorPrintf("org_virtualbox_VBoxGuest::stop([%p], %p)\n", this, pProvider); /* Being cautious here, no Log(). */
+    RTLogBackdoorPrintf("org_vboxnameplaceholder_VBoxGuest::stop([%p], %p)\n", this, pProvider); /* Being cautious here, no Log(). */
 #endif
     AssertReturnVoid(ASMAtomicReadBool(&g_fInstantiated));
 
@@ -1025,7 +1026,7 @@ void org_virtualbox_VBoxGuest::stop(IOService *pProvider)
     ASMAtomicWriteBool(&g_fInstantiated, false);
 
     printf("VBoxGuest: IOService stopped\n");
-    RTLogBackdoorPrintf("org_virtualbox_VBoxGuest::stop: returning\n"); /* Being cautious here, no Log(). */
+    RTLogBackdoorPrintf("org_vboxnameplaceholder_VBoxGuest::stop: returning\n"); /* Being cautious here, no Log(). */
 }
 
 
@@ -1035,10 +1036,10 @@ void org_virtualbox_VBoxGuest::stop(IOService *pProvider)
  * @return  true if we're ok with shutting down now, false if we're not.
  * @param   fOptions        Flags.
  */
-bool org_virtualbox_VBoxGuest::terminate(IOOptionBits fOptions)
+bool org_vboxnameplaceholder_VBoxGuest::terminate(IOOptionBits fOptions)
 {
 #ifdef LOG_ENABLED
-    RTLogBackdoorPrintf("org_virtualbox_VBoxGuest::terminate: reference_count=%d g_cSessions=%d (fOptions=%#x)\n",
+    RTLogBackdoorPrintf("org_vboxnameplaceholder_VBoxGuest::terminate: reference_count=%d g_cSessions=%d (fOptions=%#x)\n",
                         KMOD_INFO_NAME.reference_count, ASMAtomicUoReadS32(&g_cSessions), fOptions); /* Being cautious here, no Log(). */
 #endif
 
@@ -1050,7 +1051,7 @@ bool org_virtualbox_VBoxGuest::terminate(IOOptionBits fOptions)
         fRc = IOService::terminate(fOptions);
 
 #ifdef LOG_ENABLED
-    RTLogBackdoorPrintf("org_virtualbox_SupDrv::terminate: returns %d\n", fRc); /* Being cautious here, no Log(). */
+    RTLogBackdoorPrintf("org_vboxnameplaceholder_SupDrv::terminate: returns %d\n", fRc); /* Being cautious here, no Log(). */
 #endif
     return fRc;
 }
@@ -1059,7 +1060,7 @@ bool org_virtualbox_VBoxGuest::terminate(IOOptionBits fOptions)
 /**
  * Implementes a IOInterruptHandler, called by provider when an interrupt occurs.
  */
-/*static*/ void org_virtualbox_VBoxGuest::vgdrvDarwinIrqHandler(OSObject *pTarget, void *pvRefCon, IOService *pNub, int iSrc)
+/*static*/ void org_vboxnameplaceholder_VBoxGuest::vgdrvDarwinIrqHandler(OSObject *pTarget, void *pvRefCon, IOService *pNub, int iSrc)
 {
 #ifdef LOG_ENABLED
     RTLogBackdoorPrintf("vgdrvDarwinIrqHandler: %p %p %p %d\n", pTarget, pvRefCon, pNub, iSrc);
@@ -1082,7 +1083,7 @@ bool org_virtualbox_VBoxGuest::terminate(IOOptionBits fOptions)
  *
  * @returns success indicator.  Failures are fully logged.
  */
-bool org_virtualbox_VBoxGuest::setupVmmDevInterrupts(IOService *pProvider)
+bool org_vboxnameplaceholder_VBoxGuest::setupVmmDevInterrupts(IOService *pProvider)
 {
     AssertReturn(pProvider, false);
 
@@ -1113,7 +1114,7 @@ bool org_virtualbox_VBoxGuest::setupVmmDevInterrupts(IOService *pProvider)
 /**
  * Counterpart to setupVmmDevInterrupts().
  */
-bool org_virtualbox_VBoxGuest::disableVmmDevInterrupts(void)
+bool org_vboxnameplaceholder_VBoxGuest::disableVmmDevInterrupts(void)
 {
     if (m_pInterruptProvider)
     {
@@ -1138,7 +1139,7 @@ bool org_virtualbox_VBoxGuest::disableVmmDevInterrupts(void)
  * @param   pIOPCIDevice    The PCI device we think might be the VMM device.
  */
 RT_GCC_NO_WARN_DEPRECATED_BEGIN
-bool org_virtualbox_VBoxGuest::isVmmDev(IOPCIDevice *pIOPCIDevice)
+bool org_vboxnameplaceholder_VBoxGuest::isVmmDev(IOPCIDevice *pIOPCIDevice)
 RT_GCC_NO_WARN_DEPRECATED_END
 {
     if (pIOPCIDevice)
@@ -1158,7 +1159,7 @@ RT_GCC_NO_WARN_DEPRECATED_END
 
 /*
  *
- * org_virtualbox_VBoxGuestClient
+ * org_vboxnameplaceholder_VBoxGuestClient
  *
  */
 
@@ -1166,9 +1167,9 @@ RT_GCC_NO_WARN_DEPRECATED_END
 /**
  * Initializer called when the client opens the service.
  */
-bool org_virtualbox_VBoxGuestClient::initWithTask(task_t OwningTask, void *pvSecurityId, UInt32 u32Type)
+bool org_vboxnameplaceholder_VBoxGuestClient::initWithTask(task_t OwningTask, void *pvSecurityId, UInt32 u32Type)
 {
-    LogFlow(("org_virtualbox_VBoxGuestClient::initWithTask([%p], %#x, %p, %#x) (cur pid=%d proc=%p)\n",
+    LogFlow(("org_vboxnameplaceholder_VBoxGuestClient::initWithTask([%p], %#x, %p, %#x) (cur pid=%d proc=%p)\n",
              this, OwningTask, pvSecurityId, u32Type, RTProcSelf(), RTR0ProcHandleSelf()));
     AssertMsg((RTR0PROCESS)OwningTask == RTR0ProcHandleSelf(), ("%p %p\n", OwningTask, RTR0ProcHandleSelf()));
 
@@ -1178,7 +1179,7 @@ bool org_virtualbox_VBoxGuestClient::initWithTask(task_t OwningTask, void *pvSec
     if (u32Type != VBOXGUEST_DARWIN_IOSERVICE_COOKIE)
     {
         VBOX_RETRIEVE_CUR_PROC_NAME(szProcName);
-        LogRelMax(10, ("org_virtualbox_VBoxGuestClient::initWithTask: Bad cookie %#x (%s)\n", u32Type, szProcName));
+        LogRelMax(10, ("org_vboxnameplaceholder_VBoxGuestClient::initWithTask: Bad cookie %#x (%s)\n", u32Type, szProcName));
         return false;
     }
 
@@ -1202,9 +1203,9 @@ bool org_virtualbox_VBoxGuestClient::initWithTask(task_t OwningTask, void *pvSec
 /**
  * Start the client service.
  */
-bool org_virtualbox_VBoxGuestClient::start(IOService *pProvider)
+bool org_vboxnameplaceholder_VBoxGuestClient::start(IOService *pProvider)
 {
-    LogFlow(("org_virtualbox_VBoxGuestClient::start([%p], %p) (cur pid=%d proc=%p)\n",
+    LogFlow(("org_vboxnameplaceholder_VBoxGuestClient::start([%p], %p) (cur pid=%d proc=%p)\n",
              this, pProvider, RTProcSelf(), RTR0ProcHandleSelf() ));
     AssertMsgReturn((RTR0PROCESS)m_Task == RTR0ProcHandleSelf(),
                     ("%p %p\n", m_Task, RTR0ProcHandleSelf()),
@@ -1212,7 +1213,7 @@ bool org_virtualbox_VBoxGuestClient::start(IOService *pProvider)
 
     if (IOUserClient::start(pProvider))
     {
-        m_pProvider = OSDynamicCast(org_virtualbox_VBoxGuest, pProvider);
+        m_pProvider = OSDynamicCast(org_vboxnameplaceholder_VBoxGuest, pProvider);
         if (m_pProvider)
         {
             Assert(!m_pSession);
@@ -1251,19 +1252,19 @@ bool org_virtualbox_VBoxGuestClient::start(IOService *pProvider)
                 RTSpinlockRelease(g_Spinlock);
                 if (RT_SUCCESS(rc))
                 {
-                    Log(("org_virtualbox_VBoxGuestClient::start: created session %p for pid %d\n", m_pSession, (int)RTProcSelf()));
+                    Log(("org_vboxnameplaceholder_VBoxGuestClient::start: created session %p for pid %d\n", m_pSession, (int)RTProcSelf()));
                     return true;
                 }
 
-                LogFlow(("org_virtualbox_VBoxGuestClient::start: already got a session for this process (%p)\n", pCur));
+                LogFlow(("org_vboxnameplaceholder_VBoxGuestClient::start: already got a session for this process (%p)\n", pCur));
                 VGDrvCommonCloseSession(&g_DevExt, m_pSession);  //supdrvSessionRelease(m_pSession);
             }
 
             m_pSession = NULL;
-            LogFlow(("org_virtualbox_VBoxGuestClient::start: rc=%Rrc from supdrvCreateSession\n", rc));
+            LogFlow(("org_vboxnameplaceholder_VBoxGuestClient::start: rc=%Rrc from supdrvCreateSession\n", rc));
         }
         else
-            LogFlow(("org_virtualbox_VBoxGuestClient::start: %p isn't org_virtualbox_VBoxGuest\n", pProvider));
+            LogFlow(("org_vboxnameplaceholder_VBoxGuestClient::start: %p isn't org_vboxnameplaceholder_VBoxGuest\n", pProvider));
     }
     return false;
 }
@@ -1272,7 +1273,7 @@ bool org_virtualbox_VBoxGuestClient::start(IOService *pProvider)
 /**
  * Common worker for clientClose and VBoxDrvDarwinClose.
  */
-/* static */ void org_virtualbox_VBoxGuestClient::sessionClose(RTPROCESS Process)
+/* static */ void org_vboxnameplaceholder_VBoxGuestClient::sessionClose(RTPROCESS Process)
 {
     /*
      * Find the session and remove it from the hash table.
@@ -1321,7 +1322,7 @@ bool org_virtualbox_VBoxGuestClient::start(IOService *pProvider)
     /*
      * Remove it from the client object.
      */
-    org_virtualbox_VBoxGuestClient *pThis = (org_virtualbox_VBoxGuestClient *)pSession->pvVBoxGuestClient;
+    org_vboxnameplaceholder_VBoxGuestClient *pThis = (org_vboxnameplaceholder_VBoxGuestClient *)pSession->pvVBoxGuestClient;
     pSession->pvVBoxGuestClient = NULL;
     if (pThis)
     {
@@ -1339,9 +1340,9 @@ bool org_virtualbox_VBoxGuestClient::start(IOService *pProvider)
 /**
  * Client exits normally.
  */
-IOReturn org_virtualbox_VBoxGuestClient::clientClose(void)
+IOReturn org_vboxnameplaceholder_VBoxGuestClient::clientClose(void)
 {
-    LogFlow(("org_virtualbox_VBoxGuestClient::clientClose([%p]) (cur pid=%d proc=%p)\n", this, RTProcSelf(), RTR0ProcHandleSelf()));
+    LogFlow(("org_vboxnameplaceholder_VBoxGuestClient::clientClose([%p]) (cur pid=%d proc=%p)\n", this, RTProcSelf(), RTR0ProcHandleSelf()));
     AssertMsg((RTR0PROCESS)m_Task == RTR0ProcHandleSelf(), ("%p %p\n", m_Task, RTR0ProcHandleSelf()));
 
     /*
@@ -1366,7 +1367,7 @@ IOReturn org_virtualbox_VBoxGuestClient::clientClose(void)
 /**
  * The client exits abnormally / forgets to do cleanups. (logging)
  */
-IOReturn org_virtualbox_VBoxGuestClient::clientDied(void)
+IOReturn org_vboxnameplaceholder_VBoxGuestClient::clientDied(void)
 {
     LogFlow(("IOService::clientDied([%p]) m_Task=%p R0Process=%p Process=%d\n", this, m_Task, RTR0ProcHandleSelf(), RTProcSelf()));
 
@@ -1378,7 +1379,7 @@ IOReturn org_virtualbox_VBoxGuestClient::clientDied(void)
 /**
  * Terminate the service (initiate the destruction). (logging)
  */
-bool org_virtualbox_VBoxGuestClient::terminate(IOOptionBits fOptions)
+bool org_vboxnameplaceholder_VBoxGuestClient::terminate(IOOptionBits fOptions)
 {
     LogFlow(("IOService::terminate([%p], %#x)\n", this, fOptions));
     return IOUserClient::terminate(fOptions);
@@ -1388,7 +1389,7 @@ bool org_virtualbox_VBoxGuestClient::terminate(IOOptionBits fOptions)
 /**
  * The final stage of the client service destruction. (logging)
  */
-bool org_virtualbox_VBoxGuestClient::finalize(IOOptionBits fOptions)
+bool org_vboxnameplaceholder_VBoxGuestClient::finalize(IOOptionBits fOptions)
 {
     LogFlow(("IOService::finalize([%p], %#x)\n", this, fOptions));
     return IOUserClient::finalize(fOptions);
@@ -1398,7 +1399,7 @@ bool org_virtualbox_VBoxGuestClient::finalize(IOOptionBits fOptions)
 /**
  * Stop the client service. (logging)
  */
-void org_virtualbox_VBoxGuestClient::stop(IOService *pProvider)
+void org_vboxnameplaceholder_VBoxGuestClient::stop(IOService *pProvider)
 {
     LogFlow(("IOService::stop([%p])\n", this));
     IOUserClient::stop(pProvider);

@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2018-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -44,7 +45,7 @@ BEGIN
    BEGIN
       BLOCK "040904b0"
       BEGIN
-         VALUE "FileDescription",  "VirtualBox OpenGL ICD Loader\0"
+         VALUE "FileDescription",  "VBoxNamePlaceholder OpenGL ICD Loader\0"
          VALUE "InternalName",     "VBoxICD\0"
 #ifdef VBOX_WOW64
          VALUE "OriginalFilename", "VBoxICD-x86.dll\0"

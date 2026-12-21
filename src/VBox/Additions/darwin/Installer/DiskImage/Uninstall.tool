@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2007-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -33,7 +34,7 @@ export PATH="/bin:/usr/bin:/sbin:/usr/sbin:$PATH"
 # Display a simple welcome message first.
 #
 echo ""
-echo "Welcome to the VirtualBox Guest Additions uninstall script."
+echo "Welcome to the VBoxNamePlaceholder Guest Additions uninstall script."
 echo ""
 
 # Check if user interraction is required to start uninstall process.
@@ -81,14 +82,14 @@ unload()
 
 }
 
-unload "org.virtualbox.additions.vboxservice" "/Library/LaunchDaemons" "root"
-unload "org.virtualbox.additions.vboxclient" "/Library/LaunchAgents" `whoami`
+unload "org.vboxnameplaceholder.additions.vboxservice" "/Library/LaunchDaemons" "root"
+unload "org.vboxnameplaceholder.additions.vboxclient" "/Library/LaunchAgents" `whoami`
 
 # Unload kernel extensions
 echo "Checking running kernel extensions..."
 items="VBoxGuest"
 for item in $items; do
-    kext_item="org.virtualbox.kext.$item"
+    kext_item="org.vboxnameplaceholder.kext.$item"
     loaded=`kextstat | grep $kext_item`
     if [ ! -z "$loaded" ] ; then
         echo "Unloading $item kernel extension"
@@ -98,16 +99,16 @@ done
 
 # Remove files and directories
 echo "Checking files and directories..."
-sudo -p "Please enter %u's password (removing files and directories):" rm -rf "/Library/Application Support/VirtualBox Guest Additions"
+sudo -p "Please enter %u's password (removing files and directories):" rm -rf "/Library/Application Support/VBoxNamePlaceholder Guest Additions"
 sudo -p "Please enter %u's password (removing files and directories):" rm -rf "/Library/Extensions/VBoxGuest.kext"
-sudo -p "Please enter %u's password (removing files and directories):" rm -rf "/Library/LaunchAgents/org.virtualbox.additions.vboxclient.plist"
-sudo -p "Please enter %u's password (removing files and directories):" rm -rf "/Library/LaunchDaemons/org.virtualbox.additions.vboxservice.plist"
+sudo -p "Please enter %u's password (removing files and directories):" rm -rf "/Library/LaunchAgents/org.vboxnameplaceholder.additions.vboxclient.plist"
+sudo -p "Please enter %u's password (removing files and directories):" rm -rf "/Library/LaunchDaemons/org.vboxnameplaceholder.additions.vboxservice.plist"
 
 # Cleaning up pkgutil database
 echo "Checking package database ..."
 items="kexts tools-and-services"
 for item in $items; do
-    pkg_item="org.virtualbox.pkg.additions.$item"
+    pkg_item="org.vboxnameplaceholder.pkg.additions.$item"
     installed=`pkgutil --pkgs="$pkg_item"`
     if [ ! -z "$installed" ] ; then
         sudo -p "Please enter %u's password (removing $pkg_item):" pkgutil --forget "$pkg_item"

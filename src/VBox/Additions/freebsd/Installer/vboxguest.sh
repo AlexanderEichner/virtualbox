@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2008-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -56,7 +57,7 @@ check_if_installed()
     if test "$VBOXGUESTFILE" -a -f "$VBOXGUESTFILE"; then
         return 0
     fi
-    abort "VirtualBox kernel module (vboxguest) not installed."
+    abort "VBoxNamePlaceholder kernel module (vboxguest) not installed."
 }
 
 module_loaded()

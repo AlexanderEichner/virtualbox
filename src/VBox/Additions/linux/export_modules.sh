@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -34,9 +35,9 @@ MY_DIR="${TARGET%/[!/]*}"
 
 if [ -z "${1}" ] || { [ "x${1}" = x--folder ] && [ -z "${2}" ]; }; then
     echo "Usage: $0 <filename.tar.gz>"
-    echo "  Export VirtualBox kernel modules to <filename.tar.gz>."
+    echo "  Export VBoxNamePlaceholder kernel modules to <filename.tar.gz>."
     echo "Usage: $0 --folder <folder>"
-    echo "  Copy VirtualBox kernel module source to <folder>."
+    echo "  Copy VBoxNamePlaceholder kernel module source to <folder>."
     exit 1
 fi
 

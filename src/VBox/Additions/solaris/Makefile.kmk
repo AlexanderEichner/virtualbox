@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2008-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -61,7 +62,7 @@ SOLARIS_ADDDIR_NAME_64                  := amd64
 SOLARIS_ADDDIR_NAME_32                  := i386
 
 SOLARIS_ADDINST_OUT_DIR                 := $(PATH_TARGET)/AdditionsInstaller
-SOLARIS_VBOXADDINST_SUBDIR              := /opt/VirtualBoxAdditions
+SOLARIS_VBOXADDINST_SUBDIR              := /opt/VBoxNamePlaceholderAdditions
 SOLARIS_VBOXADDINST_DIR                 := $(SOLARIS_ADDINST_OUT_DIR)$(SOLARIS_VBOXADDINST_SUBDIR)
 SOLARIS_VBOXADDINST_DIR_32              := $(SOLARIS_VBOXADDINST_DIR)/$(SOLARIS_ADDDIR_NAME_32)
 SOLARIS_VBOXADDINST_DIR_64              := $(SOLARIS_VBOXADDINST_DIR)/$(SOLARIS_ADDDIR_NAME_64)
@@ -80,7 +81,7 @@ SOLARIS_ADD_SYSLIBINST_DIR_64           := $(SOLARIS_ADDINST_OUT_DIR)/usr/lib/am
 SOLARIS_ADD_USRBIN_DIR                  := $(SOLARIS_ADDINST_OUT_DIR)/usr/bin
 SOLARIS_ADD_USRSBIN_DIR                 := $(SOLARIS_ADDINST_OUT_DIR)/usr/sbin
 SOLARIS_ADD_ETCFS_DIR                   := $(SOLARIS_ADDINST_OUT_DIR)/etc/fs/vboxfs
-SOLARIS_ADD_SERVICESINST_DIR            := $(SOLARIS_ADDINST_OUT_DIR)/var/svc/manifest/application/virtualbox
+SOLARIS_ADD_SERVICESINST_DIR            := $(SOLARIS_ADDINST_OUT_DIR)/var/svc/manifest/application/vboxnameplaceholder
 
 ifeq ($(KBUILD_TARGET_ARCH),x86)
  SOLARIS_ADDDIR_NAME_ISA                := $(SOLARIS_ADDDIR_NAME_32)
@@ -150,9 +151,9 @@ BLDDIRS          += \
 	$(SOLARIS_ADDINST_OUT_DIR) \
 	$(addprefix $(SOLARIS_ADDINST_OUT_DIR)/, \
 		opt \
-		opt/VirtualBoxAdditions \
-		opt/VirtualBoxAdditions/$(SOLARIS_ADDDIR_NAME_32) \
-		opt/VirtualBoxAdditions/$(SOLARIS_ADDDIR_NAME_64) \
+		opt/VBoxNamePlaceholderAdditions \
+		opt/VBoxNamePlaceholderAdditions/$(SOLARIS_ADDDIR_NAME_32) \
+		opt/VBoxNamePlaceholderAdditions/$(SOLARIS_ADDDIR_NAME_64) \
 		usr \
 		usr/bin \
 		usr/sbin \
@@ -165,7 +166,7 @@ BLDDIRS          += \
 		var/svc \
 		var/svc/manifest \
 		var/svc/manifest/application \
-		var/svc/manifest/application/virtualbox \
+		var/svc/manifest/application/vboxnameplaceholder \
 		)
 
 SOLARIS_ADD_STRIP_BINS = \
@@ -399,14 +400,14 @@ $(addprefix $(SOLARIS_ADD_SERVICESINST_DIR)/,$(SOLARIS_ADD_SERVICES)): \
 	$(INSTALL) -m 0644 $< $@
 
 #
-# Symlinks from /usr/bin/ to /opt/VirtualBoxAdditions
+# Symlinks from /usr/bin/ to /opt/VBoxNamePlaceholderAdditions
 #
 $(addprefix $(SOLARIS_ADD_USRBIN_DIR)/,$(SOLARIS_ADD_USRBIN_LINKS)): \
 		$(SOLARIS_ADD_USRBIN_DIR)/% : % | $$(dir $$@)
 	$(LN_SYMLINK) -f ../..$(SOLARIS_VBOXADDINST_SUBDIR)/$< $@
 
 #
-# Symlinks from /usr/sbin/ to /opt/VirtualBoxAdditions
+# Symlinks from /usr/sbin/ to /opt/VBoxNamePlaceholderAdditions
 #
 $(addprefix $(SOLARIS_ADD_USRSBIN_DIR)/,$(SOLARIS_ADD_USRSBIN_LINKS)): \
 		$(SOLARIS_ADD_USRSBIN_DIR)/% : % | $$(dir $$@)

@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -61,7 +62,7 @@
 *********************************************************************************************************************************/
 #define DEVICE_NAME               "virtnet"
 /** The module descriptions as seen in 'modinfo'. */
-#define DEVICE_DESC_DRV           "VirtualBox VirtioNet"
+#define DEVICE_DESC_DRV           "VBoxNamePlaceholder VirtioNet"
 
 /** Copied from "mac_ether.h" - why the heck is this not public?? All Solaris
  *  mac clients use it... */

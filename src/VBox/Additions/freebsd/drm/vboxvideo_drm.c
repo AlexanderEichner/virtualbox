@@ -6,6 +6,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -67,9 +68,9 @@ __FBSDID("$FreeBSD$");
 #include "dev/drm/drmP.h"
 #include "dev/drm/drm_pciids.h"
 
-#define DRIVER_AUTHOR                   "Oracle Corporation"
+#define DRIVER_AUTHOR                   "VBoxNamePlaceHolderTeam"
 #define DRIVER_NAME                     "vboxvideo"
-#define DRIVER_DESC                     "VirtualBox DRM"
+#define DRIVER_DESC                     "VBoxNamePlaceholder DRM"
 #define DRIVER_DATE                     "20090317"
 #define DRIVER_MAJOR                    1
 #define DRIVER_MINOR                    0
@@ -77,7 +78,7 @@ __FBSDID("$FreeBSD$");
 
 /** @todo Take PCI IDs from VBox/param.h; VBOX_VESA_VENDORID,
  *        VBOX_VESA_DEVICEID. */
-#define vboxvideo_PCI_IDS           { 0x80ee, 0xbeef, 0, "VirtualBox Video" }, \
+#define vboxvideo_PCI_IDS           { 0x80ee, 0xbeef, 0, "VBoxNamePlaceholder Video" }, \
                                     { 0, 0, 0, NULL }
 
 static drm_pci_id_list_t vboxvideo_pciidlist[] = {

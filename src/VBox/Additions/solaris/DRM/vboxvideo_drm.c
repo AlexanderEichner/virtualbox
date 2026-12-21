@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2009-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -56,17 +57,17 @@
 /** The module name. */
 #define DEVICE_NAME                     "vboxvideo"
 /** The module description as seen in 'modinfo'. */
-#define DEVICE_DESC_DRV                 "VirtualBox DRM"
+#define DEVICE_DESC_DRV                 "VBoxNamePlaceholder DRM"
 
 /** DRM Specific defines */
-#define DRIVER_AUTHOR                   "Oracle Corporation"
+#define DRIVER_AUTHOR                   "VBoxNamePlaceHolderTeam"
 #define DRIVER_NAME                     DEVICE_NAME
 #define DRIVER_DESC                     DEVICE_DESC_DRV
 #define DRIVER_DATE                     "20090317"
 #define DRIVER_MAJOR                    1
 #define DRIVER_MINOR                    0
 #define DRIVER_PATCHLEVEL               0
-#define vboxvideo_PCI_IDS               { 0x80ee, 0xbeef, 0, "VirtualBox Video" }, \
+#define vboxvideo_PCI_IDS               { 0x80ee, 0xbeef, 0, "VBoxNamePlaceholder Video" }, \
                                         { 0, 0, 0, NULL }
 
 

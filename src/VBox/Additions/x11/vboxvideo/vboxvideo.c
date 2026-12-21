@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  * This file is based on the X.Org VESA driver:
  *
  * Copyright (c) 2000 by Conectiva S.A. (http://www.conectiva.com)
@@ -660,7 +661,7 @@ static void
 VBOXIdentify(int flags)
 {
     RT_NOREF(flags);
-    xf86PrintChipsets(VBOX_NAME, "guest driver for VirtualBox", VBOXChipsets);
+    xf86PrintChipsets(VBOX_NAME, "guest driver for VBoxNamePlaceholder", VBOXChipsets);
 }
 
 #ifndef XF86_SCRN_INTERFACE
@@ -843,7 +844,7 @@ VBOXPreInit(ScrnInfoPtr pScrn, int flags)
         return (FALSE);
 
     xf86DrvMsg(pScrn->scrnIndex, X_INFO,
-               "VirtualBox guest additions video driver version %d.%d\n",
+               "VBoxNamePlaceholder guest additions video driver version %d.%d\n",
                VBOX_VERSION_MAJOR, VBOX_VERSION_MINOR);
 
     /* The ramdac module is needed for the hardware cursor. */
@@ -1270,7 +1271,7 @@ static Bool VBOXScreenInit(ScreenPtr pScreen, int argc, char **argv)
 
     if (vbvxCursorInit(pScreen) != TRUE)
         xf86DrvMsg(pScrn->scrnIndex, X_ERROR,
-                   "Unable to start the VirtualBox mouse pointer integration with the host system.\n");
+                   "Unable to start the VBoxNamePlaceholder mouse pointer integration with the host system.\n");
 
     return (TRUE);
 }

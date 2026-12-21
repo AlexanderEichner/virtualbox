@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -337,7 +338,7 @@ typedef struct VBOXGUESTSESSION
      * Use under the VBOXGUESTDEVEXT#SessionSpinlock lock. */
     uint32_t                    fMouseStatus;
 #ifdef RT_OS_DARWIN
-    /** Pointer to the associated org_virtualbox_VBoxGuestClient object. */
+    /** Pointer to the associated org_vboxnameplaceholder_VBoxGuestClient object. */
     void                       *pvVBoxGuestClient;
     /** Whether this session has been opened or not. */
     bool                        fOpened;

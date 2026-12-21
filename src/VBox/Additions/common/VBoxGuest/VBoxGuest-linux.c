@@ -8,6 +8,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -107,7 +108,7 @@
 
 #ifdef VBOXGUEST_WITH_INPUT_DRIVER
 /** The name of input pointing device for mouse integration. */
-# define VBOX_INPUT_DEVICE_NAME  "VirtualBox mouse integration"
+# define VBOX_INPUT_DEVICE_NAME  "VBoxNamePlaceholder mouse integration"
 #endif
 
 

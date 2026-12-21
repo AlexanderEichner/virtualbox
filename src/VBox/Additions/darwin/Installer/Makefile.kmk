@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -193,17 +194,17 @@ $(VBOX_PATH_PACK_TMP)/VBoxGuestAdditions.pkg: \
 		--distribution $(VBOX_ADD_PATH_DI_SRC)/VBoxGuestAdditions_mpkg/distribution-$(KBUILD_TARGET_ARCH).dist \
 		--package-path $(VBOX_PATH_PACK_TMP)/Packages \
 		--resources $(VBOX_PATH_PACK_TMP)/VBoxDarwinAdditions.dist.res \
-		--identifier org.VirtualBox.mpkg.GuestAdditions \
+		--identifier org.VBoxNamePlaceholder.mpkg.GuestAdditions \
 		--version $(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD) \
 		$(if-expr defined(VBOX_MACOSX_INSTALLER_SIGN) && $(intersects darwin all 1,$(VBOX_WITH_CORP_CODE_SIGNING)) == "",--sign "$(VBOX_MACOSX_INSTALLER_SIGN)",) \
 		$@
 ifdef VBOX_SIGNING_MODE
  if $(intersects darwin all 1,$(VBOX_WITH_CORP_CODE_SIGNING))
 	@# Sign the created pkg.
-	$(call VBOX_SIGN_PKG_FN,$@,org.VirtualBox.mpkg.GuestAdditions)
+	$(call VBOX_SIGN_PKG_FN,$@,org.VBoxNamePlaceholder.mpkg.GuestAdditions)
   if $(intersects darwin all 1,$(VBOX_WITH_CORP_CODE_SIGNING))
 	@# Notarize the signed pkg (includes stapling).
-	$(call VBOX_NOTARIZE_FILE_FN,$@,org.virtualbox.VBoxGuestAdditions.$(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD).$(VBOX_SVN_REV))
+	$(call VBOX_NOTARIZE_FILE_FN,$@,org.VBoxNamePlaceholder.VBoxGuestAdditions.$(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD).$(VBOX_SVN_REV))
   endif
  endif
 endif
@@ -289,7 +290,7 @@ endif
 		--root   $(VBOX_PATH_PACK_TMP)/VBoxGuestAdditionsKEXTs.pkg.root/Library/Extensions/ \
 		--component-plist $(VBOX_PATH_PACK_TMP)/VBoxGuestAdditionsKEXTs.pkg.desc/PkgBuildComponent.plist \
 		--script $(VBOX_PATH_PACK_TMP)/VBoxGuestAdditionsKEXTs.pkg.res \
-		--identifier org.virtualbox.pkg.additions.kexts \
+		--identifier org.vboxnameplaceholder.pkg.additions.kexts \
 		--version $(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD) \
 		--install-location /Library/Extensions/ \
 		--ownership preserve \
@@ -298,7 +299,7 @@ endif
 ifdef VBOX_SIGNING_MODE
  if $(intersects darwin all 1,$(VBOX_WITH_CORP_CODE_SIGNING))
 	@# Sign the created pkg.
-	$(call VBOX_SIGN_PKG_FN,$@,org.virtualbox.pkg.vboxguestadditionskexts)
+	$(call VBOX_SIGN_PKG_FN,$@,org.vboxnameplaceholder.pkg.vboxguestadditionskexts)
  endif
 endif
 	@# Cleanup
@@ -316,8 +317,8 @@ VBOX_DI_VB_GA_BINARIES = VBoxClient VBoxControl VBoxService
 $(VBOX_PATH_PACK_TMP)/Packages/$(VBOX_GA_PKG): \
 		$(foreach f, $(VBOX_DI_VB_GA_BINARIES) \
 			,$(call VBOX_DI_FN_DEP_BOTH,$(f)) ) \
-		$(VBOX_ADD_PATH_DI_SRC)/VBoxGuestAdditionsToolsAndServices/org.virtualbox.additions.vboxclient.plist \
-		$(VBOX_ADD_PATH_DI_SRC)/VBoxGuestAdditionsToolsAndServices/org.virtualbox.additions.vboxservice.plist \
+		$(VBOX_ADD_PATH_DI_SRC)/VBoxGuestAdditionsToolsAndServices/org.vboxnameplaceholder.additions.vboxclient.plist \
+		$(VBOX_ADD_PATH_DI_SRC)/VBoxGuestAdditionsToolsAndServices/org.vboxnameplaceholder.additions.vboxservice.plist \
 		$(VBOX_ADD_PATH_DI_SRC)/VBoxGuestAdditionsToolsAndServices/VBoxServiceWrapper \
 		$(VBOX_ADD_PATH_DI_SRC)/DiskImage/Uninstall.tool \
 		$(VBOX_DARWIN_INST_DEP_ON_MAKEFILE)
@@ -337,7 +338,7 @@ $(VBOX_PATH_PACK_TMP)/Packages/$(VBOX_GA_PKG): \
 
 	@# Create directory structure within a package w/ proper permittions
 	$(MKDIR) -p -m 0775 \
-	    "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions" \
+	    "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions" \
 	    "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/LaunchAgents" \
 	    "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/LaunchDaemons"
 
@@ -347,44 +348,44 @@ ifdef VBOX_WITH_COMBINED_PACKAGE
 		,$(VBOX_DI_LIPO) -create \
 			$(VBOX_PATH_DIST_32)/additions/$(binary) \
 			$(VBOX_PATH_DIST_64)/additions/$(binary) \
-			-output "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/$(binary)"$(NLTAB))
+			-output "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/$(binary)"$(NLTAB))
 	$(foreach binary, $(VBOX_DI_VB_GA_BINARIES), \
-		$(NLTAB)$(INSTALL) -m 0755 $(VBOX_PATH_DIST_32)/additions/$(binary) "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/$(binary)-x86" \
-		$(NLTAB)$(INSTALL) -m 0755 $(VBOX_PATH_DIST_64)/additions/$(binary) "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/$(binary)-amd64" )
+		$(NLTAB)$(INSTALL) -m 0755 $(VBOX_PATH_DIST_32)/additions/$(binary) "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/$(binary)-x86" \
+		$(NLTAB)$(INSTALL) -m 0755 $(VBOX_PATH_DIST_64)/additions/$(binary) "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/$(binary)-amd64" )
 else
 	$(foreach binary, $(VBOX_DI_VB_GA_BINARIES) \
-		,$(INSTALL) -m 0755 $(VBOX_PATH_DIST)/additions/$(binary)           "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/$(binary)"$(NLTAB))
+		,$(INSTALL) -m 0755 $(VBOX_PATH_DIST)/additions/$(binary)           "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/$(binary)"$(NLTAB))
 	$(foreach binary, $(VBOX_DI_VB_GA_BINARIES) \
-		,$(INSTALL) -m 0755 $(VBOX_PATH_DIST)/additions/$(binary)           "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/$(binary)-$(KBUILD_TARGET_ARCH)"$(NLTAB))
+		,$(INSTALL) -m 0755 $(VBOX_PATH_DIST)/additions/$(binary)           "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/$(binary)-$(KBUILD_TARGET_ARCH)"$(NLTAB))
 endif
         # Add Uninstall.tool
-	$(INSTALL) -m 0755 $(VBOX_ADD_PATH_DI_SRC)/DiskImage/Uninstall.tool  "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/"
+	$(INSTALL) -m 0755 $(VBOX_ADD_PATH_DI_SRC)/DiskImage/Uninstall.tool  "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/"
 ifdef VBOX_SIGNING_MODE
-	$(call VBOX_SIGN_FILE_FN,$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/Uninstall.tool,org.virtualbox.app.guestadditions.uninstaller)
+	$(call VBOX_SIGN_FILE_FN,$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/Uninstall.tool,org.vboxnameplaceholder.app.guestadditions.uninstaller)
 endif
 
 	@# Install launchd stuff
 	$(INSTALL) -m 0755 $(VBOX_ADD_PATH_DI_SRC)/VBoxGuestAdditionsToolsAndServices/VBoxServiceWrapper \
-	                                                                         "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/"
-	$(INSTALL) -m 644 $(VBOX_ADD_PATH_DI_SRC)/VBoxGuestAdditionsToolsAndServices/org.virtualbox.additions.vboxclient.plist \
+	                                                                         "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/"
+	$(INSTALL) -m 644 $(VBOX_ADD_PATH_DI_SRC)/VBoxGuestAdditionsToolsAndServices/org.vboxnameplaceholder.additions.vboxclient.plist \
 	                                                                         "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/LaunchAgents/"
-	$(INSTALL) -m 644 $(VBOX_ADD_PATH_DI_SRC)/VBoxGuestAdditionsToolsAndServices/org.virtualbox.additions.vboxservice.plist \
+	$(INSTALL) -m 644 $(VBOX_ADD_PATH_DI_SRC)/VBoxGuestAdditionsToolsAndServices/org.vboxnameplaceholder.additions.vboxservice.plist \
 	                                                                         "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/LaunchDaemons/"
 
 	@# Sign the binaries.
 ifdef VBOX_SIGNING_MODE
  ifdef VBOX_WITH_COMBINED_PACKAGE
 	$(foreach binary, $(VBOX_DI_VB_GA_BINARIES) \
-		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/$(binary),org.virtualbox.app.guestadditions.$(notdir $(binary))) )
+		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/$(binary),org.vboxnameplaceholder.app.guestadditions.$(notdir $(binary))) )
 	$(foreach binary, $(VBOX_DI_VB_GA_BINARIES) \
-		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/$(binary)-x86,org.virtualbox.app.guestadditions.$(notdir $(binary))-x86) )
+		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/$(binary)-x86,org.vboxnameplaceholder.app.guestadditions.$(notdir $(binary))-x86) )
 	$(foreach binary, $(VBOX_DI_VB_GA_BINARIES) \
-		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/$(binary)-amd64,org.virtualbox.app.guestadditions.$(notdir $(binary))-amd64) )
+		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/$(binary)-amd64,org.vboxnameplaceholder.app.guestadditions.$(notdir $(binary))-amd64) )
  else
 	$(foreach binary, $(VBOX_DI_VB_GA_BINARIES) \
-		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/$(binary),org.virtualbox.app.guestadditions.$(notdir $(binary))) )
+		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/$(binary),org.vboxnameplaceholder.app.guestadditions.$(notdir $(binary))) )
 	$(foreach binary, $(VBOX_DI_VB_GA_BINARIES) \
-		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VirtualBox Guest Additions/$(binary)-$(KBUILD_TARGET_ARCH),org.virtualbox.app.guestadditions.$(notdir $(binary))-$(KBUILD_TARGET_ARCH)) )
+		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/Application Support/VBoxNamePlaceholder Guest Additions/$(binary)-$(KBUILD_TARGET_ARCH),org.vboxnameplaceholder.app.guestadditions.$(notdir $(binary))-$(KBUILD_TARGET_ARCH)) )
  endif
 endif
 
@@ -395,7 +396,7 @@ endif
 	$(VBOX_PKGBUILD) \
 		--root   "$(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).root/Library/" \
 		--script $(VBOX_PATH_PACK_TMP)/$(VBOX_GA_PKG).res \
-		--identifier org.virtualbox.pkg.additions.tools-and-services \
+		--identifier org.vboxnameplaceholder.pkg.additions.tools-and-services \
 		--version $(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD) \
 		--install-location "/Library/" \
 		--ownership preserve \
@@ -404,7 +405,7 @@ endif
 ifdef VBOX_SIGNING_MODE
  if $(intersects darwin all 1,$(VBOX_WITH_CORP_CODE_SIGNING))
 	@# Sign the created pkg.
-	$(call VBOX_SIGN_PKG_FN,$@,org.virtualbox.pkg.vboxguestadditions)
+	$(call VBOX_SIGN_PKG_FN,$@,org.vboxnameplaceholder.pkg.vboxguestadditions)
  endif
 endif
 	@# Cleanup

@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -185,10 +186,10 @@ static DECLCALLBACK(int) vgsvcClipboardOs2Init(void)
         /*
          * Create the 'nothing-changed' format.
          */
-        g_atomNothingChanged = WinAddAtom(WinQuerySystemAtomTable(), (PCSZ)"VirtualBox Clipboard Service");
+        g_atomNothingChanged = WinAddAtom(WinQuerySystemAtomTable(), (PCSZ)"VBoxNamePlaceholder Clipboard Service");
         LONG lLastError = WinGetLastError(g_habCtrl);
         if (g_atomNothingChanged == 0)
-            g_atomNothingChanged = WinFindAtom(WinQuerySystemAtomTable(), (PCSZ)"VirtualBox Clipboard Service");
+            g_atomNothingChanged = WinFindAtom(WinQuerySystemAtomTable(), (PCSZ)"VBoxNamePlaceholder Clipboard Service");
         if (g_atomNothingChanged)
         {
             /*
@@ -956,7 +957,7 @@ static DECLCALLBACK(int) vgsvcClipboardOs2Worker(bool volatile *pfShutdown)
             {
                 g_hwndWorker = WinCreateWindow(HWND_OBJECT,                             /* hwndParent */
                                                (PCSZ)"VBoxServiceClipboardClass",       /* pszClass */
-                                               (PCSZ)"VirtualBox Clipboard Service",    /* pszName */
+                                               (PCSZ)"VBoxNamePlaceholder Clipboard Service",    /* pszName */
                                                0,                                       /* flStyle */
                                                0, 0, 0, 0,                              /* x, y, cx, cy */
                                                NULLHANDLE,                              /* hwndOwner */

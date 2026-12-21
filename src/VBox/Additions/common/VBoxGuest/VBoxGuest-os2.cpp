@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -227,7 +228,7 @@ DECLASM(int) vgdrvOS2Init(const char *pszArgs)
                         {
                             strcpy(&g_szInitText[0],
                                    "\r\n"
-                                   "VirtualBox Guest Additions Driver for OS/2 version " VBOX_VERSION_STRING "\r\n"
+                                   "VBoxNamePlaceholder Guest Additions Driver for OS/2 version " VBOX_VERSION_STRING "\r\n"
                                    "Copyright (C) 2008-" VBOX_C_YEAR " " VBOX_VENDOR "\r\n");
                             g_cchInitText = strlen(&g_szInitText[0]);
                         }

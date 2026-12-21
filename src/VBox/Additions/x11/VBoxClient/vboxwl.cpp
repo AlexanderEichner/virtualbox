@@ -7,6 +7,7 @@
 
 /*
  * Copyright (C) 2017-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -545,7 +546,7 @@ static void vbwlGtkAppStart(GtkApplication* pApp, gpointer pvUser)
 static DECLCALLBACK(int) vbwlGtkWorkerThreadProc(RTTHREAD ThreadSelf, void *pvUser)
 {
     int rc;
-    GtkApplication * const pApp = gtk_application_new("org.virtualbox.vboxwl", G_APPLICATION_FLAGS_NONE);
+    GtkApplication * const pApp = gtk_application_new("org.vboxnameplaceholder.vboxwl", G_APPLICATION_FLAGS_NONE);
     if (RT_VALID_PTR(pApp))
     {
         /* Signal parent thread that we've initialized successfully. */

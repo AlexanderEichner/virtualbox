@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2008-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -37,9 +38,9 @@
 
 CURRENT_ISA=`isainfo -k`
 if test "$CURRENT_ISA" = "amd64"; then
-    INSTALL_DIR="/opt/VirtualBoxAdditions/amd64"
+    INSTALL_DIR="/opt/VBoxNamePlaceholderAdditions/amd64"
 else
-    INSTALL_DIR="/opt/VirtualBoxAdditions"
+    INSTALL_DIR="/opt/VBoxNamePlaceholderAdditions"
 fi
 
 APP=`basename $0`

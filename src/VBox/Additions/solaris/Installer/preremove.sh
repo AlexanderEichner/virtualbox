@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2008-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -41,33 +42,33 @@ export LC_ALL
 LANG=C
 export LANG
 
-echo "Removing VirtualBox service..."
+echo "Removing VBoxNamePlaceholder service..."
 
 # stop and unregister VBoxService
 if [ "${PKG_INSTALL_ROOT:-/}" = "/" ] ; then
-    /usr/sbin/svcadm disable -s svc:/application/virtualbox/vboxservice:default
-    /usr/sbin/svcadm disable -s svc:/application/virtualbox/vboxmslnk:default
+    /usr/sbin/svcadm disable -s svc:/application/vboxnameplaceholder/vboxservice:default
+    /usr/sbin/svcadm disable -s svc:/application/vboxnameplaceholder/vboxmslnk:default
     # Don't need to delete, taken care of by the manifest action
-    #/usr/sbin/svccfg delete svc:/application/virtualbox/vboxservice:default
-    #/usr/sbin/svccfg delete svc:/application/virtualbox/vboxmslnk:default
+    #/usr/sbin/svccfg delete svc:/application/vboxnameplaceholder/vboxservice:default
+    #/usr/sbin/svccfg delete svc:/application/vboxnameplaceholder/vboxmslnk:default
     /usr/sbin/svcadm restart -s svc:/system/manifest-import:default
 
     # stop VBoxClient
     pkill -INT VBoxClient
 fi
 
-echo "Removing VirtualBox kernel modules..."
+echo "Removing VBoxNamePlaceholder kernel modules..."
 
 # vboxguest.sh would've been installed, we just need to call it.
 
-${PKG_INSTALL_ROOT}/opt/VirtualBoxAdditions/vboxguest.sh stopall silentunload
+${PKG_INSTALL_ROOT}/opt/VBoxNamePlaceholderAdditions/vboxguest.sh stopall silentunload
 
 # Figure out group to use for /etc/devlink.tab (before Solaris 11 SRU6
 # it was always using group sys)
 group=sys
 if [ -f /etc/dev/reserved_devnames ]; then
     # Solaris 11 SRU6 and later use group root (check a file which isn't
-    # tainted by VirtualBox install scripts and allow no other group)
+    # tainted by VBoxNamePlaceholder install scripts and allow no other group)
     refgroup=`LC_ALL=C /usr/bin/ls -lL /etc/dev/reserved_devnames | awk '{ print $4 }' 2>/dev/null`
     if [ $? -eq 0 -a "x$refgroup" = "xroot" ]; then
         group=root
@@ -91,7 +92,7 @@ fi
 
 # Try and restore xorg.conf!
 echo "Restoring X.Org..."
-${PKG_INSTALL_ROOT}/opt/VirtualBoxAdditions/x11restore.pl
+${PKG_INSTALL_ROOT}/opt/VBoxNamePlaceholderAdditions/x11restore.pl
 
 
 echo "Done."

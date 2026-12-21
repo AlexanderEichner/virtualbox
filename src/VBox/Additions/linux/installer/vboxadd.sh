@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -30,7 +31,7 @@
 # a systemd unit.  X-Service-Type is our own invention, also for systemd.
 
 # chkconfig: 345 10 90
-# description: VirtualBox Linux Additions kernel modules
+# description: VBoxNamePlaceholder Linux Additions kernel modules
 #
 ### BEGIN INIT INFO
 # Provides:       vboxadd
@@ -40,7 +41,7 @@
 # Default-Stop:   0 1 6
 # X-Start-Before: display-manager
 # X-Service-Type: oneshot
-# Description:    VirtualBox Linux Additions kernel modules
+# Description:    VBoxNamePlaceholder Linux Additions kernel modules
 ### END INIT INFO
 
 ## @todo This file duplicates a lot of script with vboxdrv.sh.  When making
@@ -65,7 +66,7 @@ PATH=$PATH:/bin:/sbin:/usr/sbin
 PACKAGE=VBoxGuestAdditions
 MODPROBE=/sbin/modprobe
 OLDMODULES="vboxguest vboxadd vboxsf vboxvfs vboxvideo"
-SERVICE="VirtualBox Guest Additions"
+SERVICE="VBoxNamePlaceholder Guest Additions"
 VBOXSERVICE_PIDFILE="/var/run/vboxadd-service.sh"
 ## systemd logs information about service status, otherwise do that ourselves.
 QUIET=
@@ -141,7 +142,7 @@ fail()
 dev=/dev/vboxguest
 userdev=/dev/vboxuser
 config=/var/lib/VBoxGuestAdditions/config
-user_config=/etc/virtualbox-guest-additions.conf
+user_config=/etc/vboxnameplaceholder-guest-additions.conf
 owner=vboxadd
 group=1
 
@@ -162,7 +163,7 @@ BUILDINTMP="$MODULE_SRC/build_in_tmp"
 # Path to VBoxService control script.
 VBOX_SERVICE_SCRIPT="/sbin/rcvboxadd-service"
 
-# Attempt to detect VirtualBox Guest Additions version and revision information.
+# Attempt to detect VBoxNamePlaceholder Guest Additions version and revision information.
 VBOXCONTROL="${INSTALL_DIR}/bin/VBoxControl"
 VBOX_VERSION="`"$VBOXCONTROL" --version | cut -d r -f1`"
 [ -n "$VBOX_VERSION" ] || VBOX_VERSION='unknown'
@@ -239,7 +240,7 @@ do_vboxguest_non_udev()
         fi
         test -n "$maj" || {
             rmmod vboxguest 2>/dev/null
-            fail "Cannot locate the VirtualBox device"
+            fail "Cannot locate the VBoxNamePlaceholder device"
         }
 
         mknod -m 0664 $dev c $maj $min || {
@@ -302,19 +303,19 @@ update_initramfs()
     type systemd-inhibit >/dev/null 2>&1 || return
     if type dracut >/dev/null 2>&1; then
         tmp_log=$(mktemp /tmp/XXXXXX)
-        systemd-inhibit --why="Installing VirtualBox Guest Additions" \
+        systemd-inhibit --why="Installing VBoxNamePlaceholder Guest Additions" \
             dracut -f --logfile "$tmp_log" --kver "${version}"
         msg=$(cat "$tmp_log")
         rm -f "$tmp_log"
     elif type update-initramfs >/dev/null 2>&1; then
-        systemd-inhibit --why="Installing VirtualBox Guest Additions" \
+        systemd-inhibit --why="Installing VBoxNamePlaceholder Guest Additions" \
             update-initramfs -u -k "${version}"
     fi
 
     log2file "$msg"
 }
 
-# Removes any existing VirtualBox guest kernel modules from the disk, but not
+# Removes any existing VBoxNamePlaceholder guest kernel modules from the disk, but not
 # from the kernel as they may still be in use
 cleanup_modules()
 {
@@ -476,7 +477,7 @@ sign_modules()
 
     # Sign kernel modules if kernel configuration requires it.
     if test "$(kernel_requires_module_signature $KERN_VER)" = "1"; then
-        log "Signing VirtualBox Guest Additions kernel modules"
+        log "Signing VBoxNamePlaceholder Guest Additions kernel modules"
 
         # Generate new signing key if needed.
         [ -n "$HAVE_UPDATE_SECUREBOOT_POLICY_TOOL" ] && SHIM_NOTRIGGER=y update-secureboot-policy --new-key
@@ -543,7 +544,7 @@ Restart \"rcvboxadd setup\" after system is rebooted.
     fi
 }
 
-# Build and install the VirtualBox guest kernel modules
+# Build and install the VBoxNamePlaceholder guest kernel modules
 setup_modules()
 {
     KERN_VER="$1"
@@ -760,7 +761,7 @@ module_signed()
     # Be nice with distributions which do not provide tools which we
     # use in order to verify module signature. This variable needs to
     # be explicitly set by administrator. This script will look for it
-    # in /etc/virtualbox-guest-additions.conf. Make sure that you know
+    # in /etc/vboxnameplaceholder-guest-additions.conf. Make sure that you know
     # what you do!
     if [ "$VBOX_BYPASS_MODULES_SIGNATURE_CHECK" = "1" ]; then
         echo "1"
@@ -807,12 +808,12 @@ module_signed()
     echo "1"
 }
 
-# Checks if a given kernel module matches the installed VirtualBox Guest Additions version.
+# Checks if a given kernel module matches the installed VBoxNamePlaceholder Guest Additions version.
 #
 # Input $1: Module name to check.
 #
 # Returns "1" if externally built module is available in the system and its
-# version and revision number do match to current VirtualBox installation.
+# version and revision number do match to current VBoxNamePlaceholder installation.
 # None otherwise.
 module_available()
 {
@@ -822,7 +823,7 @@ module_available()
     [ "$VBOX_VERSION" = "$(module_version "$mod")" ] || return
     [ "$VBOX_REVISION" = "$(module_revision "$mod")" ] || return
 
-    # Check if module belongs to VirtualBox installation.
+    # Check if module belongs to VBoxNamePlaceholder installation.
     #
     # We have a convention that only modules from /lib/modules/*/misc
     # belong to us. Modules from other locations are treated as
@@ -874,10 +875,10 @@ setup()
         # Check whether modules setup is already complete for currently running kernel.
         # Prevent unnecessary rebuilding in order to speed up booting process.
         if test "$(setup_complete)" = "1"; then
-            log "VirtualBox Guest Additions kernel modules $VBOX_VERSION $VBOX_REVISION are \
+            log "VBoxNamePlaceholder Guest Additions kernel modules $VBOX_VERSION $VBOX_REVISION are \
 already available for kernel $TARGET_VER and do not require to be rebuilt."
         else
-            log "Building the VirtualBox Guest Additions kernel modules.  This may take a while."
+            log "Building the VBoxNamePlaceholder Guest Additions kernel modules.  This may take a while."
             log "To build modules for other installed kernels, run"
             log "  /sbin/rcvboxadd quicksetup <version>"
             log "or"
@@ -960,7 +961,7 @@ start()
         else
             log "You must sign vboxguest, vboxsf and
 vboxvideo (if present) kernel modules before using
-VirtualBox Guest Additions. See the documentation
+VBoxNamePlaceholder Guest Additions. See the documentation
 for your Linux distribution."
         fi
     fi
@@ -1058,7 +1059,7 @@ check_running_module()
             log "module $mod is not loaded"
         else
             # If module was loaded it means that it has incorrect version.
-            log "currently loaded module $mod version ($(running_module_version "$mod")) does not match to VirtualBox Guest Additions installation version ($VBOX_VERSION $VBOX_REVISION)"
+            log "currently loaded module $mod version ($(running_module_version "$mod")) does not match to VBoxNamePlaceholder Guest Additions installation version ($VBOX_VERSION $VBOX_REVISION)"
         fi
 
         # Set "bad" rc.
@@ -1298,9 +1299,9 @@ reload()
 dmnstatus()
 {
     if running_module "vboxguest"; then
-        echo "The VirtualBox Additions are currently running."
+        echo "The VBoxNamePlaceholder Additions are currently running."
     else
-        echo "The VirtualBox Additions are not currently running."
+        echo "The VBoxNamePlaceholder Additions are not currently running."
     fi
 }
 

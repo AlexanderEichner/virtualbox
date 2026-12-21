@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2020-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -92,7 +93,7 @@ struct SHCLCONTEXT
 
 /** MIME type used for storing SHCLCONTEXT::Wl::uRevision and flag the (wayland)
  *  clipboard as our. */
-#define VBOX_CLIPBOARD_MIME_TYPE_REVISION_NO    "application/x.virtualbox.vboxclient.revno"
+#define VBOX_CLIPBOARD_MIME_TYPE_REVISION_NO    "application/x.vboxnameplaceholder.vboxclient.revno"
 
 /** Shared Clipboard context.
  *  Only one context is supported at a time for now. */

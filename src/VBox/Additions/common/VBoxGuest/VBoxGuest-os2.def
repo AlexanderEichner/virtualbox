@@ -5,6 +5,7 @@
 
 ;
 ; Copyright (C) 2007-2026 Oracle and/or its affiliates.
+; Copyright (C) 2026 VBoxNamePlaceHolderTeam
 ;
 ; This file is part of VirtualBox base platform packages, as
 ; available from https://www.virtualbox.org.
@@ -36,7 +37,7 @@
 
 
 PHYSICAL DEVICE VBoxGst
-DESCRIPTION 'VirtualBox Guest Additions Driver for OS/2.'
+DESCRIPTION 'VBoxNamePlaceholder Guest Additions Driver for OS/2.'
 CODE PRELOAD EXECUTEREAD
 DATA PRELOAD
 ; We're using wlink.exe, so this doesn't work.

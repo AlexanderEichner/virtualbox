@@ -1,4 +1,4 @@
-VirtualBox Guest Additions Driver for OS/2
+VBoxNamePlaceholder Guest Additions Driver for OS/2
 
 Prerequisites:
 - the generic VESA gradd driver is being used (gengradd)

@@ -467,7 +467,7 @@ static status_t vgdrvHaikuAttach(const pci_info *pDevice)
         uint32 phys = pDevice->u.h0.base_registers[1];
         /** @todo Check flags for mem? */
         pState->VMMDevMemSize    = pDevice->u.h0.base_register_sizes[1];
-        pState->iVMMDevMemAreaId = map_physical_memory("VirtualBox Guest MMIO", phys, pState->VMMDevMemSize,
+        pState->iVMMDevMemAreaId = map_physical_memory("VBoxNamePlaceholder Guest MMIO", phys, pState->VMMDevMemSize,
                                                        B_ANY_KERNEL_BLOCK_ADDRESS, B_KERNEL_READ_AREA | B_KERNEL_WRITE_AREA,
                                                        &pState->pMMIOBase);
         if (pState->iVMMDevMemAreaId > 0 && pState->pMMIOBase)

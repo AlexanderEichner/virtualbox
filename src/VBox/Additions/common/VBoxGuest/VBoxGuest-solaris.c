@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -72,7 +73,7 @@
 /** The module name. */
 #define DEVICE_NAME              "vboxguest"
 /** The module description as seen in 'modinfo'. */
-#define DEVICE_DESC              "VirtualBox GstDrv"
+#define DEVICE_DESC              "VBoxNamePlaceholder GstDrv"
 
 
 /*********************************************************************************************************************************

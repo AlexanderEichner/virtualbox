@@ -5,6 +5,7 @@
 
 ;
 ; Copyright (C) 2007-2026 Oracle and/or its affiliates.
+; Copyright (C) 2026 VBoxNamePlaceHolderTeam
 ;
 ; This file is part of VirtualBox base platform packages, as
 ; available from https://www.virtualbox.org.
@@ -26,7 +27,7 @@
 ;
 
 LIBRARY VBOXGREXT
-DESCRIPTION 'VirtualBox GRADD Extension (C) 2007-2026 Oracle and/or its affiliates'
+DESCRIPTION 'VBoxNamePlaceholder GRADD Extension (C) 2007-2026 Oracle and/or its affiliates'
 PROTMODE
 CODE PRELOAD
 DATA PRELOAD

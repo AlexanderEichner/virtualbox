@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2007-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -71,6 +72,10 @@ static int vbglR3WinOpenAdditionRegisterKey(PHKEY phKey)
         L"SOFTWARE\\" RT_LSTR(VBOX_VENDOR_SHORT) L"\\VirtualBox Guest Additions",
 #ifdef RT_ARCH_AMD64
         L"SOFTWARE\\Wow6432Node\\" RT_LSTR(VBOX_VENDOR_SHORT) L"\\VirtualBox Guest Additions",
+#endif
+        L"SOFTWARE\\Oracle\\VirtualBox Guest Additions",
+#ifdef RT_ARCH_AMD64
+        L"SOFTWARE\\Wow6432Node\\Oracle\\VirtualBox Guest Additions",
 #endif
         L"SOFTWARE\\Sun\\VirtualBox Guest Additions",
 #ifdef RT_ARCH_AMD64

@@ -6,6 +6,7 @@
 -->
 <!--
     Copyright (C) 2008-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -39,7 +40,7 @@
 <service_bundle type='manifest' name='SUNWvboxguest:vboxservice'>
 
 <service
-    name='application/virtualbox/vboxservice'
+    name='application/vboxnameplaceholder/vboxservice'
     type='service'
     version='1'>
 
@@ -79,7 +80,7 @@
 
     <template>
         <common_name>
-            <loctext xml:lang='C'>VirtualBox Service.</loctext>
+            <loctext xml:lang='C'>VBoxNamePlaceholder Service.</loctext>
         </common_name>
     </template>
 </service>

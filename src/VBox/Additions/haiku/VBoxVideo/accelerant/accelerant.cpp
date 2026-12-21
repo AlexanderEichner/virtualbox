@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2012-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -268,7 +269,7 @@ status_t vboxvideo_get_accelerant_device_info(accelerant_device_info *adi)
     TRACE("%s\n", __FUNCTION__);
     adi->version = B_ACCELERANT_VERSION;
     strcpy(adi->name, "Virtual display");
-    strcpy(adi->chipset, "VirtualBox Graphics Adapter");
+    strcpy(adi->chipset, "VBoxNamePlaceholder Graphics Adapter");
     strcpy(adi->serial_no, "9001");
     return B_OK;
 }

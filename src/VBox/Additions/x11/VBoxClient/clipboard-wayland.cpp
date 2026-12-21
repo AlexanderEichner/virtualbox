@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2017-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 VBoxNamePlaceHolderTeam
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -96,7 +97,7 @@ static DECLCALLBACK(int) vbclWaylandClipboardRunloopHandleWakeup(RTPIPE hPipe, b
             {
                 RTERRINFOSTATIC ErrInfo;
                 rc = VbghWaylandClipboardMakeDataOffering(&pCtx->Wl, "VBoxClient-clipboard-host-offer",
-                                                          "org.virtualbox.VBoxClient.clipboard.host.offer",
+                                                          "org.vboxnameplaceholder.VBoxClient.clipboard.host.offer",
                                                           RTErrInfoInitStatic(&ErrInfo));
                 if (RT_FAILURE(rc))
                     VBClLogError("VbghWaylandClipboardMakeDataOffering failed: %Rrc%#RTeim\n", rc, &ErrInfo.Core);

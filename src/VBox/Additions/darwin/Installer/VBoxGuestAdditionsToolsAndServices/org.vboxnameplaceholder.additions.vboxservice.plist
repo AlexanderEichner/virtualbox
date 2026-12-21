@@ -5,13 +5,11 @@
     <key>Disabled</key>  <false/>
     <key>RunAtLoad</key> <true/>
     <key>KeepAlive</key> <true/>
-    <key>Label</key>     <string>org.virtualbox.additions.vboxclient</string>
+    <key>Label</key>     <string>org.vboxnameplaceholder.additions.vboxservice</string>
 
     <key>ProgramArguments</key>
         <array>
-            <string>/Library/Application Support/VirtualBox Guest Additions/VBoxClient</string>
-            <string>-f</string>
+            <string>/Library/Application Support/VBoxNamePlaceholder Guest Additions/VBoxServiceWrapper</string>
         </array>
 </dict>
 </plist>
-
