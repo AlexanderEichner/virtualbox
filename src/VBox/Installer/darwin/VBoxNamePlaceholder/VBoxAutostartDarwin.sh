@@ -2,6 +2,7 @@
 
 #
 # Copyright (C) 2012-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -46,11 +47,11 @@ function vboxStartStopAllUserVms()
         case "${1}" in
             start)
                 # Start the daemon
-                su "${user}" -c "/Applications/VirtualBox.app/Contents/MacOS/VBoxAutostart --quiet --start --background --config ${CONFIG}"
+                su "${user}" -c "/Applications/VBoxNamePlaceholder.app/Contents/MacOS/VBoxAutostart --quiet --start --background --config ${CONFIG}"
                 ;;
             stop)
                 # Stop the daemon
-                su "${user}" -c "/Applications/VirtualBox.app/Contents/MacOS/VBoxAutostart --quiet --stop --config ${CONFIG}"
+                su "${user}" -c "/Applications/VBoxNamePlaceholder.app/Contents/MacOS/VBoxAutostart --quiet --stop --config ${CONFIG}"
                 ;;
                *)
                 echo "Usage: start|stop"

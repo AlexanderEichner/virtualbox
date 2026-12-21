@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2007-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -29,17 +30,17 @@
 #
 # Make sure the old startup items are gone.
 #
-if [ -d /Library/StartupItems/VirtualBox/ ]; then
-    rm -vf  "/Library/StartupItems/VirtualBox/StartupParameters.plist"
-    rm -vf  "/Library/StartupItems/VirtualBox/VirtualBox"
-    rm -vf  "/Library/StartupItems/VirtualBox/Resources/English.lproj/Localizable.strings"
-    test -d "/Library/StartupItems/VirtualBox/Resources/English.lproj/" && rmdir "/Library/StartupItems/VirtualBox/Resources/English.lproj/"
-    test -d "/Library/StartupItems/VirtualBox/Resources/"               && rmdir "/Library/StartupItems/VirtualBox/Resources/"
-    test -d "/Library/StartupItems/VirtualBox/"                         && rmdir "/Library/StartupItems/VirtualBox/"
+if [ -d /Library/StartupItems/VBoxNamePlaceholder/ ]; then
+    rm -vf  "/Library/StartupItems/VBoxNamePlaceholder/StartupParameters.plist"
+    rm -vf  "/Library/StartupItems/VBoxNamePlaceholder/VBoxNamePlaceholder"
+    rm -vf  "/Library/StartupItems/VBoxNamePlaceholder/Resources/English.lproj/Localizable.strings"
+    test -d "/Library/StartupItems/VBoxNamePlaceholder/Resources/English.lproj/" && rmdir "/Library/StartupItems/VBoxNamePlaceholder/Resources/English.lproj/"
+    test -d "/Library/StartupItems/VBoxNamePlaceholder/Resources/"               && rmdir "/Library/StartupItems/VBoxNamePlaceholder/Resources/"
+    test -d "/Library/StartupItems/VBoxNamePlaceholder/"                         && rmdir "/Library/StartupItems/VBoxNamePlaceholder/"
 fi
 
 #
-# Make sure old kernel extensions are gone (moved to "/Library/Application Support/VirtualBox/" with 4.3).
+# Make sure old kernel extensions are gone (moved to "/Library/Application Support/VBoxNamePlaceholder/" with 4.3).
 #
 rm -Rfv \
     "/Library/Extensions/VBoxDrv.kext/" \
@@ -63,27 +64,27 @@ if [ ! -e "/Library/LaunchDaemons/" ]; then
     chown root:wheel "/Library/LaunchDaemons"
     set +e
 fi
-rm -vf "/Library/LaunchDaemons/org.virtualbox.startup.plist"
+rm -vf "/Library/LaunchDaemons/org.vboxnameplaceholder.startup.plist"
 set -e
-ln -s  "../Application Support/VirtualBox/LaunchDaemons/org.virtualbox.startup.plist" \
-       "/Library/LaunchDaemons/org.virtualbox.startup.plist"
+ln -s  "../Application Support/VBoxNamePlaceholder/LaunchDaemons/org.vboxnameplaceholder.startup.plist" \
+       "/Library/LaunchDaemons/org.vboxnameplaceholder.startup.plist"
 set +e
 
 #
 # Unload any old extension that might be loaded already (ignore failures).
 #
 sync
-if kextstat -lb org.virtualbox.kext.VBoxNetAdp 2>&1 | grep -q org.virtualbox.kext.VBoxNetAdp; then
-    kextunload -m org.virtualbox.kext.VBoxNetAdp
+if kextstat -lb org.vboxnameplaceholder.kext.VBoxNetAdp 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxNetAdp; then
+    kextunload -m org.vboxnameplaceholder.kext.VBoxNetAdp
 fi
-if kextstat -lb org.virtualbox.kext.VBoxNetFlt 2>&1 | grep -q org.virtualbox.kext.VBoxNetFlt; then
-    kextunload -m org.virtualbox.kext.VBoxNetFlt
+if kextstat -lb org.vboxnameplaceholder.kext.VBoxNetFlt 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxNetFlt; then
+    kextunload -m org.vboxnameplaceholder.kext.VBoxNetFlt
 fi
-if kextstat -lb org.virtualbox.kext.VBoxUSB 2>&1 | grep -q org.virtualbox.kext.VBoxUSB; then
-    kextunload -m org.virtualbox.kext.VBoxUSB
+if kextstat -lb org.vboxnameplaceholder.kext.VBoxUSB 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxUSB; then
+    kextunload -m org.vboxnameplaceholder.kext.VBoxUSB
 fi
-if kextstat -lb org.virtualbox.kext.VBoxDrv 2>&1 | grep -q org.virtualbox.kext.VBoxDrv; then
-    kextunload -m org.virtualbox.kext.VBoxDrv
+if kextstat -lb org.vboxnameplaceholder.kext.VBoxDrv 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxDrv; then
+    kextunload -m org.vboxnameplaceholder.kext.VBoxDrv
 fi
 
 #
@@ -94,20 +95,20 @@ MACOS_VERSION_MAJOR=$(sw_vers -productVersion | /usr/bin/sed -e 's/^\([0-9]*\).*
 sync
 if [[ ${MACOS_VERSION_MAJOR} -lt 11 ]]; then
     set -e
-    kextload    '/Library/Application Support/VirtualBox/VBoxDrv.kext'
-    kextload -d '/Library/Application Support/VirtualBox/VBoxDrv.kext'  '/Library/Application Support/VirtualBox/VBoxNetFlt.kext'
-    kextload -d '/Library/Application Support/VirtualBox/VBoxDrv.kext'  '/Library/Application Support/VirtualBox/VBoxNetAdp.kext'
+    kextload    '/Library/Application Support/VBoxNamePlaceholder/VBoxDrv.kext'
+    kextload -d '/Library/Application Support/VBoxNamePlaceholder/VBoxDrv.kext'  '/Library/Application Support/VBoxNamePlaceholder/VBoxNetFlt.kext'
+    kextload -d '/Library/Application Support/VBoxNamePlaceholder/VBoxDrv.kext'  '/Library/Application Support/VBoxNamePlaceholder/VBoxNetAdp.kext'
 else
     VBOX_RC=0
-    if ! kmutil load -p '/Library/Application Support/VirtualBox/VBoxDrv.kext'; then
+    if ! kmutil load -p '/Library/Application Support/VBoxNamePlaceholder/VBoxDrv.kext'; then
         VBOX_RC=1
     fi
 
-    if ! kmutil load -p '/Library/Application Support/VirtualBox/VBoxNetFlt.kext'; then
+    if ! kmutil load -p '/Library/Application Support/VBoxNamePlaceholder/VBoxNetFlt.kext'; then
         VBOX_RC=1
     fi
 
-    if ! kmutil load -p '/Library/Application Support/VirtualBox/VBoxNetAdp.kext'; then
+    if ! kmutil load -p '/Library/Application Support/VBoxNamePlaceholder/VBoxNetAdp.kext'; then
         VBOX_RC=1
     fi
 

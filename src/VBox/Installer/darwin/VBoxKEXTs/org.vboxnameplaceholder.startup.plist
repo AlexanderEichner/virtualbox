@@ -2,14 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>Label</key>             <string>org.virtualbox.startup</string>
+    <key>Label</key>             <string>org.vboxnameplaceholder.startup</string>
     <key>Disabled</key>          <false/>
     <key>RunAtLoad</key>         <true/>
     <key>KeepAlive</key>         <false/>
     <key>LaunchOnlyOnce</key>    <true/>
     <key>ProgramArguments</key>
         <array>
-            <string>/Library/Application Support/VirtualBox/LaunchDaemons/VirtualBoxStartup.sh</string>
+            <string>/Library/Application Support/VBoxNamePlaceholder/LaunchDaemons/VBoxNamePlaceholderStartup.sh</string>
             <string>restart</string>
         </array>
 </dict>

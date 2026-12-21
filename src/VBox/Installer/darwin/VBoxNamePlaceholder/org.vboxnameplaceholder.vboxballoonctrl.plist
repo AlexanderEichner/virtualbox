@@ -7,8 +7,8 @@
   <key>KeepAlive</key>
   <false/>
   <key>Label</key>
-  <string>org.virtualbox.vboxballoonctrl</string>
+  <string>org.vboxnameplaceholder.vboxballoonctrl</string>
   <key>Program</key>
-  <string>/Applications/VirtualBox.app/Contents/MacOS/VBoxBalloonCtrl</string>
+  <string>/Applications/VBoxNamePlaceholder.app/Contents/MacOS/VBoxBalloonCtrl</string>
 </dict>
 </plist>

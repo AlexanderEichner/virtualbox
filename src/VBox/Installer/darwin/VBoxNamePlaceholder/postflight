@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2007-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -94,7 +95,7 @@ fi
 #
 # Install the vboxweb service file for launchd
 #
-VBOXWEBSRV="${VBOX_INSTALL_PATH}/org.virtualbox.vboxwebsrv.plist"
+VBOXWEBSRV="${VBOX_INSTALL_PATH}/org.vboxnameplaceholder.vboxwebsrv.plist"
 VBOXWEBSRV_TRG="${HOME}/Library/LaunchAgents"
 if [ -e "${VBOXWEBSRV}" -a -e "${VBOXWEBSRV_TRG}" ]; then
     echo "Installing vboxwebsrv launchd file to ${VBOXWEBSRV_TRG}"
@@ -120,8 +121,8 @@ fi
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister
 if [ -e "${LSREGISTER}" -a "x" != "x${USER}" ]; then
     echo "Register file extensions for \"${USER}\""
-    /usr/bin/sudo -u "${USER}" ${LSREGISTER} -f /Applications/VirtualBox.app
-    /usr/bin/sudo -u "${USER}" ${LSREGISTER} -f /Applications/VirtualBox.app/Contents/Resources/vmstarter.app
+    /usr/bin/sudo -u "${USER}" ${LSREGISTER} -f /Applications/VBoxNamePlaceholder.app
+    /usr/bin/sudo -u "${USER}" ${LSREGISTER} -f /Applications/VBoxNamePlaceholder.app/Contents/Resources/vmstarter.app
 fi
 
 # Check environment.
@@ -140,20 +141,20 @@ fi
 # Correct the ownership of the directories in case there
 # was an existing installation.
 #
-chown -R root:admin /Applications/VirtualBox.app
+chown -R root:admin /Applications/VBoxNamePlaceholder.app
 
 #
 # Workaround for 10.11 beta 6 in which the above chown strips the set-uid-to-root bit.
 #
 SET_UID_BINARIES="MacOS/VBoxNetAdpCtl"
-SET_UID_BINARIES="${SET_UID_BINARIES} MacOS/VBoxHeadless MacOS/VBoxNetDHCP MacOS/VBoxNetNAT Resources/VirtualBoxVM.app/Contents/MacOS/VirtualBoxVM" # WITH_HARDENING
+SET_UID_BINARIES="${SET_UID_BINARIES} MacOS/VBoxHeadless MacOS/VBoxNetDHCP MacOS/VBoxNetNAT Resources/VBoxNamePlaceholderVM.app/Contents/MacOS/VBoxNamePlaceholderVM" # WITH_HARDENING
 for bin in ${SET_UID_BINARIES}; do
-    chmod u+s "/Applications/VirtualBox.app/Contents/${bin}"
+    chmod u+s "/Applications/VBoxNamePlaceholder.app/Contents/${bin}"
 done
 
 # Install provisioning profile if present, needed by VBoxHeadless.
-if [ -f /Applications/VirtualBox.app/Contents/embedded.provisionprofile ]; then
-    profiles -i -F /Applications/VirtualBox.app/Contents/embedded.provisionprofile
+if [ -f /Applications/VBoxNamePlaceholder.app/Contents/embedded.provisionprofile ]; then
+    profiles -i -F /Applications/VBoxNamePlaceholder.app/Contents/embedded.provisionprofile
 fi
 
 exit 0;

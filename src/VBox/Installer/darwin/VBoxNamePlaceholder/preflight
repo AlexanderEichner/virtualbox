@@ -2,6 +2,7 @@
 
 #
 # Copyright (C) 2007-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -32,8 +33,8 @@ fi
 
 # Backup previously installed Extension Packs before
 # installation process will completely remove previously installed
-# VirtualBox distribution.
-EXTPACKS_ROOT_PATH="/Applications/VirtualBox.app/Contents/MacOS/ExtensionPacks"
+# VBoxNamePlaceholder distribution.
+EXTPACKS_ROOT_PATH="/Applications/VBoxNamePlaceholder.app/Contents/MacOS/ExtensionPacks"
 if [ -d "${EXTPACKS_ROOT_PATH}" ]; then
     cp -r "${EXTPACKS_ROOT_PATH}" "${INSTALLER_TEMP}"
 fi

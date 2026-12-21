@@ -74,8 +74,8 @@ ifndef VBOX_PATH_PACK_TMP
  VBOX_PATH_PACK_TMP := $(VBOX_DI_OUT_DIR)
 endif
 
-# Shorthand for $(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.root/Applications/VirtualBox.app
-VBOX_PATH_VBOX_APP_TMP := $(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.root/Applications/VirtualBox.app
+# Shorthand for $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.root/Applications/VBoxNamePlaceholder.app
+VBOX_PATH_VBOX_APP_TMP := $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.root/Applications/VBoxNamePlaceholder.app
 
 
 #
@@ -91,7 +91,7 @@ darwin-docs_SOURCES = \
 #
 # The packing.
 #
-PACKING += $(VBOX_PATH_DIST)/VirtualBox-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).dmg
+PACKING += $(VBOX_PATH_DIST)/VBoxNamePlaceholder-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).dmg
 OTHER_CLEAN = $(VBOX_DMG_SHADOW_STORAGE)
 
 
@@ -117,40 +117,40 @@ endif
 
 
 # Check for additional manuals
-VBOX_ADD_MANUALS := $(foreach f,$(VBOX_MANUAL_ADD_LANGUAGES),$(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/UserManual_$(f).pdf)
+VBOX_ADD_MANUALS := $(foreach f,$(VBOX_MANUAL_ADD_LANGUAGES),$(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/UserManual_$(f).pdf)
 
-VBOX_ADD_MANUAL_de_DE := $(filter $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/UserManual_de_DE.pdf,$(VBOX_ADD_MANUALS))
-VBOX_ADD_MANUAL_fr_FR := $(filter $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/UserManual_fr_FR.pdf,$(VBOX_ADD_MANUALS))
+VBOX_ADD_MANUAL_de_DE := $(filter $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/UserManual_de_DE.pdf,$(VBOX_ADD_MANUALS))
+VBOX_ADD_MANUAL_fr_FR := $(filter $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/UserManual_fr_FR.pdf,$(VBOX_ADD_MANUALS))
 
 #
 # The disk image.
 #
-$(VBOX_PATH_DIST)/VirtualBox-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).dmg: \
-		$(VBOX_PATH_PACK_TMP)/DiskImage/VirtualBox.pkg \
+$(VBOX_PATH_DIST)/VBoxNamePlaceholder-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).dmg: \
+		$(VBOX_PATH_PACK_TMP)/DiskImage/VBoxNamePlaceholder.pkg \
 		$(VBOX_BRAND_DARWIN_DISKIMAGE_BG) \
 		$(VBOX_BRAND_DARWIN_DISKIMAGE_DS_STORE) \
 		$$(wildcard $(VBOX_PATH_DI_SRC)/DiskImage/*) \
 		$(if $(VBOX_WITH_DOCS_PACKING), \
-			$(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/UserManual.pdf \
+			$(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/UserManual.pdf \
 			$(VBOX_ADD_MANUALS)) \
 		$(VBOX_DARWIN_INST_DEP_ON_MAKEFILE)
 	$(call MSG_TOOL,hdiutil,,,$@)
 	@# Cleanup any previously failed attempts and various trash.
 	sudo rm -Rf $(VBOX_PATH_PACK_TMP)/DiskImage.tmp
 	$(MKDIR) -p $(VBOX_PATH_PACK_TMP)/DiskImage.tmp/
-	sudo mv $(VBOX_PATH_PACK_TMP)/DiskImage/VirtualBox.pkg $(VBOX_PATH_PACK_TMP)/DiskImage.tmp/
+	sudo mv $(VBOX_PATH_PACK_TMP)/DiskImage/VBoxNamePlaceholder.pkg $(VBOX_PATH_PACK_TMP)/DiskImage.tmp/
 	sudo rm -Rf \
 		$@ \
 		$(VBOX_PATH_PACK_TMP)/DiskImage/
 	sudo mv $(VBOX_PATH_PACK_TMP)/DiskImage.tmp $(VBOX_PATH_PACK_TMP)/DiskImage
 	@# Remove .dmg packages from old depend builds
-	$(QUIET)$(RM) -f $(wildcard $(VBOX_PATH_DIST)/VirtualBox-*-r*.dmg)
+	$(QUIET)$(RM) -f $(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder-*-r*.dmg)
 	@# Populate the image with uninstaller, readme, picture, and .VolumeIcon.icns. (TODO)
-	$(INSTALL) $(VBOX_PATH_DI_SRC)/DiskImage/VirtualBox_Uninstall.tool  $(VBOX_PATH_PACK_TMP)/DiskImage/
+	$(INSTALL) $(VBOX_PATH_DI_SRC)/DiskImage/VBoxNamePlaceholder_Uninstall.tool  $(VBOX_PATH_PACK_TMP)/DiskImage/
 ifdef VBOX_SIGNING_MODE
-	$(call VBOX_SIGN_FILE_FN,$(VBOX_PATH_PACK_TMP)/DiskImage/VirtualBox_Uninstall.tool,org.virtualbox.dmg.uninstaller)
+	$(call VBOX_SIGN_FILE_FN,$(VBOX_PATH_PACK_TMP)/DiskImage/VBoxNamePlaceholder_Uninstall.tool,org.vboxnameplaceholder.dmg.uninstaller)
 	@# Code signing (the non-local one) seems to be losing the execute permission.
-	chmod 0755 $(VBOX_PATH_PACK_TMP)/DiskImage/VirtualBox_Uninstall.tool
+	chmod 0755 $(VBOX_PATH_PACK_TMP)/DiskImage/VBoxNamePlaceholder_Uninstall.tool
 endif
 ifeq (1,1)
 	@# Pedantic mode...
@@ -159,12 +159,12 @@ ifeq (1,1)
 	$(INSTALL) -m 644 $(VBOX_BRAND_DARWIN_DISKIMAGE_BG)                 $(VBOX_PATH_PACK_TMP)/DiskImage/.background/vbox_folder.tiff
  ifdef VBOX_WITH_BUNDLED_INSTALLER
 	$(if $(VBOX_WITH_DOCS_PACKING), \
-		$(INSTALL) -m 644 $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/UserManual.pdf $(VBOX_PATH_PACK_TMP)/DiskImage/User\ Manual.pdf$(NLTAB) \
+		$(INSTALL) -m 644 $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/UserManual.pdf $(VBOX_PATH_PACK_TMP)/DiskImage/User\ Manual.pdf$(NLTAB) \
 		$(if $(VBOX_ADD_MANUAL_de_DE),$(INSTALL) -m 644 $(VBOX_ADD_MANUAL_de_DE) "$(VBOX_PATH_PACK_TMP)/DiskImage/$(VBOX_BRAND_de_DE_MANUAL_NAME).pdf"$(NLTAB)) \
 		$(if $(VBOX_ADD_MANUAL_fr_FR),$(INSTALL) -m 644 $(VBOX_ADD_MANUAL_fr_FR) "$(VBOX_PATH_PACK_TMP)/DiskImage/$(VBOX_BRAND_fr_FR_MANUAL_NAME).pdf"$(NLTAB)))
   # Rename the main package
  else
-	$(if $(VBOX_WITH_DOCS_PACKING), $(INSTALL) $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/UserManual.pdf $(VBOX_PATH_PACK_TMP)/DiskImage/)
+	$(if $(VBOX_WITH_DOCS_PACKING), $(INSTALL) $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/UserManual.pdf $(VBOX_PATH_PACK_TMP)/DiskImage/)
 	$(LN) -s /Applications/                                             $(VBOX_PATH_PACK_TMP)/DiskImage/Applications
  endif
 endif
@@ -173,7 +173,7 @@ endif
 	@# Change the owners.
 	sudo chown -R root:admin $(VBOX_PATH_PACK_TMP)/DiskImage
 	@# Create the image. We calculate the size our selves, adding 32MB (was 16MB) for fudging (min 13MB fudge needed on high sierra).
-	sudo hdiutil create -format UDBZ -volname "VirtualBox" -srcfolder "$(VBOX_PATH_PACK_TMP)/DiskImage" \
+	sudo hdiutil create -format UDBZ -volname "VBoxNamePlaceholder" -srcfolder "$(VBOX_PATH_PACK_TMP)/DiskImage" \
 		-size $(DOLLAR)((`sudo /usr/bin/du -sk "$(VBOX_PATH_PACK_TMP)/DiskImage/" | /usr/bin/cut -f1` + 32768))k \
 		"$@"
 	@# Change (back) the owner so it can be deleted by the user.
@@ -185,10 +185,10 @@ endif
 ifdef VBOX_SIGNING_MODE
  ifndef VBOX_WITHOUT_SIGNED_DMG
 	@# Sign the created dmg.
-	$(call VBOX_SIGN_DMG_FN,$@,org.virtualbox.dmg)
+	$(call VBOX_SIGN_DMG_FN,$@,org.vboxnameplaceholder.dmg)
   if $(intersects darwin darwin_notarize all 1,$(VBOX_WITH_CORP_CODE_SIGNING))
 	@# Notarize the signed dmg (includes stapling).
-	$(call VBOX_NOTARIZE_FILE_FN,$@,org.virtualbox.VirtualBox.$(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD).$(VBOX_SVN_REV),$(call VBOX_DIRX,$@).tmp)
+	$(call VBOX_NOTARIZE_FILE_FN,$@,org.vboxnameplaceholder.VBoxNamePlaceholder.$(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD).$(VBOX_SVN_REV),$(call VBOX_DIRX,$@).tmp)
 	$(MV) -f $(call VBOX_DIRX,$@).tmp/$(call VBOX_NOTDIRX,$@) $@
 	$(RMDIR) $(call VBOX_DIRX,$@).tmp
   endif
@@ -198,13 +198,13 @@ endif
 #
 # The meta-package.
 #
-$(VBOX_PATH_PACK_TMP)/DiskImage/VirtualBox.pkg: \
+$(VBOX_PATH_PACK_TMP)/DiskImage/VBoxNamePlaceholder.pkg: \
 		$(if $(VBOX_WITH_VBOXDRV), $(VBOX_PATH_PACK_TMP)/Packages/VBoxKEXTs.pkg) \
-		$(VBOX_PATH_PACK_TMP)/Packages/VirtualBoxCLI.pkg \
-		$(VBOX_PATH_PACK_TMP)/Packages/VirtualBox.pkg \
+		$(VBOX_PATH_PACK_TMP)/Packages/VBoxNamePlaceholderCLI.pkg \
+		$(VBOX_PATH_PACK_TMP)/Packages/VBoxNamePlaceholder.pkg \
 		$$(wildcard \
-			$(VBOX_PATH_DI_SRC)/VirtualBox_mpkg/* \
-			$(VBOX_PATH_DI_SRC)/VirtualBox_mpkg/*.lproj/*) \
+			$(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder_mpkg/* \
+			$(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder_mpkg/*.lproj/*) \
 		$(foreach f,$(VBOX_INSTALLER_ADD_LANGUAGES), $(VBOX_BRAND_$(f)_VIRTUALBOX_WELCOME_RTF)) \
 		$(if $(VBOX_WITH_FUSE_PACKING), $(VBOX_PATH_PACK_TMP)/Packages/OSXFuseCore.pkg) \
 		$(VBOX_DARWIN_INST_DEP_ON_MAKEFILE)
@@ -212,15 +212,15 @@ $(VBOX_PATH_PACK_TMP)/DiskImage/VirtualBox.pkg: \
 	@# Cleanup any previously failed attempts.
 	sudo rm -Rf \
 		$@ \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.dist.root \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.dist.desc \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.root \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.desc \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res
 	@# Correct directory permissions are important.
 	$(MKDIR) -p \
 		$(@D) \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.dist.desc \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res/English.lproj
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.desc \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res/English.lproj
 	@# Do keyword replacement in the package info and description files.
 	$(SED) \
 		-e 's+@VBOX_VERSION_STRING@+$(VBOX_VERSION_STRING)+g' \
@@ -230,66 +230,66 @@ $(VBOX_PATH_PACK_TMP)/DiskImage/VirtualBox.pkg: \
 		-e 's+@VBOX_VENDOR@+$(VBOX_VENDOR)+g' \
 		-e 's+@VBOX_PRODUCT@+$(VBOX_PRODUCT)+g' \
 		-e 's+@VBOX_C_YEAR@+$(VBOX_C_YEAR)+g' \
-		--output $(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res/English.lproj/Welcome.rtf \
-		$(VBOX_PATH_DI_SRC)/VirtualBox_mpkg/Welcome.rtf
+		--output $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res/English.lproj/Welcome.rtf \
+		$(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder_mpkg/Welcome.rtf
 	@# Do keyword replacement in the distribution script.
 	$(SED) \
 		-e 's+@VBOX_TARGET_ARCH@+$(VBOX_DI_TARGET_ARCH)+g' \
 		-e 's+@VBOX_ARCH_LIST@+$(VBOX_DI_ARCH_LIST)+g' \
 		--output $(VBOX_PATH_PACK_TMP)/distribution.dist \
-		$(if $(VBOX_WITH_VBOXDRV), $(VBOX_PATH_DI_SRC)/VirtualBox_mpkg/distribution.dist, $(VBOX_PATH_DI_SRC)/VirtualBox_mpkg/distribution-driverless.dist)
+		$(if $(VBOX_WITH_VBOXDRV), $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder_mpkg/distribution.dist, $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder_mpkg/distribution-driverless.dist)
 	@# Copy the resources.
-	$(INSTALL) -m 0644 $(VBOX_PATH_DI_SRC)/VirtualBox_mpkg/Conclusion.rtf                   $(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res/English.lproj/Conclusion.rtf
+	$(INSTALL) -m 0644 $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder_mpkg/Conclusion.rtf                   $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res/English.lproj/Conclusion.rtf
 	$(SED) \
 		-e 's+@VBOX_VENDOR@+$(VBOX_VENDOR)+g' \
 		-e 's+@VBOX_PRODUCT@+$(VBOX_PRODUCT)+g' \
 		-e 's+@VBOX_C_YEAR@+$(VBOX_C_YEAR)+g' \
-		--output $(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res/English.lproj/Localizable.strings \
-		$(VBOX_PATH_DI_SRC)/VirtualBox_mpkg/Localizable.strings
-	$(INSTALL) -m 0644 $(VBOX_BRAND_DARWIN_INSTALLER_BG)                                    $(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res/background.tiff
+		--output $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res/English.lproj/Localizable.strings \
+		$(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder_mpkg/Localizable.strings
+	$(INSTALL) -m 0644 $(VBOX_BRAND_DARWIN_INSTALLER_BG)                                    $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res/background.tiff
 	$(foreach f,$(VBOX_INSTALLER_ADD_LANGUAGES), \
 		$(MKDIR) -p \
-			$(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res/$(VBOX_INSTALLER_$(f)_DARWIN_TARGET).lproj$(NLTAB) \
+			$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res/$(VBOX_INSTALLER_$(f)_DARWIN_TARGET).lproj$(NLTAB) \
 		$(SED) \
 			-e 's+@VBOX_VERSION_STRING@+$(VBOX_VERSION_STRING)+g' \
 			-e 's+@VBOX_VERSION_MAJOR@+$(VBOX_VERSION_MAJOR)+g' \
 			-e 's+@VBOX_VERSION_MINOR@+$(VBOX_VERSION_MINOR)+g' \
 			-e 's+@VBOX_VERSION_BUILD@+$(VBOX_VERSION_BUILD)+g' \
-			--output $(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res/$(VBOX_INSTALLER_$(f)_DARWIN_TARGET).lproj/Welcome.rtf \
+			--output $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res/$(VBOX_INSTALLER_$(f)_DARWIN_TARGET).lproj/Welcome.rtf \
 			$(VBOX_BRAND_$(f)_VIRTUALBOX_WELCOME_RTF)$(NLTAB) \
-		$(INSTALL) -m 0644 $(VBOX_BRAND_$(f)_VIRTUALBOX_CONCLUSION_RTF)                $(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res/$(VBOX_INSTALLER_$(f)_DARWIN_TARGET).lproj/Conclusion.rtf$(NLTAB) \
+		$(INSTALL) -m 0644 $(VBOX_BRAND_$(f)_VIRTUALBOX_CONCLUSION_RTF)                $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res/$(VBOX_INSTALLER_$(f)_DARWIN_TARGET).lproj/Conclusion.rtf$(NLTAB) \
 		$(SED) \
 			-e 's+@VBOX_VENDOR@+$(VBOX_VENDOR)+g' \
 			-e 's+@VBOX_PRODUCT@+$(VBOX_PRODUCT)+g' \
 			-e 's+@VBOX_C_YEAR@+$(VBOX_C_YEAR)+g' \
-			--output $(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res/$(VBOX_INSTALLER_$(f)_DARWIN_TARGET).lproj/Localizable.strings \
+			--output $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res/$(VBOX_INSTALLER_$(f)_DARWIN_TARGET).lproj/Localizable.strings \
 			$(VBOX_BRAND_$(f)_VIRTUALBOX_LOCALIZABLE_STRINGS)$(NLTAB) \
 	)
 	@# Build the package.
 	$(VBOX_PRODUCTBUILD) \
 		--distribution $(VBOX_PATH_PACK_TMP)/distribution.dist \
 		--package-path $(VBOX_PATH_PACK_TMP)/Packages \
-		--resources $(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res \
-		--identifier org.VirtualBox.mpkg.virtualbox \
+		--resources $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res \
+		--identifier org.VBoxNamePlaceholder.mpkg.vboxnameplaceholder \
 		--version $(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD) \
 		$(if-expr defined(VBOX_MACOSX_INSTALLER_SIGN) && $(intersects darwin all 1,$(VBOX_WITH_CORP_CODE_SIGNING)) == "",--sign "$(VBOX_MACOSX_INSTALLER_SIGN)",) \
 		$@
 ifdef VBOX_SIGNING_MODE
  if $(intersects darwin all 1,$(VBOX_WITH_CORP_CODE_SIGNING))
 	@# Sign the created pkg.
-	$(call VBOX_SIGN_PKG_FN,$@,org.VirtualBox.mpkg.virtualbox)
+	$(call VBOX_SIGN_PKG_FN,$@,org.VBoxNamePlaceholder.mpkg.vboxnameplaceholder)
  endif
 endif
 	@# Cleanup.
 	sudo rm -Rf \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.dist.root \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.dist.desc \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.dist.res
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.root \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.desc \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.dist.res
 
 
 ifdef VBOX_WITH_VBOXDRV
  #
- # The VirtualBox Kernel extensions.
+ # The VBoxNamePlaceholder Kernel extensions.
  #
  VBOX_DI_KEXTS_UNIVERSAL = VBoxDrv VBoxNetFlt VBoxNetAdp
  VBOX_DI_KEXTS = $(VBOX_DI_KEXTS_UNIVERSAL)
@@ -326,8 +326,8 @@ ifdef VBOX_WITH_VBOXDRV
 			$(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/$(kext).kext/Contents \
 			$(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/$(kext).kext/Contents/MacOS )
 	@# Copy the launch daemon bits.
-	$(INSTALL) -m 0755  $(VBOX_PATH_DI_SRC)/VBoxKEXTs/VirtualBoxStartup.sh          $(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/LaunchDaemons/
-	$(INSTALL) -m 0644  $(VBOX_PATH_DI_SRC)/VBoxKEXTs/org.virtualbox.startup.plist	$(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/LaunchDaemons/
+	$(INSTALL) -m 0755  $(VBOX_PATH_DI_SRC)/VBoxKEXTs/VBoxNamePlaceholderStartup.sh          $(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/LaunchDaemons/
+	$(INSTALL) -m 0644  $(VBOX_PATH_DI_SRC)/VBoxKEXTs/org.vboxnameplaceholder.startup.plist	$(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/LaunchDaemons/
 	@# Copy the common files (Info.plist).
 	$(foreach kext,$(VBOX_DI_KEXTS), \
 		$(NLTAB)$(INSTALL) -m 0644 $(VBOX_PATH_DIST)/$(kext).kext/Contents/Info.plist $(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/$(kext).kext/Contents/)
@@ -337,9 +337,9 @@ ifdef VBOX_WITH_VBOXDRV
 	@# Sign the kext bundles.
  ifdef VBOX_SIGNING_MODE
 	$(foreach kext,$(VBOX_DI_KEXTS) \
-		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/$(kext).kext/Contents/MacOS/$(kext),org.virtualbox.app.kext.$(kext)) )
+		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/$(kext).kext/Contents/MacOS/$(kext),org.vboxnameplaceholder.app.kext.$(kext)) )
 	$(foreach kext,$(VBOX_DI_KEXTS) \
-		,$(NLTAB)$(call VBOX_SIGN_BUNDLE_FN,$(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/$(kext).kext,org.virtualbox.app.kext.$(kext)) \
+		,$(NLTAB)$(call VBOX_SIGN_BUNDLE_FN,$(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/$(kext).kext,org.vboxnameplaceholder.app.kext.$(kext)) \
 		$(NLTAB)chmod a+r $(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/$(kext).kext/Contents/_CodeSignature/* )
   ## @TODO check why this fails on the build box:	$(foreach kext,$(VBOX_DI_KEXTS), $(NLTAB)codesign --verify --verbose=1 $(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/$(kext).kext )
  endif
@@ -363,16 +363,16 @@ ifdef VBOX_WITH_VBOXDRV
 		--root   $(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.root/ \
 		--component-plist $(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.desc/PkgBuildComponent.plist \
 		--script $(VBOX_PATH_PACK_TMP)/VBoxKEXTs.pkg.res \
-		--identifier org.virtualbox.pkg.vboxkexts \
+		--identifier org.vboxnameplaceholder.pkg.vboxkexts \
 		--version $(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD) \
-		--install-location "/Library/Application Support/VirtualBox" \
+		--install-location "/Library/Application Support/VBoxNamePlaceholder" \
 		--ownership preserve \
 		$(if-expr defined(VBOX_MACOSX_INSTALLER_SIGN) && $(intersects darwin all 1,$(VBOX_WITH_CORP_CODE_SIGNING)) == "",--sign "$(VBOX_MACOSX_INSTALLER_SIGN)",) \
 		$@
  ifdef VBOX_SIGNING_MODE
   if $(intersects darwin all 1,$(VBOX_WITH_CORP_CODE_SIGNING))
 	@# Sign the created pkg.
-	$(call VBOX_SIGN_PKG_FN,$@,org.virtualbox.pkg.vboxkexts)
+	$(call VBOX_SIGN_PKG_FN,$@,org.vboxnameplaceholder.pkg.vboxkexts)
   endif
  endif
 	@# Cleanup
@@ -409,7 +409,7 @@ VBOX_DI_VBAPP_PROGS_HARDENED = \
 	MacOS/VBoxVMMPreload
 ifdef VBOX_WITH_QTGUI
  VBOX_DI_VBAPP_PROGS_HARDENED += \
- 	Resources/VirtualBoxVM.app/Contents/MacOS/VirtualBoxVM
+ 	Resources/VBoxNamePlaceholderVM.app/Contents/MacOS/VBoxNamePlaceholderVM
 endif
 
 VBOX_DI_VBAPP_PROGS = \
@@ -425,7 +425,7 @@ VBOX_DI_VBAPP_PROGS = \
 	$(if $(VBOX_WITH_HOST_SHIPPING_AUDIO_TEST),MacOS/VBoxAudioTest,)
 ifdef VBOX_WITH_QTGUI
  VBOX_DI_VBAPP_PROGS += \
- 	MacOS/VirtualBox
+ 	MacOS/VBoxNamePlaceholder
 endif
 
 VBOX_DI_VBAPP_DYLIBS = \
@@ -453,7 +453,7 @@ VBOX_DI_VBAPP_DYLIBS = \
 ifdef VBOX_WITH_QTGUI
  VBOX_DI_VBAPP_DYLIBS += \
  	MacOS/UICommon.dylib
- ifneq ($(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/accessible/libqtaccessiblewidgets.dylib),)
+ ifneq ($(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/accessible/libqtaccessiblewidgets.dylib),)
   VBOX_DI_VBAPP_DYLIBS += \
   	MacOS/accessible/libqtaccessiblewidgets.dylib
  endif
@@ -483,7 +483,7 @@ if defined(VBOX_WITH_PYTHON) && "$(VBOX_DEF_MACOSX_VERSION_MIN)" vlt "11.0"
 endif
 if   defined(VBOX_WITH_PYTHON) \
   && !defined(VBOX_WITHOUT_PYTHON_LIMITED_API) \
-  && exists "$(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/VBoxPython3.so"
+  && exists "$(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/VBoxPython3.so"
  VBOX_DI_VBAPP_DYLIBS += \
  	MacOS/VBoxPython3.so
 endif
@@ -558,9 +558,9 @@ ifdef VBOX_WITH_QTGUI # Yeah, the output w/o the qt gui is a bit useless. But we
  	Info.plist \
  	PkgInfo \
  	$(VBOX_DI_VBAPP_DUPLICATED_RESOURCE_FILES) \
- 	Resources/VirtualBoxVM.app/Contents/Info.plist \
- 	Resources/VirtualBoxVM.app/Contents/PkgInfo \
- 	$(addprefix Resources/VirtualBoxVM.app/Contents/,$(VBOX_DI_VBAPP_DUPLICATED_RESOURCE_FILES)) \
+ 	Resources/VBoxNamePlaceholderVM.app/Contents/Info.plist \
+ 	Resources/VBoxNamePlaceholderVM.app/Contents/PkgInfo \
+ 	$(addprefix Resources/VBoxNamePlaceholderVM.app/Contents/,$(VBOX_DI_VBAPP_DUPLICATED_RESOURCE_FILES)) \
  	Resources/vmstarter.app/Contents/Info.plist \
  	Resources/vmstarter.app/Contents/PkgInfo \
  	$(addprefix Resources/vmstarter.app/Contents/,$(VBOX_DI_VBAPP_DUPLICATED_RESOURCE_FILES)) \
@@ -577,7 +577,7 @@ ifdef VBOX_WITH_DOCS_PACKING
  endif
 endif
 ifdef VBOX_WITH_ADDITIONS_PACKING
- ifneq ($(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/VBoxGuestAdditions.iso),)
+ ifneq ($(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/VBoxGuestAdditions.iso),)
   VBOX_DI_VBAPP_MISC_FILES += \
   	MacOS/VBoxGuestAdditions.iso
  endif
@@ -616,12 +616,12 @@ ifdef VBOX_WITH_PYTHON
 endif
 ifdef VBOX_WITH_INTNET_SERVICE_IN_R3
  VBOX_DI_VBAPP_PROGS += \
- 	XPCServices/org.virtualbox.intnet.xpc/Contents/MacOS/VBoxIntNetSwitch
+ 	XPCServices/org.vboxnameplaceholder.intnet.xpc/Contents/MacOS/VBoxIntNetSwitch
  VBOX_DI_VBAPP_MISC_FILES += \
- 	XPCServices/org.virtualbox.intnet.xpc/Contents/Info.plist
+ 	XPCServices/org.vboxnameplaceholder.intnet.xpc/Contents/Info.plist
  ifdef VBOX_WITH_QTGUI
   VBOX_DI_VBAPP_SYMLINKS += \
-  	Resources/VirtualBoxVM.app/Contents/XPCServices=>../../../XPCServices
+  	Resources/VBoxNamePlaceholderVM.app/Contents/XPCServices=>../../../XPCServices
  endif
  VBOX_DI_VBAPP_SYMLINKS += \
  	Resources/VBoxHeadless.app/Contents/XPCServices=>../../../XPCServices
@@ -657,55 +657,55 @@ if defined(VBOX_WITH_MACOS_HARDENED_RUNTIME) && defined(VBOX_SIGNING_MODE) && de
 endif
 
 # (The dependencies are including way too much here because I'm lazy.)
-$(VBOX_PATH_PACK_TMP)/Packages/VirtualBox.pkg: \
+$(VBOX_PATH_PACK_TMP)/Packages/VBoxNamePlaceholder.pkg: \
 		$(foreach f,$(VBOX_INSTALLER_ADD_LANGUAGES), \
 			$(VBOX_BRAND_$(f)_VIRTUALBOX_DESCRIPTION_PLIST)) \
 		$(foreach f, $(VBOX_DI_VBAPP_DYLIBS) $(VBOX_DI_VBAPP_OTHER_UNIVERSAL_BINS) $(VBOX_DI_VBAPP_UNIVERSAL_PROGS) \
 			$(VBOX_DI_VBAPP_OTHER_BINS) $(VBOX_DI_VBAPP_PROGS) $(VBOX_DI_VBAPP_PROGS_HARDENED) $(VBOX_DI_VBAPP_MISC_FILES) \
-			,$(call VBOX_DI_FN_DEP_BOTH,VirtualBox.app/Contents/$(f)) ) \
+			,$(call VBOX_DI_FN_DEP_BOTH,VBoxNamePlaceholder.app/Contents/$(f)) ) \
 		$(foreach f, $(VBOX_DI_VBAPP_DYLIBS.x86) $(VBOX_DI_VBAPP_MISC_FILES.x86) \
-			,$(call VBOX_DI_FN_DEP_32,VirtualBox.app/Contents/$(f)) ) \
+			,$(call VBOX_DI_FN_DEP_32,VBoxNamePlaceholder.app/Contents/$(f)) ) \
 		$(foreach f, $(VBOX_DI_VBAPP_DYLIBS.amd64) $(VBOX_DI_VBAPP_MISC_FILES.amd64) \
-			,$(call VBOX_DI_FN_DEP_64,VirtualBox.app/Contents/$(f)) ) \
+			,$(call VBOX_DI_FN_DEP_64,VBoxNamePlaceholder.app/Contents/$(f)) ) \
 		\
 		$(if $(VBOX_WITH_DOCS_PACKING),$(VBOX_ADD_MANUALS),) \
 		$(VBOX_BRAND_LICENSE_TXT) \
-		$(wildcard $(VBOX_PATH_DI_SRC)/VirtualBox/*) \
-		$(wildcard $(VBOX_PATH_DI_SRC)/VirtualBox/*.lproj/*) \
-		$$(addprefix $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/nls/,$(VBOX_INSTALL_LANG_FILES)) \
+		$(wildcard $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/*) \
+		$(wildcard $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/*.lproj/*) \
+		$$(addprefix $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/nls/,$(VBOX_INSTALL_LANG_FILES)) \
 		\
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/*) \
-		$(filter-out Disabled, $(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/*)) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/Resources/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/Resources/VirtualBoxVM.app/Contents/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/Resources/VirtualBoxVM.app/Contents/Resources/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/Resources/VirtualBoxVM.app/Contents/Resources/*.lproj/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/Resources/vmstarter.app/Contents/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/Resources/vmstarter.app/Contents/Resources/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/Resources/vmstarter.app/Contents/Resources/*.lproj/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/Resources/VBoxHeadless.app/Contents/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/Resources/VBoxHeadless.app/Contents/Resources/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/Resources/*.lproj/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/additions/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/components/*) \
-		$$(wildcard $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/accessible/*) \
-		$(addprefix $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/UnattendedTemplates/, $(VBOX_UNATTENDED_TEMPLATES)) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/*) \
+		$(filter-out Disabled, $(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/*)) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/Resources/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/Resources/VBoxNamePlaceholderVM.app/Contents/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/Resources/VBoxNamePlaceholderVM.app/Contents/Resources/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/Resources/VBoxNamePlaceholderVM.app/Contents/Resources/*.lproj/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/Resources/vmstarter.app/Contents/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/Resources/vmstarter.app/Contents/Resources/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/Resources/vmstarter.app/Contents/Resources/*.lproj/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/Resources/VBoxHeadless.app/Contents/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/Resources/VBoxHeadless.app/Contents/Resources/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/Resources/*.lproj/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/additions/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/components/*) \
+		$$(wildcard $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/accessible/*) \
+		$(addprefix $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/UnattendedTemplates/, $(VBOX_UNATTENDED_TEMPLATES)) \
 		$(if-expr defined(VBOX_WITH_PYTHON), $(addprefix $(VBOX_PATH_DIST)/, $(VBOX_DI_VBAPP_PYTHON_FILES)),) \
 		$(if-expr defined(VBOX_WITH_JXPCOM), $(addprefix $(VBOX_PATH_DIST)/, sdk/bindings/xpcom/java/vboxjxpcom.jar),) \
-		$(if-expr defined(VBOX_PROVISIONPROFILE_TEAM_ID),$(VBOX_PATH_DI_SRC)/VirtualBox/$(VBOX_PROVISIONPROFILE_TEAM_ID).provisionprofile,) \
-		$(if $(VBOX_WITH_WEBSERVICES),$(VBOX_PATH_DI_SRC)/VirtualBox/org.virtualbox.vboxwebsrv.plist,) \
-		$(if $(VBOX_WITH_FE_BALLOONCTRL),$(VBOX_PATH_DI_SRC)/VirtualBox/org.virtualbox.vboxballoonctrl.plist) \
-		$(if $(VBOX_WITH_FE_AUTOSTART),$(VBOX_PATH_DI_SRC)/VirtualBox/org.virtualbox.vboxautostart.plist) \
-		$(if $(VBOX_WITH_FE_AUTOSTART),$(VBOX_PATH_DI_SRC)/VirtualBox/VBoxAutostartDarwin.sh) \
+		$(if-expr defined(VBOX_PROVISIONPROFILE_TEAM_ID),$(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/$(VBOX_PROVISIONPROFILE_TEAM_ID).provisionprofile,) \
+		$(if $(VBOX_WITH_WEBSERVICES),$(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/org.vboxnameplaceholder.vboxwebsrv.plist,) \
+		$(if $(VBOX_WITH_FE_BALLOONCTRL),$(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/org.vboxnameplaceholder.vboxballoonctrl.plist) \
+		$(if $(VBOX_WITH_FE_AUTOSTART),$(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/org.vboxnameplaceholder.vboxautostart.plist) \
+		$(if $(VBOX_WITH_FE_AUTOSTART),$(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/VBoxAutostartDarwin.sh) \
 		$(if-expr defined(VBOX_WITH_DTRACE), \
 			$(foreach f, $(VBOXINST_DTRACE_LIB_ARCH_FILES), \
-				$(call VBOX_DI_FN_DEP_32,VirtualBox.app/Contents/MacOS/dtrace/lib/x86/$f) \
-				$(call VBOX_DI_FN_DEP_64,VirtualBox.app/Contents/MacOS/dtrace/lib/amd64/$f)) \
+				$(call VBOX_DI_FN_DEP_32,VBoxNamePlaceholder.app/Contents/MacOS/dtrace/lib/x86/$f) \
+				$(call VBOX_DI_FN_DEP_64,VBoxNamePlaceholder.app/Contents/MacOS/dtrace/lib/amd64/$f)) \
 			$(foreach f, $(VBOXINST_DTRACE_TESTCASE_ARCH_FILES), \
-				$(call VBOX_DI_FN_DEP_32,VirtualBox.app/Contents/MacOS/dtrace/testcase/x86/$f) \
-				$(call VBOX_DI_FN_DEP_64,VirtualBox.app/Contents/MacOS/dtrace/testcase/amd64/$f)) \
-			$(addprefix $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/dtrace/scripts/,$(VBOXINST_DTRACE_SCRIPTS_FILES)) \
+				$(call VBOX_DI_FN_DEP_32,VBoxNamePlaceholder.app/Contents/MacOS/dtrace/testcase/x86/$f) \
+				$(call VBOX_DI_FN_DEP_64,VBoxNamePlaceholder.app/Contents/MacOS/dtrace/testcase/amd64/$f)) \
+			$(addprefix $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/dtrace/scripts/,$(VBOXINST_DTRACE_SCRIPTS_FILES)) \
 			,) \
 		$(if-expr defined(VBOX_WITH_MACOS_HARDENED_RUNTIME) && defined(VBOX_SIGNING_MODE), \
 			$(VBOX_VIRTUALBOX_APP_ENTITLEMENTS) $(VBOX_VIRTUALBOXVM_APP_ENTITLEMENTS),) \
@@ -714,17 +714,17 @@ $(VBOX_PATH_PACK_TMP)/Packages/VirtualBox.pkg: \
 	@# Cleanup any previously failed attempts.
 	sudo rm -Rf \
 		$@ \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.root \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.desc \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.res
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.root \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.desc \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.res
 	@# Correct directory permissions are important.
 	$(MKDIR) -p \
 		$(@D) \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.desc \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.res \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.res/English.lproj
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.desc \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.res \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.res/English.lproj
 	$(MKDIR) -p -m 0775 \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.root/Applications
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.root/Applications
 	$(MKDIR) -p -m 0755 $(sort \
 		$(VBOX_PATH_VBOX_APP_TMP)/Contents \
 		$(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS \
@@ -735,8 +735,8 @@ $(VBOX_PATH_PACK_TMP)/Packages/VirtualBox.pkg: \
 		$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VBoxHeadless.app \
 		$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VBoxHeadless.app/Contents \
 		$(if-expr defined(VBOX_WITH_QTGUI), \
-			$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VirtualBoxVM.app \
-			$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VirtualBoxVM.app/Contents \
+			$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VBoxNamePlaceholderVM.app \
+			$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VBoxNamePlaceholderVM.app/Contents \
 			$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/vmstarter.app \
 			$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/vmstarter.app/Contents,) \
 		$(if-expr defined(VBOX_WITH_PYTHON), \
@@ -771,19 +771,19 @@ $(VBOX_PATH_PACK_TMP)/Packages/VirtualBox.pkg: \
 		$(addprefix $(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/,$(VBOX_INSTALL_LANG_LPROJ))
 # Install all supported language files
 	$(foreach f, $(VBOX_INSTALL_LANG_FILES) \
-		,$(INSTALL) -m 0644 $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/nls/$(f)    $(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/nls/$(f)$(NLTAB))
+		,$(INSTALL) -m 0644 $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/nls/$(f)    $(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/nls/$(f)$(NLTAB))
 ifdef VBOX_PROVISIONPROFILE_TEAM_ID
-	$(INSTALL) -m 0644 $(VBOX_PATH_DI_SRC)/VirtualBox/$(VBOX_PROVISIONPROFILE_TEAM_ID).provisionprofile	$(VBOX_PATH_VBOX_APP_TMP)/Contents/embedded.provisionprofile
+	$(INSTALL) -m 0644 $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/$(VBOX_PROVISIONPROFILE_TEAM_ID).provisionprofile	$(VBOX_PATH_VBOX_APP_TMP)/Contents/embedded.provisionprofile
 endif
 ifdef VBOX_WITH_WEBSERVICES
-	$(INSTALL) -m 0644 $(VBOX_PATH_DI_SRC)/VirtualBox/org.virtualbox.vboxwebsrv.plist       $(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/
+	$(INSTALL) -m 0644 $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/org.vboxnameplaceholder.vboxwebsrv.plist       $(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/
 endif
 ifdef VBOX_WITH_FE_BALLOONCTRL
-	$(INSTALL) -m 0644 $(VBOX_PATH_DI_SRC)/VirtualBox/org.virtualbox.vboxballoonctrl.plist  $(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/
+	$(INSTALL) -m 0644 $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/org.vboxnameplaceholder.vboxballoonctrl.plist  $(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/
 endif
 ifdef VBOX_WITH_FE_AUTOSTART
-	$(INSTALL) -m 0644 $(VBOX_PATH_DI_SRC)/VirtualBox/org.virtualbox.vboxautostart.plist    $(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/
-	$(INSTALL) -m 0755 $(VBOX_PATH_DI_SRC)/VirtualBox/VBoxAutostartDarwin.sh                $(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/
+	$(INSTALL) -m 0644 $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/org.vboxnameplaceholder.vboxautostart.plist    $(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/
+	$(INSTALL) -m 0755 $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/VBoxAutostartDarwin.sh                $(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/
 endif
 # Install the python bridge stuff
 ifdef VBOX_WITH_PYTHON
@@ -797,9 +797,9 @@ ifdef VBOX_WITH_JXPCOM
 endif
 # Copy misc files.
 	$(foreach f,$(VBOX_DI_VBAPP_MISC_FILES) \
-		,$(INSTALL) -m 0644 $(VBOX_PATH_DIST)/VirtualBox.app/Contents/$(f)              $(VBOX_PATH_VBOX_APP_TMP)/Contents/$(f)$(NLTAB) )
+		,$(INSTALL) -m 0644 $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/$(f)              $(VBOX_PATH_VBOX_APP_TMP)/Contents/$(f)$(NLTAB) )
 	$(INSTALL) -m 644 $(VBOX_BRAND_LICENSE_TXT)                                             $(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/LICENSE
-	$(INSTALL) -m 644 $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/.autoreg		$(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS
+	$(INSTALL) -m 644 $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/.autoreg		$(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS
 	$(TOUCH)										$(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/.autoreg
 ifdef VBOX_WITH_DOCS_PACKING
 	$(foreach f,$(VBOX_ADD_MANUALS) \
@@ -810,21 +810,21 @@ endif
 		,$(LN) -s $(word 2,$(subst =>, ,$(symlink)))                                    $(VBOX_PATH_VBOX_APP_TMP)/Contents/$(word 1,$(subst =>, ,$(symlink)))$(NLTAB))
 	@# Copy the dylibs.
 	$(foreach dylib, $(VBOX_DI_VBAPP_DYLIBS) $(VBOX_DI_VBAPP_DYLIBS.$(KBUILD_TARGET_ARCH)) \
-		,$(INSTALL) -m 0644 $(VBOX_PATH_DIST)/VirtualBox.app/Contents/$(dylib)          $(VBOX_PATH_VBOX_APP_TMP)/Contents/$(dylib)$(NLTAB))
+		,$(INSTALL) -m 0644 $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/$(dylib)          $(VBOX_PATH_VBOX_APP_TMP)/Contents/$(dylib)$(NLTAB))
 	@# Copy the other binaries.
 	$(foreach otherbin, $(VBOX_DI_VBAPP_OTHER_UNIVERSAL_BINS) $(VBOX_DI_VBAPP_OTHER_BINS) \
-		,$(INSTALL) -m 0644 $(VBOX_PATH_DIST)/VirtualBox.app/Contents/$(otherbin)       $(VBOX_PATH_VBOX_APP_TMP)/Contents/$(otherbin)$(NLTAB))
+		,$(INSTALL) -m 0644 $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/$(otherbin)       $(VBOX_PATH_VBOX_APP_TMP)/Contents/$(otherbin)$(NLTAB))
 	@# Create/copy the universal executable binaries.
 	$(foreach otherbin, $(VBOX_DI_VBAPP_UNIVERSAL_PROGS) \
-		,$(INSTALL) -m 0755 $(VBOX_PATH_DIST)/VirtualBox.app/Contents/$(otherbin)       $(VBOX_PATH_VBOX_APP_TMP)/Contents/$(otherbin)$(NLTAB))
+		,$(INSTALL) -m 0755 $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/$(otherbin)       $(VBOX_PATH_VBOX_APP_TMP)/Contents/$(otherbin)$(NLTAB))
 	@# Copy the binaries.
 	$(foreach prog, $(VBOX_DI_VBAPP_PROGS) $(VBOX_DI_VBAPP_PROGS_HARDENED) \
-		,$(INSTALL) -m 0755 $(VBOX_PATH_DIST)/VirtualBox.app/Contents/$(prog)			$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(prog)$(NLTAB))
+		,$(INSTALL) -m 0755 $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/$(prog)			$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(prog)$(NLTAB))
 ifdef VBOX_UNATTENDED_TEMPLATES
  # Unattended installation template scripts.
 	$(MKDIR) -p -m 0755 -- $(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/UnattendedTemplates
 	$(foreach file, $(VBOX_UNATTENDED_TEMPLATES) \
-		,$(INSTALL) -m 0655 $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/UnattendedTemplates/$(file) \
+		,$(INSTALL) -m 0655 $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/UnattendedTemplates/$(file) \
 			$(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/UnattendedTemplates/$(file)$(NLTAB))
 endif
 ifdef VBOX_WITH_DTRACE
@@ -836,7 +836,7 @@ ifdef VBOX_WITH_DTRACE
 	$(foreach file, $(addprefix lib/$(KBUILD_TARGET_ARCH)/,$(VBOXINST_DTRACE_LIB_ARCH_FILES)) \
 			$(addprefix testcase/$(KBUILD_TARGET_ARCH)/,$(VBOXINST_DTRACE_TESTCASE_ARCH_FILES)) \
 			$(addprefix scripts/,$(VBOXINST_DTRACE_SCRIPTS_FILES)) \
-		,$(INSTALL) -m 0655 $(VBOX_PATH_DIST)/VirtualBox.app/Contents/MacOS/dtrace/$(file) \
+		,$(INSTALL) -m 0655 $(VBOX_PATH_DIST)/VBoxNamePlaceholder.app/Contents/MacOS/dtrace/$(file) \
 			$(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/dtrace/$(file)$(NLTAB))
 endif
 ifndef VBOX_WITH_QTGUI
@@ -850,8 +850,8 @@ ifndef VBOX_WITH_QTGUI
 		'  <key>CFBundlePackageType</key>              <string>APPL</string>' \
 		'  <key>CFBundleSignature</key>                <string>VBOX</string>' \
 		'  <key>CFBundleDevelopmentRegion</key>        <string>English</string>' \
-		'  <key>CFBundleIdentifier</key>               <string>org.virtualbox.app.VBoxManage</string>' \
-		'  <key>CFBundleName</key>                     <string>VirtualBox</string>' \
+		'  <key>CFBundleIdentifier</key>               <string>org.vboxnameplaceholder.app.VBoxManage</string>' \
+		'  <key>CFBundleName</key>                     <string>VBoxNamePlaceholder</string>' \
 		'  <key>CFBundleExecutable</key>               <string>VBoxManage</string>' \
 		'  <key>CFBundleVersion</key>                  <string>$(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD)</string>' \
 		'  <key>CFBundleShortVersionString</key>       <string>$(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD)</string>' \
@@ -864,23 +864,23 @@ endif
 ifdef VBOX_SIGNING_MODE
  ifdef VBOX_WITH_QTGUI
 	$(foreach qtmod, $(VBOX_QT_MOD_NAMES) \
-		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/Frameworks/$(qtmod).framework/Versions/$(VBOX_QT_VERSION_MAJOR)/$(qtmod),org.virtualbox.app.frameworks.$(qtmod)) )
+		,$(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/Frameworks/$(qtmod).framework/Versions/$(VBOX_QT_VERSION_MAJOR)/$(qtmod),org.vboxnameplaceholder.app.frameworks.$(qtmod)) )
 	$(foreach qtmod, $(VBOX_QT_MOD_NAMES) \
-		,$(NLTAB)$(call VBOX_SIGN_BUNDLE_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/Frameworks/$(qtmod).framework/Versions/$(VBOX_QT_VERSION_MAJOR),org.virtualbox.app.frameworks.$(qtmod)) )
+		,$(NLTAB)$(call VBOX_SIGN_BUNDLE_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/Frameworks/$(qtmod).framework/Versions/$(VBOX_QT_VERSION_MAJOR),org.vboxnameplaceholder.app.frameworks.$(qtmod)) )
  endif
 	$(foreach dylib, \
 		$(VBOX_DI_VBAPP_DYLIBS) \
 		$(VBOX_DI_VBAPP_DYLIBS.$(KBUILD_TARGET_ARCH)) \
-		, $(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(dylib),org.virtualbox.app.macos.$(notdir $(dylib))) )
+		, $(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(dylib),org.vboxnameplaceholder.app.macos.$(notdir $(dylib))) )
 	$(foreach bin, $(VBOX_DI_VBAPP_UNIVERSAL_PROGS) \
-		, $(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(bin),org.virtualbox.app.macos.$(notdir $(bin))) )
+		, $(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(bin),org.vboxnameplaceholder.app.macos.$(notdir $(bin))) )
 	$(foreach other, $(VBOX_DI_VBAPP_OTHER_UNIVERSAL_BINS) $(VBOX_DI_VBAPP_OTHER_BINS)\
-		, $(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(other),org.virtualbox.app.macos.$(notdir $(other))) )
-	$(foreach bin, $(filter-out MacOS/VirtualBox,$(VBOX_DI_VBAPP_PROGS) $(if-expr !defined(VBOX_WITH_MACOS_HARDENED_RUNTIME),$(VBOX_DI_VBAPP_PROGS_HARDENED),)) \
-		, $(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(bin),org.virtualbox.app.macos.$(notdir $(bin))) )
-	$(foreach file, $(if-expr defined(VBOX_WITH_WEBSERVICES),MacOS/org.virtualbox.vboxwebsrv.plist,) \
-			$(if-expr defined(VBOX_WITH_FE_BALLOONCTRL),MacOS/org.virtualbox.vboxballoonctrl.plist,) \
-			$(if-expr defined(VBOX_WITH_FE_AUTOSTART),MacOS/org.virtualbox.vboxautostart.plist,) \
+		, $(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(other),org.vboxnameplaceholder.app.macos.$(notdir $(other))) )
+	$(foreach bin, $(filter-out MacOS/VBoxNamePlaceholder,$(VBOX_DI_VBAPP_PROGS) $(if-expr !defined(VBOX_WITH_MACOS_HARDENED_RUNTIME),$(VBOX_DI_VBAPP_PROGS_HARDENED),)) \
+		, $(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(bin),org.vboxnameplaceholder.app.macos.$(notdir $(bin))) )
+	$(foreach file, $(if-expr defined(VBOX_WITH_WEBSERVICES),MacOS/org.vboxnameplaceholder.vboxwebsrv.plist,) \
+			$(if-expr defined(VBOX_WITH_FE_BALLOONCTRL),MacOS/org.vboxnameplaceholder.vboxballoonctrl.plist,) \
+			$(if-expr defined(VBOX_WITH_FE_AUTOSTART),MacOS/org.vboxnameplaceholder.vboxautostart.plist,) \
 			$(if-expr defined(VBOX_WITH_FE_AUTOSTART),MacOS/VBoxAutostartDarwin.sh,) \
 			$(if-expr defined(VBOX_WITH_PYTHON),$(addprefix MacOS/, $(VBOX_DI_VBAPP_PYTHON_FILES) vboxshell.py),) \
 			$(if-expr defined(VBOX_WITH_JXPCOM),MacOS/sdk/bindings/xpcom/java/vboxjxpcom.jar,) \
@@ -891,25 +891,25 @@ ifdef VBOX_SIGNING_MODE
 				$(addprefix MacOS/dtrace/testcase/$(KBUILD_TARGET_ARCH)/,$(VBOXINST_DTRACE_TESTCASE_ARCH_FILES)) \
 				$(addprefix MacOS/dtrace/scripts/,$(VBOXINST_DTRACE_SCRIPTS_FILES)) ,) \
 			$(addprefix MacOS/nls/,$(VBOX_INSTALL_LANG_FILES)) \
-		, $(NLTAB)$(call VBOX_SIGN_FILE_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(file),org.virtualbox.app.$(tolower $(subst $(SP),,$(subst /,.,$(file))))) )
+		, $(NLTAB)$(call VBOX_SIGN_FILE_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(file),org.vboxnameplaceholder.app.$(tolower $(subst $(SP),,$(subst /,.,$(file))))) )
 
  ifdef VBOX_PROVISIONPROFILE_TEAM_ID
-  #	$(INSTALL) -m 0644 $(VBOX_PATH_DI_SRC)/VirtualBox/$(VBOX_PROVISIONPROFILE_TEAM_ID).provisionprofile	$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VirtualBoxVM.app/Contents/embedded.provisionprofile
+  #	$(INSTALL) -m 0644 $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/$(VBOX_PROVISIONPROFILE_TEAM_ID).provisionprofile	$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VBoxNamePlaceholderVM.app/Contents/embedded.provisionprofile
  endif
-	$(call VBOX_SIGN_BUNDLE_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VirtualBoxVM.app,,$(if-expr defined(VBOX_WITH_MACOS_HARDENED_RUNTIME)\
+	$(call VBOX_SIGN_BUNDLE_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VBoxNamePlaceholderVM.app,,$(if-expr defined(VBOX_WITH_MACOS_HARDENED_RUNTIME)\
 		,--entitlements="$(VBOX_VIRTUALBOX_APP_ENTITLEMENTS)",))
  ifdef VBOX_WITH_QTGUI
 	$(call VBOX_SIGN_BUNDLE_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/vmstarter.app,,)
  endif
 	$(call VBOX_SIGN_BUNDLE_FN,$(VBOX_PATH_VBOX_APP_TMP),,--deep)
  ifdef VBOX_WITH_MACOS_HARDENED_RUNTIME # HACK ALERT! --deep fries the entitlements, so redo w/o --deep now.
-	$(foreach bin, $(filter-out MacOS/VirtualBoxVM MacOS/VBoxHeadless,$(VBOX_DI_VBAPP_PROGS_HARDENED)) \
-		, $(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(bin),org.virtualbox.app.macos.$(notdir $(bin)), \
+	$(foreach bin, $(filter-out MacOS/VBoxNamePlaceholderVM MacOS/VBoxHeadless,$(VBOX_DI_VBAPP_PROGS_HARDENED)) \
+		, $(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(bin),org.vboxnameplaceholder.app.macos.$(notdir $(bin)), \
 				--entitlements="$(VBOX_VIRTUALBOX_APP_ENTITLEMENTS)"))
-	$(foreach bin, $(filter MacOS/VirtualBoxVM MacOS/VBoxHeadless,$(VBOX_DI_VBAPP_PROGS_HARDENED)) \
-		, $(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(bin),org.virtualbox.app.macos.$(notdir $(bin)), \
+	$(foreach bin, $(filter MacOS/VBoxNamePlaceholderVM MacOS/VBoxHeadless,$(VBOX_DI_VBAPP_PROGS_HARDENED)) \
+		, $(NLTAB)$(call VBOX_SIGN_MACHO_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(bin),org.vboxnameplaceholder.app.macos.$(notdir $(bin)), \
 				--entitlements="$(VBOX_VIRTUALBOXVM_APP_ENTITLEMENTS)"))
-	$(call VBOX_SIGN_BUNDLE_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VirtualBoxVM.app,,\
+	$(call VBOX_SIGN_BUNDLE_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VBoxNamePlaceholderVM.app,,\
 		--entitlements="$(VBOX_VIRTUALBOXVM_APP_ENTITLEMENTS)",)
 	$(call VBOX_SIGN_BUNDLE_FN,$(VBOX_PATH_VBOX_APP_TMP)/Contents/Resources/VBoxHeadless.app,,\
 		--entitlements="$(VBOX_VIRTUALBOXVM_APP_ENTITLEMENTS)",)
@@ -922,14 +922,14 @@ ifdef VBOX_SIGNING_MODE
  endif
 endif
 	@# Set the correct owner and set the set-user-ID-on-execution bit on the relevant executables.
-	sudo chown -R root:admin $(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.root
+	sudo chown -R root:admin $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.root
 	sudo chmod u+s $(VBOX_PATH_VBOX_APP_TMP)/Contents/MacOS/VBoxNetAdpCtl
 ifdef VBOX_WITH_HARDENING
 	sudo chmod u+s $(foreach bin,$(VBOX_DI_VBAPP_PROGS_HARDENED),$(VBOX_PATH_VBOX_APP_TMP)/Contents/$(bin))
 endif
 if 0 # Handy for testing the app bundle w/o having to reinstall all the time (just untar it into -C /Applications/)
-	$(RM) -f -- "$(PATH_OUT)/VirtualBox.app.tar.gz"
-	tar -czf "$(PATH_OUT)/VirtualBox.app.tar.gz" -C "$(VBOX_PATH_VBOX_APP_TMP)/.." VirtualBox.app
+	$(RM) -f -- "$(PATH_OUT)/VBoxNamePlaceholder.app.tar.gz"
+	tar -czf "$(PATH_OUT)/VBoxNamePlaceholder.app.tar.gz" -C "$(VBOX_PATH_VBOX_APP_TMP)/.." VBoxNamePlaceholder.app
 endif
 	@# Do keyword replacement in the package info and description files.
 	$(SED) \
@@ -940,23 +940,23 @@ endif
 		-e 's+@VBOX_VENDOR@+$(VBOX_VENDOR)+g' \
 		-e 's+@VBOX_PRODUCT@+$(VBOX_PRODUCT)+g' \
 		-e 's+@VBOX_C_YEAR@+$(VBOX_C_YEAR)+g' \
-		--output $(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.desc/PkgBuildComponent.plist \
-		$(VBOX_PATH_DI_SRC)/VirtualBox/PkgBuildComponent.plist
+		--output $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.desc/PkgBuildComponent.plist \
+		$(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/PkgBuildComponent.plist
 	@# Copy the resources.
-	$(INSTALL) -m 0755 $(VBOX_PATH_DI_SRC)/VirtualBox/preflight                         $(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.res/
+	$(INSTALL) -m 0755 $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/preflight                         $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.res/
 ifdef VBOX_WITH_HARDENING
-	$(INSTALL) -m 0755 $(VBOX_PATH_DI_SRC)/VirtualBox/postflight                        $(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.res/
+	$(INSTALL) -m 0755 $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/postflight                        $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.res/
 else
-	$(SED) -s '/WITH_HARDENING/d' -o $(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.res/postflight $(VBOX_PATH_DI_SRC)/VirtualBox/postflight
-	$(CHMOD) 0755 $(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.res/postflight
+	$(SED) -s '/WITH_HARDENING/d' -o $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.res/postflight $(VBOX_PATH_DI_SRC)/VBoxNamePlaceholder/postflight
+	$(CHMOD) 0755 $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.res/postflight
 endif
-	ls -lR $(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.root/Applications/
+	ls -lR $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.root/Applications/
 	@# Build the package.
 	$(VBOX_PKGBUILD) \
-		--root   $(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.root/Applications/ \
-		--component-plist $(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.desc/PkgBuildComponent.plist \
-		--script $(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.res \
-		--identifier org.virtualbox.pkg.virtualbox \
+		--root   $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.root/Applications/ \
+		--component-plist $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.desc/PkgBuildComponent.plist \
+		--script $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.res \
+		--identifier org.vboxnameplaceholder.pkg.vboxnameplaceholder \
 		--version $(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD) \
 		--install-location /Applications/ \
 		--ownership preserve \
@@ -966,26 +966,26 @@ endif
 ifdef VBOX_SIGNING_MODE
  if $(intersects darwin all 1,$(VBOX_WITH_CORP_CODE_SIGNING))
 	@# Sign the created pkg.
-	$(call VBOX_SIGN_PKG_FN,$@,org.virtualbox.pkg.virtualbox)
+	$(call VBOX_SIGN_PKG_FN,$@,org.vboxnameplaceholder.pkg.vboxnameplaceholder)
  endif
 endif
 	@# Cleanup
 	sudo chown -R "$(shell whoami)" \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.root
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.root
 	sudo chmod -R a-s \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.root
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.root
 	sudo rm -Rf \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.root \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.desc \
-		$(VBOX_PATH_PACK_TMP)/VirtualBox.pkg.res
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.root \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.desc \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder.pkg.res
 
 #
-# The VirtualBox CLI wrapper scripts.
+# The VBoxNamePlaceholder CLI wrapper scripts.
 #
-$(VBOX_PATH_PACK_TMP)/Packages/VirtualBoxCLI.pkg: \
+$(VBOX_PATH_PACK_TMP)/Packages/VBoxNamePlaceholderCLI.pkg: \
 		$$(wildcard \
-			$(VBOX_PATH_DI_SRC)/VirtualBoxCLI/* \
-			$(VBOX_PATH_DI_SRC)/VirtualBoxCLI/*.lproj/*) \
+			$(VBOX_PATH_DI_SRC)/VBoxNamePlaceholderCLI/* \
+			$(VBOX_PATH_DI_SRC)/VBoxNamePlaceholderCLI/*.lproj/*) \
 		$(foreach f,$(VBOX_INSTALLER_ADD_LANGUAGES) \
 			,$(VBOX_BRAND_$(f)_VIRTUALBOXCLI_DESCRIPTION_PLIST)) \
 		$(VBOX_DARWIN_INST_DEP_ON_MAKEFILE)
@@ -993,69 +993,69 @@ $(VBOX_PATH_PACK_TMP)/Packages/VirtualBoxCLI.pkg: \
 	@# Cleanup any previously failed attempts.
 	sudo rm -Rf \
 		$@ \
-		$(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root \
-		$(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.desc \
-		$(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.res
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.desc \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.res
 	@# Correct directory permissions are important.
 	$(MKDIR) -p \
 		$(@D) \
-		$(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.desc \
-		$(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.res \
-		$(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.res/English.lproj
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.desc \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.res \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.res/English.lproj
 	$(MKDIR) -p -m 0755 \
-		$(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr \
-		$(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin
 	@# Generate the wrapper scripts.
-	$(APPEND) -tn  $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/VirtualBox \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/MacOS/VirtualBox "$$@"'
-	$(APPEND) -tn  $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/VirtualBoxVM \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/Resources/VirtualBoxVM.app/Contents/MacOS/VirtualBoxVM "$$@"'
-	$(APPEND) -tn  $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/VBoxManage \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/MacOS/VBoxManage "$$@"'
-	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/VBoxVRDP \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/Resources/VBoxHeadless.app/Contents/MacOS/VBoxHeadless "$$@"'
-	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/VBoxHeadless \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/Resources/VBoxHeadless.app/Contents/MacOS/VBoxHeadless "$$@"'
+	$(APPEND) -tn  $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/VBoxNamePlaceholder \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/MacOS/VBoxNamePlaceholder "$$@"'
+	$(APPEND) -tn  $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/VBoxNamePlaceholderVM \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/Resources/VBoxNamePlaceholderVM.app/Contents/MacOS/VBoxNamePlaceholderVM "$$@"'
+	$(APPEND) -tn  $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/VBoxManage \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/MacOS/VBoxManage "$$@"'
+	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/VBoxVRDP \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/Resources/VBoxHeadless.app/Contents/MacOS/VBoxHeadless "$$@"'
+	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/VBoxHeadless \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/Resources/VBoxHeadless.app/Contents/MacOS/VBoxHeadless "$$@"'
 ifdef VBOX_WITH_WEBSERVICES
-	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/vboxwebsrv \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/MacOS/vboxwebsrv "$$@"'
+	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/vboxwebsrv \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/MacOS/vboxwebsrv "$$@"'
 endif
 if defined(VBOX_WITH_VBOX_IMG) || defined(VBOX_WITH_TESTCASES)
-	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/vbox-img \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/MacOS/vbox-img "$$@"'
+	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/vbox-img \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/MacOS/vbox-img "$$@"'
 endif
 ifdef VBOX_WITH_VBOXIMGMOUNT
-	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/vboximg-mount \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/MacOS/vboximg-mount "$$@"'
+	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/vboximg-mount \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/MacOS/vboximg-mount "$$@"'
 endif
 ifdef VBOX_WITH_FE_BUGREPORT
-	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/VBoxBugReport \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/MacOS/VBoxBugReport "$$@"'
+	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/VBoxBugReport \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/MacOS/VBoxBugReport "$$@"'
 endif
 ifdef VBOX_WITH_FE_BALLOONCTRL
-	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/VBoxBalloonCtrl \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/MacOS/VBoxBalloonCtrl "$$@"'
+	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/VBoxBalloonCtrl \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/MacOS/VBoxBalloonCtrl "$$@"'
 endif
 ifdef VBOX_WITH_FE_AUTOSTART
-	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/VBoxAutostart \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/MacOS/VBoxAutostart "$$@"'
+	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/VBoxAutostart \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/MacOS/VBoxAutostart "$$@"'
 endif
 ifdef VBOX_WITH_DTRACE
-	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/VBoxDTrace \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/MacOS/VBoxDTrace "$$@"'
+	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/VBoxDTrace \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/MacOS/VBoxDTrace "$$@"'
 endif
 ifdef VBOX_WITH_HOST_SHIPPING_AUDIO_TEST
-	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/VBoxAudioTest \
-		'#!/bin/bash' 'exec /Applications/VirtualBox.app/Contents/MacOS/VBoxAudioTest "$$@"'
+	$(APPEND) -tn $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/VBoxAudioTest \
+		'#!/bin/bash' 'exec /Applications/VBoxNamePlaceholder.app/Contents/MacOS/VBoxAudioTest "$$@"'
 endif
 	@# Set the correct owners and file permissions.
-	sudo chmod 0755 $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin/*
-	sudo chown    root:admin $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root
-	sudo chown -R root:wheel $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr
+	sudo chmod 0755 $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin/*
+	sudo chown    root:admin $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root
+	sudo chown -R root:wheel $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr
 	@# Build the package.
 	$(VBOX_PKGBUILD) \
-		--root   $(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root/usr/local/bin \
-		--identifier org.virtualbox.pkg.virtualboxcli \
+		--root   $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root/usr/local/bin \
+		--identifier org.vboxnameplaceholder.pkg.vboxnameplaceholdercli \
 		--version $(VBOX_VERSION_MAJOR).$(VBOX_VERSION_MINOR).$(VBOX_VERSION_BUILD) \
 		--install-location /usr/local/bin \
 		--ownership preserve \
@@ -1064,16 +1064,16 @@ endif
 ifdef VBOX_SIGNING_MODE
  if $(intersects darwin all 1,$(VBOX_WITH_CORP_CODE_SIGNING))
 	@# Sign the created pkg.
-	$(call VBOX_SIGN_PKG_FN,$@,org.virtualbox.pkg.virtualboxcli)
+	$(call VBOX_SIGN_PKG_FN,$@,org.vboxnameplaceholder.pkg.vboxnameplaceholdercli)
  endif
 endif
 	@# Cleanup
 	sudo chown -R "$(shell whoami)" \
-		$(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root
 	sudo rm -Rf \
-		$(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.root \
-		$(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.desc \
-		$(VBOX_PATH_PACK_TMP)/VirtualBoxCLI.pkg.res
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.root \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.desc \
+		$(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholderCLI.pkg.res
 
 ifdef VBOX_WITH_FUSE_PACKING
  #
@@ -1094,16 +1094,16 @@ endif
 # Aliases.
 #
 VBoxKEXTs.pkg: $(VBOX_PATH_PACK_TMP)/Packages/VBoxKEXTs.pkg
-VirtualBoxCLI.pkg: $(VBOX_PATH_PACK_TMP)/Packages/VirtualBoxCLI.pkg
-VirtualBox.pkg: $(VBOX_PATH_PACK_TMP)/Packages/VirtualBox.pkg
-VirtualBox.mpkg: $(VBOX_PATH_PACK_TMP)/DiskImage/VirtualBox.pkg
-VirtualBox.dmg: $(VBOX_PATH_DIST)/VirtualBox-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).dmg
+VBoxNamePlaceholderCLI.pkg: $(VBOX_PATH_PACK_TMP)/Packages/VBoxNamePlaceholderCLI.pkg
+VBoxNamePlaceholder.pkg: $(VBOX_PATH_PACK_TMP)/Packages/VBoxNamePlaceholder.pkg
+VBoxNamePlaceholder.mpkg: $(VBOX_PATH_PACK_TMP)/DiskImage/VBoxNamePlaceholder.pkg
+VBoxNamePlaceholder.dmg: $(VBOX_PATH_DIST)/VBoxNamePlaceholder-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).dmg
 
 # Path specifying the .dmg mount point being used with 'kmk mount_dmg' and 'kmk unmount_dmg'.
-VBOX_PATH_DMG_MOUNTPOINT := /Volumes/VirtualBox-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV)
+VBOX_PATH_DMG_MOUNTPOINT := /Volumes/VBoxNamePlaceholder-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV)
 
 # Path to the (temporary) shadow storage, required for editing the .dmg file.
-VBOX_DMG_SHADOW_STORAGE := $(VBOX_PATH_PACK_TMP)/VirtualBox-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV)-shadow.dmg
+VBOX_DMG_SHADOW_STORAGE := $(VBOX_PATH_PACK_TMP)/VBoxNamePlaceholder-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV)-shadow.dmg
 
 #
 # Mounts the created .dmg file within Finder in read-write mode using a shadow storage
@@ -1117,7 +1117,7 @@ mount_dmg:
 	@sudo hdiutil attach -quiet -readwrite \
 		-mountpoint $(VBOX_PATH_DMG_MOUNTPOINT) \
 		-shadow $(VBOX_DMG_SHADOW_STORAGE) \
-		$(VBOX_PATH_DIST)/VirtualBox-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).dmg
+		$(VBOX_PATH_DIST)/VBoxNamePlaceholder-$(VBOX_VERSION_STRING)-r$(VBOX_SVN_REV).dmg
 	@kmk_builtin_echo ""
 	@kmk_builtin_echo "Successfully mounted within Finder."
 	@kmk_builtin_echo "You may now alter the .dmg image as needed.

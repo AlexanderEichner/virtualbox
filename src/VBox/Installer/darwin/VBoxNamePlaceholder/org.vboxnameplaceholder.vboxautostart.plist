@@ -5,7 +5,7 @@
   <key>Disabled</key>
   <true/>
   <key>Label</key>
-  <string>org.virtualbox.vboxautostart</string>
+  <string>org.vboxnameplaceholder.vboxautostart</string>
   <key>ProgramArguments</key>
   <array>
     <string>/Applications/VirtualBox.app/Contents/MacOS/VBoxAutostartDarwin.sh</string>

@@ -84,16 +84,16 @@ StartService()
     #
     # Check that all the directories exist first.
     #
-    if [ ! -d "/Library/Application Support/VirtualBox/${VBOXDRV}.kext" ]; then
-        ConsoleMessage "Error: /Library/Application Support/VirtualBox/${VBOXDRV}.kext is missing"
+    if [ ! -d "/Library/Application Support/VBoxNamePlaceholder/${VBOXDRV}.kext" ]; then
+        ConsoleMessage "Error: /Library/Application Support/VBoxNamePlaceholder/${VBOXDRV}.kext is missing"
         VBOX_RC=1
     fi
-    if [ ! -d "/Library/Application Support/VirtualBox/VBoxNetFlt.kext" ]; then
-        ConsoleMessage "Error: /Library/Application Support/VirtualBox/VBoxNetFlt.kext is missing"
+    if [ ! -d "/Library/Application Support/VBoxNamePlaceholder/VBoxNetFlt.kext" ]; then
+        ConsoleMessage "Error: /Library/Application Support/VBoxNamePlaceholder/VBoxNetFlt.kext is missing"
         VBOX_RC=1
     fi
-    if [ ! -d "/Library/Application Support/VirtualBox/VBoxNetAdp.kext" ]; then
-        ConsoleMessage "Error: /Library/Application Support/VirtualBox/VBoxNetAdp.kext is missing"
+    if [ ! -d "/Library/Application Support/VBoxNamePlaceholder/VBoxNetAdp.kext" ]; then
+        ConsoleMessage "Error: /Library/Application Support/VBoxNamePlaceholder/VBoxNetAdp.kext is missing"
         VBOX_RC=1
     fi
 
@@ -103,15 +103,15 @@ StartService()
     #
     if [ $VBOX_RC -eq 0 ]; then
         if [[ ${MACOS_VERSION_MAJOR} -lt 11 ]]; then
-            if kextstat -lb org.virtualbox.kext.VBoxDrv 2>&1 | grep -q org.virtualbox.kext.VBoxDrv; then
+            if kextstat -lb org.vboxnameplaceholder.kext.VBoxDrv 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxDrv; then
                 ConsoleMessage "Error: ${VBOXDRV}.kext is already loaded"
                 VBOX_RC=1
             fi
-            if kextstat -lb org.virtualbox.kext.VBoxNetFlt 2>&1 | grep -q org.virtualbox.kext.VBoxNetFlt; then
+            if kextstat -lb org.vboxnameplaceholder.kext.VBoxNetFlt 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxNetFlt; then
                 ConsoleMessage "Error: VBoxNetFlt.kext is already loaded"
                 VBOX_RC=1
             fi
-            if kextstat -lb org.virtualbox.kext.VBoxNetAdp 2>&1 | grep -q org.virtualbox.kext.VBoxNetAdp; then
+            if kextstat -lb org.vboxnameplaceholder.kext.VBoxNetAdp 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxNetAdp; then
                 ConsoleMessage "Error: VBoxNetAdp.kext is already loaded"
                 VBOX_RC=1
             fi
@@ -120,15 +120,15 @@ StartService()
             # Use kmutil directly on BigSur or grep will erroneously trigger because kextstat dumps the kmutil
             # invocation to stdout...
             #
-            if kmutil showloaded --list-only -b org.virtualbox.kext.VBoxDrv 2>&1 | grep -q org.virtualbox.kext.VBoxDrv; then
+            if kmutil showloaded --list-only -b org.vboxnameplaceholder.kext.VBoxDrv 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxDrv; then
                 ConsoleMessage "Error: ${VBOXDRV}.kext is already loaded"
                 VBOX_RC=1
             fi
-            if kmutil showloaded --list-only -b org.virtualbox.kext.VBoxNetFlt 2>&1 | grep -q org.virtualbox.kext.VBoxNetFlt; then
+            if kmutil showloaded --list-only -b org.vboxnameplaceholder.kext.VBoxNetFlt 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxNetFlt; then
                 ConsoleMessage "Error: VBoxNetFlt.kext is already loaded"
                 VBOX_RC=1
             fi
-            if kmutil showloaded --list-only -b org.virtualbox.kext.VBoxNetAdp 2>&1 | grep -q org.virtualbox.kext.VBoxNetAdp; then
+            if kmutil showloaded --list-only -b org.vboxnameplaceholder.kext.VBoxNetAdp 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxNetAdp; then
                 ConsoleMessage "Error: VBoxNetAdp.kext is already loaded"
                 VBOX_RC=1
             fi
@@ -141,20 +141,20 @@ StartService()
     if [ $VBOX_RC -eq 0 ]; then
         if [[ ${MACOS_VERSION_MAJOR} -lt 11 ]]; then
             ConsoleMessage "Loading ${VBOXDRV}.kext"
-            if ! kextload "/Library/Application Support/VirtualBox/${VBOXDRV}.kext"; then
-                ConsoleMessage "Error: Failed to load /Library/Application Support/VirtualBox/${VBOXDRV}.kext"
+            if ! kextload "/Library/Application Support/VBoxNamePlaceholder/${VBOXDRV}.kext"; then
+                ConsoleMessage "Error: Failed to load /Library/Application Support/VBoxNamePlaceholder/${VBOXDRV}.kext"
                 VBOX_RC=1
             fi
 
             ConsoleMessage "Loading VBoxNetFlt.kext"
-            if ! kextload -d "/Library/Application Support/VirtualBox/${VBOXDRV}.kext" "/Library/Application Support/VirtualBox/VBoxNetFlt.kext"; then
-                ConsoleMessage "Error: Failed to load /Library/Application Support/VirtualBox/VBoxNetFlt.kext"
+            if ! kextload -d "/Library/Application Support/VBoxNamePlaceholder/${VBOXDRV}.kext" "/Library/Application Support/VBoxNamePlaceholder/VBoxNetFlt.kext"; then
+                ConsoleMessage "Error: Failed to load /Library/Application Support/VBoxNamePlaceholder/VBoxNetFlt.kext"
                 VBOX_RC=1
             fi
 
             ConsoleMessage "Loading VBoxNetAdp.kext"
-            if ! kextload -d "/Library/Application Support/VirtualBox/${VBOXDRV}.kext" "/Library/Application Support/VirtualBox/VBoxNetAdp.kext"; then
-                ConsoleMessage "Error: Failed to load /Library/Application Support/VirtualBox/VBoxNetAdp.kext"
+            if ! kextload -d "/Library/Application Support/VBoxNamePlaceholder/${VBOXDRV}.kext" "/Library/Application Support/VBoxNamePlaceholder/VBoxNetAdp.kext"; then
+                ConsoleMessage "Error: Failed to load /Library/Application Support/VBoxNamePlaceholder/VBoxNetAdp.kext"
                 VBOX_RC=1
             fi
         else
@@ -163,29 +163,29 @@ StartService()
             # and the real path is never loaded actually.
             #
             ConsoleMessage "Loading ${VBOXDRV}.kext"
-            if ! kmutil load -b org.virtualbox.kext.VBoxDrv; then
-                ConsoleMessage "Error: Failed to load org.virtualbox.kext.VBoxDrv"
+            if ! kmutil load -b org.vboxnameplaceholder.kext.VBoxDrv; then
+                ConsoleMessage "Error: Failed to load org.vboxnameplaceholder.kext.VBoxDrv"
                 VBOX_RC=1
             fi
 
             ConsoleMessage "Loading VBoxNetFlt.kext"
-            if ! kmutil load -b org.virtualbox.kext.VBoxNetFlt; then
-                ConsoleMessage "Error: Failed to load org.virtualbox.kext.VBoxNetFlt"
+            if ! kmutil load -b org.vboxnameplaceholder.kext.VBoxNetFlt; then
+                ConsoleMessage "Error: Failed to load org.vboxnameplaceholder.kext.VBoxNetFlt"
                 VBOX_RC=1
             fi
 
             ConsoleMessage "Loading VBoxNetAdp.kext"
-            if ! kmutil load -b org.virtualbox.kext.VBoxNetAdp; then
-                ConsoleMessage "Error: Failed to load org.virtualbox.kext.VBoxNetAdp"
+            if ! kmutil load -b org.vboxnameplaceholder.kext.VBoxNetAdp; then
+                ConsoleMessage "Error: Failed to load org.vboxnameplaceholder.kext.VBoxNetAdp"
                 VBOX_RC=1
             fi
         fi
 
         if [ $VBOX_RC -ne 0 ]; then
             # unload the drivers (ignoring failures)
-            kextunload -b org.virtualbox.kext.VBoxNetAdp
-            kextunload -b org.virtualbox.kext.VBoxNetFlt
-            kextunload -b org.virtualbox.kext.VBoxDrv
+            kextunload -b org.vboxnameplaceholder.kext.VBoxNetAdp
+            kextunload -b org.vboxnameplaceholder.kext.VBoxNetFlt
+            kextunload -b org.vboxnameplaceholder.kext.VBoxDrv
         fi
     fi
 
@@ -193,7 +193,7 @@ StartService()
     # Set the error on failure.
     #
     if [ "$VBOX_RC" -ne "0" ]; then
-        ConsoleMessage -f VirtualBox
+        ConsoleMessage -f VBoxNamePlaceholder
         exit $VBOX_RC
     fi
 }
@@ -207,51 +207,51 @@ StopService()
     MACOS_VERSION_MAJOR=$(sw_vers -productVersion | /usr/bin/sed -e 's/^\([0-9]*\).*$/\1/')
 
     if [[ ${MACOS_VERSION_MAJOR} -lt 11 ]]; then
-        if kextstat -lb org.virtualbox.kext.VBoxNetFlt 2>&1 | grep -q org.virtualbox.kext.VBoxNetFlt; then
+        if kextstat -lb org.vboxnameplaceholder.kext.VBoxNetFlt 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxNetFlt; then
             ConsoleMessage "Unloading VBoxNetFlt.kext"
-            if ! kextunload -m org.virtualbox.kext.VBoxNetFlt; then
+            if ! kextunload -m org.vboxnameplaceholder.kext.VBoxNetFlt; then
                 ConsoleMessage "Error: Failed to unload VBoxNetFlt.kext"
                 VBOX_RC=1
             fi
         fi
 
-        if kextstat -lb org.virtualbox.kext.VBoxNetAdp 2>&1 | grep -q org.virtualbox.kext.VBoxNetAdp; then
+        if kextstat -lb org.vboxnameplaceholder.kext.VBoxNetAdp 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxNetAdp; then
             ConsoleMessage "Unloading VBoxNetAdp.kext"
-            if ! kextunload -m org.virtualbox.kext.VBoxNetAdp; then
+            if ! kextunload -m org.vboxnameplaceholder.kext.VBoxNetAdp; then
                 ConsoleMessage "Error: Failed to unload VBoxNetAdp.kext"
                 VBOX_RC=1
             fi
         fi
 
         # This must come last because of dependencies.
-        if kextstat -lb org.virtualbox.kext.VBoxDrv 2>&1 | grep -q org.virtualbox.kext.VBoxDrv; then
+        if kextstat -lb org.vboxnameplaceholder.kext.VBoxDrv 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxDrv; then
             ConsoleMessage "Unloading ${VBOXDRV}.kext"
-            if ! kextunload -m org.virtualbox.kext.VBoxDrv; then
+            if ! kextunload -m org.vboxnameplaceholder.kext.VBoxDrv; then
                 ConsoleMessage "Error: Failed to unload VBoxDrv.kext"
                 VBOX_RC=1
             fi
         fi
     else
-        if kmutil showloaded --list-only -b org.virtualbox.kext.VBoxNetFlt 2>&1 | grep -q org.virtualbox.kext.VBoxNetFlt; then
+        if kmutil showloaded --list-only -b org.vboxnameplaceholder.kext.VBoxNetFlt 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxNetFlt; then
             ConsoleMessage "Unloading VBoxNetFlt.kext"
-            if ! kmutil unload -b org.virtualbox.kext.VBoxNetFlt; then
+            if ! kmutil unload -b org.vboxnameplaceholder.kext.VBoxNetFlt; then
                 ConsoleMessage "Error: Failed to unload VBoxNetFlt.kext"
                 VBOX_RC=1
             fi
         fi
 
-        if kmutil showloaded --list-only -b org.virtualbox.kext.VBoxNetAdp 2>&1 | grep -q org.virtualbox.kext.VBoxNetAdp; then
+        if kmutil showloaded --list-only -b org.vboxnameplaceholder.kext.VBoxNetAdp 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxNetAdp; then
             ConsoleMessage "Unloading VBoxNetAdp.kext"
-            if ! kmutil unload -b org.virtualbox.kext.VBoxNetAdp; then
+            if ! kmutil unload -b org.vboxnameplaceholder.kext.VBoxNetAdp; then
                 ConsoleMessage "Error: Failed to unload VBoxNetAdp.kext"
                 VBOX_RC=1
             fi
         fi
 
         # This must come last because of dependencies.
-        if kmutil showloaded --list-only -b org.virtualbox.kext.VBoxDrv 2>&1 | grep -q org.virtualbox.kext.VBoxDrv; then
+        if kmutil showloaded --list-only -b org.vboxnameplaceholder.kext.VBoxDrv 2>&1 | grep -q org.vboxnameplaceholder.kext.VBoxDrv; then
             ConsoleMessage "Unloading ${VBOXDRV}.kext"
-            if ! kmutil unload -b org.virtualbox.kext.VBoxDrv; then
+            if ! kmutil unload -b org.vboxnameplaceholder.kext.VBoxDrv; then
                 ConsoleMessage "Error: Failed to unload VBoxDrv.kext"
                 VBOX_RC=1
             fi
@@ -260,7 +260,7 @@ StopService()
 
     # Set the error on failure.
     if [ "$VBOX_RC" -ne "0" ]; then
-        ConsoleMessage -f VirtualBox
+        ConsoleMessage -f VBoxNamePlaceholder
         exit $VBOX_RC
     fi
 }

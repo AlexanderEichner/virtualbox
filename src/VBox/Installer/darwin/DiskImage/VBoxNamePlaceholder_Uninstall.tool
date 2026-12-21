@@ -6,6 +6,7 @@
 
 #
 # Copyright (C) 2007-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 VBoxNamePlaceHolderTeam
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -33,7 +34,7 @@ export PATH="/bin:/usr/bin:/sbin:/usr/sbin:$PATH"
 # Display a simple welcome message first.
 #
 echo ""
-echo "Welcome to the VirtualBox uninstaller script."
+echo "Welcome to the VBoxNamePlaceholder uninstaller script."
 echo ""
 
 #
@@ -62,29 +63,29 @@ declare -a my_directories
 declare -a my_files
 
 # Users files first
-test -f "${HOME}/Library/LaunchAgents/org.virtualbox.vboxwebsrv.plist"  && my_files+=("${HOME}/Library/LaunchAgents/org.virtualbox.vboxwebsrv.plist")
+test -f "${HOME}/Library/LaunchAgents/org.vboxnameplaceholder.vboxwebsrv.plist"  && my_files+=("${HOME}/Library/LaunchAgents/org.vboxnameplaceholder.vboxwebsrv.plist")
 
-test -d /Library/StartupItems/VirtualBox/          && my_directories+=("/Library/StartupItems/VirtualBox/")
+test -d /Library/StartupItems/VBoxNamePlaceholder/          && my_directories+=("/Library/StartupItems/VBoxNamePlaceholder/")
 test -d /Library/Receipts/VBoxStartupItems.pkg/    && my_directories+=("/Library/Receipts/VBoxStartupItems.pkg/")
 
-test -d "/Library/Application Support/VirtualBox/LaunchDaemons/"    && my_directories+=("/Library/Application Support/VirtualBox/LaunchDaemons/")
-test -d "/Library/Application Support/VirtualBox/VBoxDrv.kext/"     && my_directories+=("/Library/Application Support/VirtualBox/VBoxDrv.kext/")
-test -d "/Library/Application Support/VirtualBox/VBoxUSB.kext/"     && my_directories+=("/Library/Application Support/VirtualBox/VBoxUSB.kext/")
-test -d "/Library/Application Support/VirtualBox/VBoxNetFlt.kext/"  && my_directories+=("/Library/Application Support/VirtualBox/VBoxNetFlt.kext/")
-test -d "/Library/Application Support/VirtualBox/VBoxNetAdp.kext/"  && my_directories+=("/Library/Application Support/VirtualBox/VBoxNetAdp.kext/")
+test -d "/Library/Application Support/VBoxNamePlaceholder/LaunchDaemons/"    && my_directories+=("/Library/Application Support/VBoxNamePlaceholder/LaunchDaemons/")
+test -d "/Library/Application Support/VBoxNamePlaceholder/VBoxDrv.kext/"     && my_directories+=("/Library/Application Support/VBoxNamePlaceholder/VBoxDrv.kext/")
+test -d "/Library/Application Support/VBoxNamePlaceholder/VBoxUSB.kext/"     && my_directories+=("/Library/Application Support/VBoxNamePlaceholder/VBoxUSB.kext/")
+test -d "/Library/Application Support/VBoxNamePlaceholder/VBoxNetFlt.kext/"  && my_directories+=("/Library/Application Support/VBoxNamePlaceholder/VBoxNetFlt.kext/")
+test -d "/Library/Application Support/VBoxNamePlaceholder/VBoxNetAdp.kext/"  && my_directories+=("/Library/Application Support/VBoxNamePlaceholder/VBoxNetAdp.kext/")
 # Pre 4.3.0rc1 locations:
 test -d /Library/Extensions/VBoxDrv.kext/          && my_directories+=("/Library/Extensions/VBoxDrv.kext/")
 test -d /Library/Extensions/VBoxUSB.kext/          && my_directories+=("/Library/Extensions/VBoxUSB.kext/")
 test -d /Library/Extensions/VBoxNetFlt.kext/       && my_directories+=("/Library/Extensions/VBoxNetFlt.kext/")
 test -d /Library/Extensions/VBoxNetAdp.kext/       && my_directories+=("/Library/Extensions/VBoxNetAdp.kext/")
 # Tiger support is obsolete, but we leave it here for a clean removing of older
-# VirtualBox versions
+# VBoxNamePlaceholder versions
 test -d /Library/Extensions/VBoxDrvTiger.kext/     && my_directories+=("/Library/Extensions/VBoxDrvTiger.kext/")
 test -d /Library/Extensions/VBoxUSBTiger.kext/     && my_directories+=("/Library/Extensions/VBoxUSBTiger.kext/")
 test -d /Library/Receipts/VBoxKEXTs.pkg/           && my_directories+=("/Library/Receipts/VBoxKEXTs.pkg/")
 
-test -f /usr/bin/VirtualBox                        && my_files+=("/usr/bin/VirtualBox")
-test -f /usr/bin/VirtualBoxVM                      && my_files+=("/usr/bin/VirtualBoxVM")
+test -f /usr/bin/VBoxNamePlaceholder                        && my_files+=("/usr/bin/VBoxNamePlaceholder")
+test -f /usr/bin/VBoxNamePlaceholderVM                      && my_files+=("/usr/bin/VBoxNamePlaceholderVM")
 test -f /usr/bin/VBoxManage                        && my_files+=("/usr/bin/VBoxManage")
 test -f /usr/bin/VBoxVRDP                          && my_files+=("/usr/bin/VBoxVRDP")
 test -f /usr/bin/VBoxHeadless                      && my_files+=("/usr/bin/VBoxHeadless")
@@ -95,8 +96,8 @@ test -f /usr/bin/VBoxAutostart                     && my_files+=("/usr/bin/VBoxA
 test -f /usr/bin/VBoxDTrace                        && my_files+=("/usr/bin/VBoxDTrace")
 test -f /usr/bin/VBoxAudioTest                     && my_files+=("/usr/bin/VBoxAudioTest")
 test -f /usr/bin/vbox-img                          && my_files+=("/usr/bin/vbox-img")
-test -f /usr/local/bin/VirtualBox                  && my_files+=("/usr/local/bin/VirtualBox")
-test -f /usr/local/bin/VirtualBoxVM                && my_files+=("/usr/local/bin/VirtualBoxVM")
+test -f /usr/local/bin/VBoxNamePlaceholder                  && my_files+=("/usr/local/bin/VBoxNamePlaceholder")
+test -f /usr/local/bin/VBoxNamePlaceholderVM                && my_files+=("/usr/local/bin/VBoxNamePlaceholderVM")
 test -f /usr/local/bin/VBoxManage                  && my_files+=("/usr/local/bin/VBoxManage")
 test -f /usr/local/bin/VBoxVRDP                    && my_files+=("/usr/local/bin/VBoxVRDP")
 test -f /usr/local/bin/VBoxHeadless                && my_files+=("/usr/local/bin/VBoxHeadless")
@@ -107,11 +108,11 @@ test -f /usr/local/bin/VBoxAutostart               && my_files+=("/usr/local/bin
 test -f /usr/local/bin/VBoxDTrace                  && my_files+=("/usr/local/bin/VBoxDTrace")
 test -f /usr/local/bin/VBoxAudioTest               && my_files+=("/usr/local/bin/VBoxAudioTest")
 test -f /usr/local/bin/vbox-img                    && my_files+=("/usr/local/bin/vbox-img")
-test -d /Library/Receipts/VirtualBoxCLI.pkg/       && my_directories+=("/Library/Receipts/VirtualBoxCLI.pkg/")
-test -f /Library/LaunchDaemons/org.virtualbox.startup.plist && my_files+=("/Library/LaunchDaemons/org.virtualbox.startup.plist")
+test -d /Library/Receipts/VBoxNamePlaceholderCLI.pkg/       && my_directories+=("/Library/Receipts/VBoxNamePlaceholderCLI.pkg/")
+test -f /Library/LaunchDaemons/org.vboxnameplaceholder.startup.plist && my_files+=("/Library/LaunchDaemons/org.vboxnameplaceholder.startup.plist")
 
-test -d /Applications/VirtualBox.app/              && my_directories+=("/Applications/VirtualBox.app/")
-test -d /Library/Receipts/VirtualBox.pkg/          && my_directories+=("/Library/Receipts/VirtualBox.pkg/")
+test -d /Applications/VBoxNamePlaceholder.app/              && my_directories+=("/Applications/VBoxNamePlaceholder.app/")
+test -d /Library/Receipts/VBoxNamePlaceholder.pkg/          && my_directories+=("/Library/Receipts/VBoxNamePlaceholder.pkg/")
 
 # legacy
 test -d /Library/Receipts/VBoxDrv.pkg/             && my_directories+=("/Library/Receipts/VBoxDrv.pkg/")
@@ -145,7 +146,7 @@ done
 # Note that the unload order is significant.
 #
 declare -a my_kexts
-for kext in org.virtualbox.kext.VBoxUSB org.virtualbox.kext.VBoxNetFlt org.virtualbox.kext.VBoxNetAdp org.virtualbox.kext.VBoxDrv; do
+for kext in org.vboxnameplaceholder.kext.VBoxUSB org.vboxnameplaceholder.kext.VBoxNetFlt org.vboxnameplaceholder.kext.VBoxNetAdp org.vboxnameplaceholder.kext.VBoxDrv; do
     if /usr/sbin/kextstat -b $kext -l | grep -q $kext; then
         my_kexts+=("$kext")
     fi
@@ -154,32 +155,32 @@ done
 #
 # Collect packages to forget
 #
-my_pb='org\.virtualbox\.pkg\.'
-my_pkgs=`/usr/sbin/pkgutil --pkgs="${my_pb}vboxkexts|${my_pb}vboxstartupitems|${my_pb}virtualbox|${my_pb}virtualboxcli"`
+my_pb='org\.vboxnameplaceholder\.pkg\.'
+my_pkgs=`/usr/sbin/pkgutil --pkgs="${my_pb}vboxkexts|${my_pb}vboxstartupitems|${my_pb}vboxnameplaceholder|${my_pb}vboxnameplaceholdercli"`
 
 #
 # Did we find anything to uninstall?
 #
 if test -z "${my_directories[*]}"  -a  -z "${my_files[*]}"   -a  -z "${my_kexts[*]}"  -a  -z "$my_pkgs"; then
-    echo "No VirtualBox files, directories, KEXTs or packages to uninstall."
+    echo "No VBoxNamePlaceholder files, directories, KEXTs or packages to uninstall."
     echo "Done."
     exit 0;
 fi
 
 #
-# Look for running VirtualBox processes and warn the user
+# Look for running VBoxNamePlaceholder processes and warn the user
 # if something is running. Since deleting the files of
 # running processes isn't fatal as such, we will leave it
 # to the user to choose whether to continue or not.
 #
 # Note! comm isn't supported on Tiger, so we make -c to do the stripping.
 #
-my_processes="`ps -axco 'pid uid command' | grep -wEe '(VirtualBox|VirtualBoxVM|VBoxManage|VBoxHeadless|vboxwebsrv|VBoxXPCOMIPCD|VBoxSVC|VBoxNetDHCP|VBoxNetNAT)' | grep -vw grep | grep -vw VirtualBox_Uninstall.tool | tr '\n' '\a'`";
+my_processes="`ps -axco 'pid uid command' | grep -wEe '(VBoxNamePlaceholder|VBoxNamePlaceholderVM|VBoxManage|VBoxHeadless|vboxwebsrv|VBoxXPCOMIPCD|VBoxSVC|VBoxNetDHCP|VBoxNetNAT)' | grep -vw grep | grep -vw VBoxNamePlaceholder_Uninstall.tool | tr '\n' '\a'`";
 if test -n "$my_processes"; then
-    echo 'Warning! Found the following active VirtualBox processes:'
+    echo 'Warning! Found the following active VBoxNamePlaceholder processes:'
     echo "$my_processes" | tr '\a' '\n'
     echo ""
-    echo "We recommend that you quit all VirtualBox processes before"
+    echo "We recommend that you quit all VBoxNamePlaceholder processes before"
     echo "uninstalling the product."
     echo ""
     if test "$my_default_prompt" != "Yes"; then
@@ -216,7 +217,7 @@ if test -n "$my_pkgs"; then
 fi
 
 if test "$my_default_prompt" != "Yes"; then
-    echo "Do you wish to uninstall VirtualBox (Yes/No)?"
+    echo "Do you wish to uninstall VBoxNamePlaceholder (Yes/No)?"
     read my_answer
     if test "$my_answer" != "Yes"  -a  "$my_answer" != "YES"  -a  "$my_answer" != "yes"; then
         echo "Aborting uninstall. (answer: '$my_answer')".
@@ -227,8 +228,8 @@ fi
 
 my_fuse_macos_core_uninstall=0
 if test "$my_default_prompt" != "Yes" -a -f "/Library/Filesystems/osxfuse.fs/Contents/Resources/uninstall_osxfuse.app/Contents/Resources/Scripts/uninstall_osxfuse.sh"; then
-    echo "VirtualBox detected the FUSE for macOS core package which might've been installed"
-    echo "by VirtualBox itself for the vboximg-mount utility. Do you wish to uninstall"
+    echo "VBoxNamePlaceholder detected the FUSE for macOS core package which might've been installed"
+    echo "by VBoxNamePlaceholder itself for the vboximg-mount utility. Do you wish to uninstall"
     echo "the FUSE for macOS core package (Yes/No)?"
     read my_answer
     if test "$my_answer" == "Yes"  -o  "$my_answer" == "YES"  -o  "$my_answer" == "yes"; then
@@ -242,8 +243,8 @@ fi
 #
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister
 if [ -e ${LSREGISTER} ]; then
-    ${LSREGISTER} -u /Applications/VirtualBox.app > /dev/null
-    ${LSREGISTER} -u /Applications/VirtualBox.app/Contents/Resources/vmstarter.app > /dev/null
+    ${LSREGISTER} -u /Applications/VBoxNamePlaceholder.app > /dev/null
+    ${LSREGISTER} -u /Applications/VBoxNamePlaceholder.app/Contents/Resources/vmstarter.app > /dev/null
 fi
 
 #
@@ -286,7 +287,7 @@ for kext in "${my_kexts[@]}"; do
     fi
 done
 if test "$my_rc" -eq 0; then
-    echo "Successfully unloaded VirtualBox kernel extensions."
+    echo "Successfully unloaded VBoxNamePlaceholder kernel extensions."
 else
     echo "Failed to unload one or more KEXTs, please reboot the machine to complete the uninstall."
     test "$my_default_prompt" != "Yes" && read -p "Press <ENTER> to exit"

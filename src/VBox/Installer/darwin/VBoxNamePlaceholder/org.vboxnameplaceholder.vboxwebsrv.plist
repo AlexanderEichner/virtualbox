@@ -7,9 +7,9 @@
   <key>KeepAlive</key>
   <false/>
   <key>Label</key>
-  <string>org.virtualbox.vboxwebsvc</string>
+  <string>org.vboxnameplaceholder.vboxwebsvc</string>
   <key>Program</key>
-  <string>/Applications/VirtualBox.app/Contents/MacOS/vboxwebsrv</string>
+  <string>/Applications/VBoxNamePlaceholder.app/Contents/MacOS/vboxwebsrv</string>
   <key>Sockets</key>
     <dict>
     <key>Listeners</key>
