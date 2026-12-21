@@ -4,6 +4,7 @@
 -->
 <!--
     Copyright (C) 2006-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -197,7 +198,7 @@
               <listitem><para>
                   For a virtual DVD drive only.
                 </para><para>
-                  Attaches the VirtualBox Guest Additions image to the
+                  Attaches the VBoxNamePlaceholder Guest Additions image to the
                   specified device slot.
                 </para></listitem>
             </varlistentry>
@@ -532,7 +533,7 @@
       <filename>ol7</filename> VM.
     </para>
 <screen>$ storageattach ol7 --storagectl "SATA Controller" --port 0 --device 0 \
---type hdd --medium /VirtualBox/ol7/ol7.vdi</screen>
+--type hdd --medium /VBoxNamePlaceholder/ol7/ol7.vdi</screen>
     <para>
       The following command attaches the
       <filename>o7-r6-dvd.iso</filename> DVD image to the specified IDE

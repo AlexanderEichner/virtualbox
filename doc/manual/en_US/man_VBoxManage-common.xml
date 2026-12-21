@@ -109,16 +109,16 @@
         </para></listitem>
       <listitem><para>
           <emphasis role="bold">Mac OS X:</emphasis>
-          <filename>/Applications/VirtualBox.app/Contents/MacOS/VBoxManage</filename>
+          <filename>/Applications/VBoxNamePlaceholder.app/Contents/MacOS/VBoxManage</filename>
         </para></listitem>
       <listitem><para>
           <emphasis role="bold">Oracle Solaris:</emphasis>
-          <filename>/opt/VirtualBox/bin/VBoxManage</filename>
+          <filename>/opt/VBoxNamePlaceholder/bin/VBoxManage</filename>
         </para></listitem>
       <listitem><para>
           <emphasis role="bold">Windows:</emphasis>
           <filename>C:\Program
-          Files\Oracle\VirtualBox\VBoxManage.exe</filename>
+          Files\Oracle\VBoxNamePlaceholder\VBoxManage.exe</filename>
         </para></listitem>
     </itemizedlist>
     <para>
@@ -233,7 +233,7 @@
 <screen>$ VBoxManage createvm --name "Win8" --register
 Virtual machine 'Win8' is created.
 UUID: <replaceable>UUID-string</replaceable>
-Settings file: '/home/<replaceable>username</replaceable>/VirtualBox VMs/Win8/Win8.vbox'</screen>
+Settings file: '/home/<replaceable>username</replaceable>/VBoxNamePlaceholder VMs/Win8/Win8.vbox'</screen>
     <para>
       The command output shows that the <literal>Win8</literal> VM is
       assigned a UUID and an XML machine settings file.

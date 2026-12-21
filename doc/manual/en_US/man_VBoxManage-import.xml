@@ -386,9 +386,9 @@ Virtual system 0:
     (change with "--vsys 0 --vmname &lt;name&gt;")
  2: Suggested VM group "/"
     (change with "--vsys 0 --group &lt;group&gt;")
- 3: Suggested VM settings file name "/home/user1/VirtualBox VMs/win10-appliance/win10-appliance.vbox"
+ 3: Suggested VM settings file name "/home/user1/VBoxNamePlaceholder VMs/win10-appliance/win10-appliance.vbox"
     (change with "--vsys 0 --settingsfile &lt;filename&gt;")
- 4: Suggested VM base folder "/home/user1/VirtualBox VMs"
+ 4: Suggested VM base folder "/home/user1/VBoxNamePlaceholder VMs"
     (change with "--vsys 0 --basefolder &lt;path&gt;")
  5: End-user license agreement
     (display with "--vsys 0 --eula show";

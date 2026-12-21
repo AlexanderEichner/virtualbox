@@ -4,6 +4,7 @@
 -->
 <!--
     Copyright (C) 2006-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -165,23 +166,23 @@
         </varlistentry>
         <varlistentry>
           <term><option>--install-additions</option>, <option>--no-install-additions</option></term>
-          <listitem><para>Whether to install the VirtualBox guest additions.  (default: --no-install-additions)</para></listitem>
+          <listitem><para>Whether to install the VBoxNamePlaceholder guest additions.  (default: --no-install-additions)</para></listitem>
         </varlistentry>
         <varlistentry>
           <term><option>--additions-iso=<replaceable>add-iso</replaceable></option></term>
           <listitem>
-            <para>Path to the VirtualBox guest additions ISO.  (default: installed/downloaded GAs)</para></listitem>
+            <para>Path to the VBoxNamePlaceholder guest additions ISO.  (default: installed/downloaded GAs)</para></listitem>
         </varlistentry>
         <varlistentry>
           <term><option>--install-txs</option>, <option>--no-install-txs</option></term>
           <listitem>
-            <para>Whether to install the Test eXecution Service (TXS) from the VirtualBox ValidationKit.
+            <para>Whether to install the Test eXecution Service (TXS) from the VBoxNamePlaceholder ValidationKit.
               This is useful when preparing VMs for testing or similar.  (default: --no-install-txs)</para></listitem>
         </varlistentry>
         <varlistentry>
           <term><option>--validation-kit-iso=<replaceable>testing-iso</replaceable></option></term>
           <listitem>
-            <para>Path to the VirtualBox ValidationKit ISO.  This is required if <option>--install-txs</option>
+            <para>Path to the VBoxNamePlaceholder ValidationKit ISO.  This is required if <option>--install-txs</option>
               is specified. </para></listitem>
         </varlistentry>
         <varlistentry>
@@ -205,7 +206,7 @@
           <term><option>--hostname=<replaceable>fqdn</replaceable></option></term>
           <listitem>
             <para>The fully qualified domain name of the guest machine.
-              (default: <replaceable>vmname</replaceable>.myguest.virtualbox.org)</para></listitem>
+              (default: <replaceable>vmname</replaceable>.myguest.vboxnameplaceholder.org)</para></listitem>
         </varlistentry>
         <varlistentry>
           <term><option>--package-selection-adjustment=<replaceable>keyword</replaceable></option></term>

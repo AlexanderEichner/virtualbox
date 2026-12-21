@@ -42,7 +42,7 @@
   <refnamediv>
     <refname>VBoxManage-objtracker</refname>
     <refpurpose>Manage the tracked objects</refpurpose>
-    <refclass>Oracle VirtualBox</refclass>
+    <refclass>VBoxNamePlaceholder</refclass>
   </refnamediv>
 
   <refsynopsisdiv>
@@ -53,12 +53,12 @@
     <cmdsynopsis id="synopsis-vboxmanage-objtracker-objlist">
       <command>VBoxManage objtracker</command>
       <arg choice="plain">objlist</arg>
-      <arg choice="req">--ifacename=<replaceable>VirtualBox interface name</replaceable></arg>
+      <arg choice="req">--ifacename=<replaceable>VBoxNamePlaceholder interface name</replaceable></arg>
     </cmdsynopsis>
     <cmdsynopsis id="synopsis-vboxmanage-objtracker-objinfo">
       <command>VBoxManage objtracker</command>
       <arg choice="plain">objinfo</arg>
-      <arg choice="req">--ifacename=<replaceable>VirtualBox interface name</replaceable></arg>
+      <arg choice="req">--ifacename=<replaceable>VBoxNamePlaceholder interface name</replaceable></arg>
       <arg choice="req">--id=<replaceable>Unique object Id</replaceable></arg>
     </cmdsynopsis>
   </refsynopsisdiv>
@@ -70,7 +70,7 @@
       <title>objtracker ifaces</title>
       <remark role="help-copy-synopsis"/>
       <para>
-        Shows the actual list of VirtualBox interfaces supported for tracking
+        Shows the actual list of VBoxNamePlaceholder interfaces supported for tracking
       </para>
     </refsect2>
 
@@ -83,7 +83,7 @@
       <variablelist>
         <varlistentry>
           <term><option>--ifacename=<replaceable>vbox interface name</replaceable></option></term>
-          <listitem><para>The name which fully identifies VitualBox interface aka IProgress, ISession, IMachine.</para></listitem>
+          <listitem><para>The name which fully identifies VBoxNamePlaceholder interface aka IProgress, ISession, IMachine.</para></listitem>
         </varlistentry>
       </variablelist>
     </refsect2>
@@ -97,11 +97,11 @@
       <variablelist>
         <varlistentry>
           <term><option>--ifacename=<replaceable>vbox interface name</replaceable></option></term>
-          <listitem><para>The name which fully identifies VitualBox interface aka IProgress, ISession, IMachine.</para></listitem>
+          <listitem><para>The name which fully identifies VBoxNamePlaceholder interface aka IProgress, ISession, IMachine.</para></listitem>
         </varlistentry>
         <varlistentry>
           <term><option>--id=<replaceable>unique object id</replaceable></option></term>
-          <listitem><para>The unique identifer assigned to a tracked object by VirtualBox</para></listitem>
+          <listitem><para>The unique identifer assigned to a tracked object by VBoxNamePlaceholder</para></listitem>
         </varlistentry>
       </variablelist>
     </refsect2>

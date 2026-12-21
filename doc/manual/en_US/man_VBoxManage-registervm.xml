@@ -101,7 +101,7 @@
       <literal>vm2</literal>. The XML machine configuration file for the
       VM is located in the default machines folder.
     </para>
-<screen>$ VBoxManage registervm "/home/user/VirtualBox VMs/vm2/vm2.vbox"</screen>
+<screen>$ VBoxManage registervm "/home/user/VBoxNamePlaceholder VMs/vm2/vm2.vbox"</screen>
   </refsect1>
 
   <refsect1 id="vboxmanage-registervm-see-also">

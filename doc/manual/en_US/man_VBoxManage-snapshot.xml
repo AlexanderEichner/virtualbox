@@ -4,6 +4,7 @@
 -->
 <!--
     Copyright (C) 2006-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -420,7 +421,7 @@ Name:            ol7u4
 Groups:          /
 Guest OS:        Oracle (64-bit)
 UUID:            43349d78-2ab3-4cb8-978f-0e755cd98090
-Config file:     C:\Users\user1\VirtualBox VMs\ol7u4\ol7u4.vbox
+Config file:     C:\Users\user1\VBoxNamePlaceholder VMs\ol7u4\ol7u4.vbox
 ...
 Snapshots:
 

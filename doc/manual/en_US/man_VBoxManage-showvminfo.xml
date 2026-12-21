@@ -4,6 +4,7 @@
 -->
 <!--
     Copyright (C) 2006-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 VBoxNamePlaceHolderTeam
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -174,9 +175,9 @@ Name:            Windows 10
 Groups:          /
 Guest OS:        Windows 10 (64-bit)
 UUID:            1bf3464d-57c6-4d49-92a9-a5cc3816b7e7
-Config file:     /home/username/VirtualBox VMs/Windows 10/Windows 10.vbox
-Snapshot folder: /home/username/VirtualBox VMs/Windows 10/Snapshots
-Log folder:      /home/username/VirtualBox VMs/Windows 10/Logs
+Config file:     /home/username/VBoxNamePlaceholder VMs/Windows 10/Windows 10.vbox
+Snapshot folder: /home/username/VBoxNamePlaceholder VMs/Windows 10/Snapshots
+Log folder:      /home/username/VBoxNamePlaceholder VMs/Windows 10/Logs
 Hardware UUID:   1bf3464d-57c6-4d49-92a9-a5cc3816b7e7
 Memory size:     2048MB
 Page Fusion:     off
@@ -200,7 +201,7 @@ UUID="1bf3464d-57c6-4d49-92a9-a5cc3816b7e7"
       <filename>VBox.log</filename> log file:
     </para>
 <screen>$ VBoxManage showvminfo "Windows 10" --log 0
-00:00:02.895106 VirtualBox VM 6.0.0_RC1 r127378 linux.amd64 (Dec 10 2018 17:16:06) release log
+00:00:02.895106 VBoxNamePlaceholder VM 6.0.0_RC1 r127378 linux.amd64 (Dec 10 2018 17:16:06) release log
 00:00:02.895109 Log opened 2018-12-14T14:31:44.088259000Z
 00:00:02.895111 Build Type: release
 00:00:02.895115 OS Product: Linux

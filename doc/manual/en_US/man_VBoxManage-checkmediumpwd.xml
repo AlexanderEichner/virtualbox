@@ -100,7 +100,7 @@
       The command returns a message indicating that the specified
       password is correct.
     </para>
-<screen>$ VBoxManage checkmediumpwd "$HOME/VirtualBox VMs/ol7u4/ol7u4-1.vdi" /home/user/pwfile
+<screen>$ VBoxManage checkmediumpwd "$HOME/VBoxNamePlaceholder VMs/ol7u4/ol7u4-1.vdi" /home/user/pwfile
   The given password is correct</screen>
   </refsect1>
 

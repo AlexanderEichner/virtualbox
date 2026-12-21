@@ -151,13 +151,13 @@
       password identifier of <literal>1001</literal>, and using the
       <filename>$HOME/pwfile</filename> password file:
     </para>
-<screen>$ VBoxManage encryptmedium "$HOME/VirtualBox VMs/ol7u4/ol7u4-1.vdi" \
+<screen>$ VBoxManage encryptmedium "$HOME/VBoxNamePlaceholder VMs/ol7u4/ol7u4-1.vdi" \
   --cipher="AES-XTS128-PLAIN64" --newpasswordid="1001" --newpassword=$HOME/pwfile</screen>
     <para>
       The following example shows how to decrypt an encrypted image
       called <filename>ol7u4-2.vdi</filename>:
     </para>
-<screen>$ VBoxManage encryptmedium "$HOME/VirtualBox VMs/ol7u4/ol7u4-2.vdi" \
+<screen>$ VBoxManage encryptmedium "$HOME/VBoxNamePlaceholder VMs/ol7u4/ol7u4-2.vdi" \
   --oldpassword=-
   Password: <replaceable>original-password</replaceable></screen>
     <para>
@@ -168,7 +168,7 @@
       password from the <filename>$HOME/pwfile</filename> file, and
       assigns a password identifier of <literal>1001</literal>.
     </para>
-<screen>$ VBoxManage encryptmedium "$HOME/VirtualBox VMs/ol7u4/ol7u4-3.vdi" \
+<screen>$ VBoxManage encryptmedium "$HOME/VBoxNamePlaceholder VMs/ol7u4/ol7u4-3.vdi" \
   --oldpassword=$HOME/pwfile.orig --newpassword=$HOME/pwfile --newpasswordid="1001"</screen>
   </refsect1>
 </refentry>
