@@ -207,7 +207,7 @@
             specifies the default library, <literal>null</literal>,
             which disables authentication, or the name of the library to
             use. For information about the &product-name; web service,
-            see <xref linkend="VBoxNamePlaceholderAPI" />.
+            see <xref linkend="VirtualBoxAPI" />.
           </para></listitem>
       </varlistentry>
     </variablelist>
